@@ -1,14 +1,64 @@
-/* Playfinity 3.10.31 — offline app shell; ranking and multiplayer stay network-only. */
+/* Playfinity — cache-first startup, background HTML updates (shell-v2). */
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='playfinity-pwa:'+base.pathname+':';
-const cacheName=prefix+'3.10.31';
+const cacheName=prefix+'shell-v2';
 const shell=['index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'].map(x=>new URL(x,base).href);
-const optional=['https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
-async function warm(cache,url){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6000);try{const r=await fetch(url,{mode:'cors',signal:controller.signal,cache:'reload'});if(r.ok)await cache.put(url,r);}catch(e){}finally{clearTimeout(timer);}}
-self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(cacheName);await c.addAll(shell.map(x=>new Request(x,{cache:'reload'})));await Promise.all(optional.map(x=>warm(c,x)));})()));
-self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith(prefix)&&key!==cacheName)await caches.delete(key);await self.clients.claim();})()));
-self.addEventListener('message',event=>{if(event.data?.type==='PF_ACTIVATE')event.waitUntil(self.skipWaiting());});
-self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET')return;const url=new URL(req.url);const isHome=url.origin===base.origin&&(url.pathname===base.pathname||url.pathname===new URL('index.html',base).pathname);const asset=shell.includes(url.href);const lib=optional.includes(url.href);if(!isHome&&!asset&&!lib)return;
- event.respondWith((async()=>{const c=await caches.open(cacheName);const key=isHome?shell[0]:url.href;if(isHome){try{const res=await fetch(req,{cache:'no-cache'});if(res.ok){try{await c.put(key,res.clone());}catch(e){}return res;}}catch(e){}const hit=await c.match(key);if(hit)return hit;return Response.error();}const hit=await c.match(key);if(hit)return hit;const res=await fetch(req);if(res.ok&&res.type!=='opaque')await c.put(key,res.clone());return res;})());
+const home=shell[0];
+const libs=['https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js','https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
+const allowed=new Set([...shell,...libs]);
+let refreshing=null,lastCheck=0;
+function validHTML(r){return r&&r.ok&&r.status===200&&/text\/html|application\/xhtml\+xml/i.test(r.headers.get('content-type')||'');}
+async function fetchBounded(url,ms,consume){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(url,{cache:'no-cache',signal:ctl.signal});return await consume(r);}finally{clearTimeout(timer);}}
+async function announce(){for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:false}))c.postMessage({type:'PF_HTML_UPDATED'});}
+function refresh(cache,prior){
+ if(refreshing)return refreshing;
+ if(Date.now()-lastCheck<15000)return Promise.resolve();
+ lastCheck=Date.now();
+ refreshing=fetchBounded(home,25000,async r=>{
+  if(!validHTML(r))return;
+  const oldTag=prior?.headers.get('etag'),newTag=r.headers.get('etag');
+  const oldTime=prior?.headers.get('last-modified'),newTime=r.headers.get('last-modified');
+  if(prior&&((oldTag&&newTag&&oldTag===newTag)||(!oldTag&&!newTag&&oldTime&&oldTime===newTime)))return;
+  await cache.put(home,r); // commit only after the complete body arrives
+  if(prior)await announce();
+ }).catch(()=>{}).finally(()=>{refreshing=null;});
+ return refreshing;
+}
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const c=await caches.open(cacheName);
+ // Reuse a working copy on upgrade; no need to download the whole game to activate.
+ for(const name of (await caches.keys()).filter(k=>k.startsWith(prefix)&&k!==cacheName).reverse()){
+  const old=await caches.open(name);
+  for(const key of allowed){if(await c.match(key))continue;const hit=await old.match(key);if(hit&&(key!==home||validHTML(hit)))await c.put(key,hit);}
+ }
+ if(!validHTML(await c.match(home)))await fetchBounded(home,30000,async r=>{if(!validHTML(r))throw Error('Missing app shell');await c.put(home,r);});
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ await self.clients.claim();
+ // The new cache already contains a complete HTML before old app caches are removed.
+ const c=await caches.open(cacheName);
+ if(validHTML(await c.match(home)))for(const name of await caches.keys())if(name.startsWith(prefix)&&name!==cacheName)await caches.delete(name);
+})()));
+self.addEventListener('message',event=>{
+ if(event.data?.type==='PF_ACTIVATE')event.waitUntil(self.skipWaiting());
+ if(event.data?.type==='PF_REFRESH_HTML')event.waitUntil((async()=>{const c=await caches.open(cacheName);await refresh(c,await c.match(home));})());
+});
+self.addEventListener('fetch',event=>{
+ const req=event.request;if(req.method!=='GET')return;
+ const u=new URL(req.url);
+ const isHome=u.origin===base.origin&&(u.pathname===base.pathname||u.pathname===new URL(home).pathname)&&(req.mode==='navigate'||req.destination==='document'||req.destination==='');
+ if(!isHome&&!allowed.has(u.href))return;
+ const lookup=(async()=>{const c=await caches.open(cacheName);return {c,hit:await c.match(isHome?home:u.href)};})();
+ if(isHome){
+  // Register lifetime synchronously, but do not make a cached navigation await the network.
+  event.waitUntil(lookup.then(({c,hit})=>validHTML(hit)?refresh(c,hit):undefined).catch(()=>{}));
+  event.respondWith(lookup.then(async({c,hit})=>{
+   if(validHTML(hit))return hit;
+   try{return await fetchBounded(home,30000,async r=>{if(!validHTML(r))throw Error('Unavailable');await c.put(home,r.clone());return r;});}
+   catch(e){return new Response('<!doctype html><html lang="pl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Playfinity</title><body style="background:#0b1416;color:#eee;font:18px system-ui;padding:24px"><h1>Playfinity</h1><p>Nie ma jeszcze zapisanej kopii gry. Połącz się z internetem i spróbuj ponownie.</p><button onclick="location.reload()">Spróbuj ponownie</button></body></html>',{status:503,headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});}
+  }).catch(()=>fetch(req)));return;
+ }
+ event.respondWith(lookup.then(async({c,hit})=>{if(hit)return hit;return fetchBounded(u.href,15000,async r=>{if(r.ok&&r.type!=='opaque')try{await c.put(u.href,r.clone());}catch(e){}return r;});}));
 });
