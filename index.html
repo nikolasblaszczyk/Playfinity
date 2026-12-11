@@ -8,7 +8,7 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<title>Playfinity 3.10.37 — BIZNESPOLY</title>
+<title>Playfinity 3.10.44 — BIZNESPOLY</title>
 
 <style>
 :root {
@@ -607,7 +607,7 @@ select {
   }
 }
 
-/* POCZEKALNIA ONLINE (P2P WebRTC / PeerJS + GitHub Pages) */
+/* POCZEKALNIA ONLINE (Railway + GitHub Pages) */
 .online-lobby-roster {
   display: grid;
   gap: 5px;
@@ -4348,7 +4348,7 @@ img.pawn-gl-canvas { pointer-events:none; user-select:none; -webkit-user-drag:no
 #eventCardModal.r329-rent .r329-place{justify-content:center;}
 .r330-route{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700;overflow-wrap:anywhere;}
 
-/* WARCABY 3.10.37: independent settings and pause menu. */
+/* WARCABY 3.10.44: independent settings and pause menu. */
 #mainPlay[data-game=checkers] > .setup26-mode,#mainPlay[data-game=checkers] > #setup26Players,#mainPlay[data-game=checkers] > #onlineBox,#mainPlay[data-game=checkers] > #godModeSetup,#mainPlay[data-game=checkers] > #diceStyleSetup,#mainPlay[data-game=checkers] > .pfr-entry{display:none!important}
 #mainPlay:not([data-game=checkers]) #ckSetup327{display:none!important}
 .ck327-panel{display:grid;gap:12px;padding:13px;border:1px solid #bba06a66;border-radius:16px;background:linear-gradient(145deg,#244437,#101f1b);color:#f5e9ce;text-align:left;min-width:0}
@@ -4890,6 +4890,12 @@ html.ios-board366 #game[data-pf-perf244="1"] .traffic-run,html.ios-board366 #gam
 #pfPerfDialog244::backdrop{background:#0009;}#pfPerfDialog244 header{display:flex;align-items:center;justify-content:space-between;gap:8px;}#pfPerfDialog244 pre{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;background:#0b1c16;padding:10px;border-radius:6px;color:#d4eddb;font:12px/1.4 monospace;margin:10px 0;}#pfPerfDialog244 button{background:#263b2f;color:#f4dfae;border:1px solid #8a7956;border-radius:6px;padding:7px 10px;font:inherit;min-height:36px;}#pfPerfDialog244 label{display:flex;align-items:center;gap:8px;}#pfPerfDialog244 .pf-perf-buttons{display:flex;gap:8px;flex-wrap:wrap;}#pfPerfDialog244 small{display:block;margin-top:8px;}
 </style>
 <style>#resumeOther326[hidden]{display:none!important}</style>
+<style>
+/* 3.10.44 — nowość online w menu; bez zmiany układu kafelków */
+#pfInviteMenu337 .pfOnlineNew344{display:inline-block;vertical-align:middle;margin:2px 0 2px 7px;padding:3px 7px;border-radius:6px;border:1px solid #f5d98b99;background:#e8c66c;color:#153a27;font:900 9px/1.2 system-ui,sans-serif;letter-spacing:.3px;white-space:nowrap;box-shadow:0 0 9px #f4cf7070;animation:pfOnlinePulse344 1.8s ease-in-out infinite;transform-origin:center;}
+@keyframes pfOnlinePulse344{0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 9px #f4cf7070}50%{opacity:.78;transform:scale(.97);box-shadow:0 0 2px #f4cf7033}}
+@media(prefers-reduced-motion:reduce){#pfInviteMenu337 .pfOnlineNew344{animation:none}}
+</style>
 </head>
 <body>
 <script>
@@ -4928,7 +4934,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.10.37 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.10.44 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Limit rysowania: '+g.target+' FPS');}
   lines.push('','Warcaby: bez stałej pętli renderowania 3D.');
@@ -4970,7 +4976,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <button class="main-menu-card primary" type="button" data-menu-page="choose"><span class="main-menu-icon" aria-hidden="true">▶</span><span><strong>GRAJ</strong><small>Wybierz swoją grę</small><small id="mainActiveHint" class="hidden">Masz aktywną partię</small></span><i aria-hidden="true">›</i></button>
     <button class="main-menu-card" type="button" data-menu-page="settings"><span class="main-menu-icon" aria-hidden="true">⚙</span><span><strong>USTAWIENIA</strong><small>Ustawienia poszczególnych gier</small></span><i aria-hidden="true">›</i></button>
     
-    <button class="main-menu-card" type="button" data-menu-page="profile"><span class="main-menu-icon" aria-hidden="true">🏆</span><span><strong>PROFIL I OSIĄGNIĘCIA</strong><small>Wspólny profil, odznaki i postęp gier</small></span><i aria-hidden="true">›</i></button><button class="main-menu-card" type="button" onclick="window.PFRanking.open('global')"><span class="main-menu-icon" aria-hidden="true">🏅</span><span><strong>RANKINGI</strong><small>Klasyfikacja ogólna i poszczególne gry</small></span><i aria-hidden="true">›</i></button><button id="pfInviteMenu337" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">🎮</span><span><strong>ZAPROSZENIA ONLINE<span id="pfInviteCount337"></span></strong><small>Wspólna gra w BiznesPoly</small></span><i aria-hidden="true">›</i></button><div class="main-version">PLAYFINITY · 3.10.37 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> <button type="button" id="pfMenuMusic" aria-pressed="true" aria-label="Muzyka menu Playfinity" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">♫ Muzyka: wł.</button></div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfTransfer">Kopia profilu</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div>
+    <button class="main-menu-card" type="button" data-menu-page="profile"><span class="main-menu-icon" aria-hidden="true">🏆</span><span><strong>PROFIL I OSIĄGNIĘCIA</strong><small>Wspólny profil, odznaki i postęp gier</small></span><i aria-hidden="true">›</i></button><button class="main-menu-card" type="button" onclick="window.PFRanking.open('global')"><span class="main-menu-icon" aria-hidden="true">🏅</span><span><strong>RANKINGI</strong><small>Klasyfikacja ogólna i poszczególne gry</small></span><i aria-hidden="true">›</i></button><button id="pfInviteMenu337" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">🎮</span><span><strong class="pfOnlineTitle344">ZAPROSZENIA ONLINE<span id="pfInviteCount337"></span><span class="pfOnlineNew344">ONLINE JUŻ JEST!</span></strong><small>Zaproś gracza lub dołącz do pokoju</small></span><i aria-hidden="true">›</i></button><button id="pfFriends342" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">👥</span><span><strong>ZNAJOMI<span id="pfFriendsCount342"></span></strong><small>Znajomi i dostępność online</small></span><i aria-hidden="true">›</i></button><div class="main-version">PLAYFINITY · 3.10.44 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> <button type="button" id="pfMenuMusic" aria-pressed="true" aria-label="Muzyka menu Playfinity" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">♫ Muzyka: wł.</button></div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfTransfer">Kopia profilu</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -5011,9 +5017,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <button class="main-back" type="button" data-menu-page="choose">← WYBÓR GRY</button>
     <header class="setup26-header"><div><span class="setup26-kicker">02 / USTAWIENIA GRY</span><h2 id="game397Heading">BIZNESPOLY</h2><div class="main-section-title">KONFIGURACJA ROZGRYWKI</div></div><span class="setup26-edition">3D<br>EDITION</span></header>
     <button class="pfr-entry" type="button" onclick="window.PFRanking.open(document.getElementById('mainPlay').dataset.game||'eurogra')">🏆 RANKING GRY</button><details id="saveLibrary" class="save-library"><summary>💾 ZAPISANE ROZGRYWKI <span id="saveCount"></span></summary><p class="save-note">BIZNESPOLY lokalnie / AI · autozapis, 3 miejsca ręczne i kopia awaryjna.</p><div class="save-center-tools"><label for="saveImportSlot325" class="save-note">Import do:</label><select id="saveImportSlot325"><option value="1">Zapis 1</option><option value="2">Zapis 2</option><option value="3">Zapis 3</option></select><button type="button" id="saveImport325">IMPORTUJ PLIK</button><input id="saveFile325" type="file" accept=".json,application/json" class="hidden" aria-label="Plik zapisu BIZNESPOLY"></div><div id="saveList"></div><p id="saveLibraryStatus" role="status" class="save-note"></p></details>
-    <section class="setup26-section setup26-mode"><div class="setup26-heading"><span>01</span><div><h3>Tryb i liczba graczy</h3><p>Wybierz sposób rozgrywki.</p></div></div>
+    <section class="setup26-section setup26-mode"><div class="setup26-heading"><span>01</span><div><h3 id="pfSetupModeTitle339">Liczba graczy</h3><p id="pfSetupModeDesc339">Ustaw uczestników rozgrywki lokalnej.</p></div></div>
     <div class="setup-top">
-      <div class="mode-switch" role="tablist" aria-label="Tryb gry">
+      <div class="mode-switch hidden" role="tablist" aria-label="Tryb gry" aria-hidden="true">
         <button type="button" class="mode-pill active" id="modeLocalBtn" data-mode="local">🏠 Lokalnie / AI</button>
         <button type="button" class="mode-pill" id="modeOnlineBtn" data-mode="online">🌐 Gra Online</button>
       </div>
@@ -5067,9 +5073,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <div class="online-status-bar">
         <span class="net-dot" id="netDot"></span>
         <span id="onlineStatusText">Wybierz gospodarza lub gracza, wpisz kod i kliknij „Połącz pokój”.</span>
-        <button type="button" class="btn-mini" id="copyInviteBtn">Kopiuj link</button>
+        <button type="button" id="copyInviteBtn" hidden style="display:none!important" tabindex="-1" aria-hidden="true"></button>
       </div>
-      <details id="onlineDiagnostics" style="padding:8px;border:1px solid #587467;border-radius:10px;font-size:12px;min-width:0;">
+      <details id="onlineDiagnostics" hidden aria-hidden="true" style="display:none!important;padding:8px;border:1px solid #587467;border-radius:10px;font-size:12px;min-width:0;">
         <summary style="cursor:pointer;color:#f5d686;font-weight:800;">Serwery online i diagnostyka (3.3.0)</summary>
         <label style="display:grid;gap:5px;margin:9px 0;">Tryb połączenia<select id="onlineRelayMode"><option value="auto">Automatyczny – Open Relay (Metered) + STUN</option><option value="relay">Tylko Open Relay – test sieci LTE / Wi-Fi</option><option value="direct">Bezpośredni – Cloudflare / Google STUN</option><option value="custom">Własny serwer TURN</option></select></label>
         <button type="button" class="btn-mini" id="onlineRelayTest">TEST SERWERA</button><div id="onlineRelayResult" role="status" style="padding:7px 0;white-space:pre-wrap;overflow-wrap:anywhere;">Test sprawdza uzyskanie adresu relay, nie wymaga drugiego telefonu.</div>
@@ -5224,7 +5230,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <div class="hud-top-actions">
     <button type="button" id="backToMenuBtn" class="btn-small btn-mobile-menu" title="Otwórz menu pauzy">☰ MENU</button>
     <div class="online-badge-hud hidden" id="onlineHudBadge">🌐 <span id="onlineHudCode">POKÓJ</span></div>
-    <button type="button" id="copyRoomHudBtn" class="btn-small hidden">KOPIUJ LINK</button>
+    <button type="button" id="copyRoomHudBtn" class="btn-small hidden" hidden style="display:none!important" tabindex="-1" aria-hidden="true"></button>
     <button type="button" class="btn-small" id="audioMuteBtn" aria-label="Wycisz dźwięk" aria-pressed="false">🔊</button>
     <button id="restart" class="btn-small">NOWA GRA</button>
   </div>
@@ -5491,6 +5497,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <div id="ckPlayersHud" class="ck-players-bar"></div>
   </div>
   <div class="ck-top-actions">
+    <span id="ckOnlineHud340" hidden role="status" style="align-self:center;max-width:50vw;padding:6px 9px;border-radius:10px;background:#102d25ed;color:#ffe5a0;font-size:12px"></span>
     <button type="button" id="ckBackToMenuBtn" class="btn-small btn-mobile-menu" title="Cofnij do menu (partia warcabów pozostaje w toku)">☰ MENU</button>
   </div>
 
@@ -5514,7 +5521,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </div>
 </section>
 
-<dialog id="ckPause327" aria-labelledby="ckPauseTitle327"><header><div><small>WARCABY · PAUZA</small><h2 id="ckPauseTitle327">Twoja rozgrywka</h2></div><button type="button" id="ckResume327">▶ Wznów grę</button></header><div class="ck327-panel ck328-layout"><p id="ckPauseInfo327"></p><h3 class="ck328-sectiontitle">Wygląd i komfort</h3><div id="ckPauseFields327"></div><p>Rozgrywka jest wstrzymana.</p></div><div class="ck327-actions"><button type="button" id="ckPauseMenu327">← Menu gier</button><button type="button" id="ckPauseRestart327">↻ Nowa partia</button></div></dialog>
+<dialog id="ckPause327" aria-labelledby="ckPauseTitle327"><header><div><small>WARCABY · PAUZA</small><h2 id="ckPauseTitle327">Twoja rozgrywka</h2></div><button type="button" id="ckResume327">▶ Wznów grę</button></header><div class="ck327-panel ck328-layout"><p id="ckPauseInfo327"></p><h3 class="ck328-sectiontitle">Wygląd i komfort</h3><div id="ckPauseFields327"></div><p id="ckPauseNote340">Rozgrywka jest wstrzymana.</p></div><div class="ck327-actions"><button type="button" id="ckPauseMenu327">← Menu gier</button><button type="button" id="ckPauseRestart327">↻ Nowa partia</button></div></dialog>
 <dialog id="escapeDialog374" aria-labelledby="escapeTitle374">
  <div class="esc374-wrap">
   <header><div><small>MINIGRA · WIĘZIENIE</small><h2 id="escapeTitle374">UCIECZKA Z WIĘZIENIA</h2></div><button id="escapeCancel374" type="button" aria-label="Wróć lub poddaj się">✕</button></header>
@@ -5619,7 +5626,7 @@ const PawnGL = (() => {
     return family[key] || family['#e34b43'];
   }
   // Podgrzanie cache podczas menu; znaczniki img współdzielą te same zasoby.
-  // 3.10.37: no eager decoded sprite cache; actual pawn images load on demand.
+  // 3.10.44: no eager decoded sprite cache; actual pawn images load on demand.
   return { sprite, contextCount:()=>0, renderAll(){}, clear(){} };
 })();
 
@@ -9252,97 +9259,18 @@ syncSceneLoop();
    LOGIKA ROZGRYWKI I PRZECIWNIKA KOMPUTEROWEGO (AI)
    ========================================================================= */
 let peerLibraryPromise=null;
-function loadOnlineLibrary(){
-  if(typeof window.Peer==='function')return Promise.resolve();
-  if(peerLibraryPromise)return peerLibraryPromise;
-  const urls=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
-  const task=(async()=>{for(const url of urls){
-    try{await new Promise((resolve,reject)=>{const el=document.createElement('script');let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);el.onload=el.onerror=null;if(ok&&typeof window.Peer==='function')resolve();else{el.remove();reject(new Error('PeerJS CDN'));}};const timer=setTimeout(()=>finish(false),8000);el.src=url;el.async=true;el.onload=()=>finish(true);el.onerror=()=>finish(false);document.head.appendChild(el);});return;}catch(e){}
-  }throw new Error('Nie można pobrać PeerJS z obu CDN.');})();
-  peerLibraryPromise=task;task.catch(()=>{if(peerLibraryPromise===task)peerLibraryPromise=null;});return task;
-}
 const OnlineSync = (() => {
-  let enabled = false;
-  let role = 'host';
-  let roomCode = '';
-  let peer = null;
-  let hostConn = null;
-  const guestConns = new Map();
-  const lobbyPeers = new Map();
-  let connected = false;
-  let onMessageCb = null;
-  let heartbeatTimer = null;
-  let reconnectTimer = null;
-  let reconnectAttempts = 0;
-  let lastHostMessage = 0;
-  let myClientId = 'p_' + Math.random().toString(36).slice(2, 12);
-  const seenMsgIds = new Set();
-  const MAX_RECONNECT_DELAY = 12000;
-
-  let generation=0, attemptTimer=null, accepted=false;
-  // PeerJS zakończył darmową usługę TURN. Nie używamy jej nieaktualnych adresów.
-  let diagLines=[];
-  function diag(msg){
-    const line=new Date().toLocaleTimeString('pl-PL')+' '+msg;
-    if(diagLines.at(-1)?.slice(9)===line.slice(9))return;
-    diagLines.push(line);diagLines=diagLines.slice(-45);
-    if($('onlineDiagLog'))$('onlineDiagLog').textContent=diagLines.join('\n');
-  }
-  async function peerOptions(){
-    const mode=$('onlineRelayMode').value;
-    const iceServers=[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}];
-    if(mode==='auto'||mode==='relay'){
-      // Publiczny współdzielony sekret opisany przez Open Relay dla uwierzytelniania coturn REST.
-      // Nie jest to prywatny klucz konta. Dane tymczasowe są generowane lokalnie.
-      const encoder=new TextEncoder();
-      const username=Math.floor(Date.now()/1000+12*3600)+':eurogra-'+crypto.randomUUID();
-      const key=await crypto.subtle.importKey('raw',encoder.encode('openrelayprojectsecret'),{name:'HMAC',hash:'SHA-1'},false,['sign']);
-      const signature=await crypto.subtle.sign('HMAC',key,encoder.encode(username));
-      const credential=btoa(String.fromCharCode(...new Uint8Array(signature)));
-      iceServers.push({urls:['turn:staticauth.openrelay.metered.ca:80?transport=udp','turn:staticauth.openrelay.metered.ca:80?transport=tcp','turn:staticauth.openrelay.metered.ca:443?transport=udp','turn:staticauth.openrelay.metered.ca:443?transport=tcp'],username,credential});
-    }else if(mode==='custom'){
-      const urls=$('onlineTurnUrl').value.trim().split(/[\s,]+/).filter(Boolean),username=$('onlineTurnUser').value.trim(),credential=$('onlineTurnPass').value;
-      if(!urls.length||urls.some(url=>!/^turns?:[^\s]+$/i.test(url))||!username||!credential)throw new Error('Uzupełnij adres, użytkownika i hasło własnego TURN.');
-      iceServers.push({urls,username,credential});
-    }
-    return {debug:1,config:{iceServers,iceTransportPolicy:mode==='relay'?'relay':'all',sdpSemantics:'unified-plan'}};
-  }
-  async function testRelay(){
-    const btn=$('onlineRelayTest'),output=$('onlineRelayResult');btn.disabled=true;output.textContent='Sprawdzanie serwerów…';
-    let pc,timer;const types=new Set(),errors=new Set();
-    try{
-      const options=await peerOptions();pc=new RTCPeerConnection(options.config);pc.createDataChannel('probe');
-      await new Promise((resolve,reject)=>{
-        timer=setTimeout(resolve,15000);
-        pc.onicecandidate=e=>{if(!e.candidate){resolve();return;}const t=e.candidate.type;if(t)types.add(t);output.textContent='Wykryto: '+[...types].join(', ');if(t==='relay')resolve();};
-        pc.onicecandidateerror=e=>{errors.add(String(e.errorCode||'?'));};
-        pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete')resolve();};
-        pc.createOffer().then(o=>pc.setLocalDescription(o)).catch(reject);
-      });
-      output.textContent=(types.has('relay')?'OK: otrzymano relay — serwer TURN przydzielił adres. Teraz połącz dwa telefony.':$('onlineRelayMode').value==='direct'?'Tryb bezpośredni: '+(types.has('srflx')?'STUN odpowiedział.':'Brak publicznego kandydata STUN.'):'Brak relay — serwer TURN nie przydzielił adresu w czasie testu. Spróbuj własnego TURN.')+'\nKandydaci: '+([...types].join(', ')||'brak')+(errors.size?' | błędy ICE: '+[...errors].join(', '):'');
-    }catch(e){output.textContent='Test nieudany: '+(e.message||'błąd konfiguracji');}
-    finally{clearTimeout(timer);pc?.close();btn.disabled=false;}
-  }
-  function diagnoseChannel(conn,valid){
-    const pc=conn.peerConnection;if(!pc||!pc.addEventListener)return;
-    const types=new Set();
-    pc.addEventListener('icecandidate',e=>{if(!valid()||!e.candidate)return;const t=e.candidate.type;if(t&&!types.has(t)){types.add(t);diag('Kandydat ICE: '+t);}});
-    pc.addEventListener('iceconnectionstatechange',()=>{if(!valid())return;diag('ICE: '+pc.iceConnectionState);if(pc.iceConnectionState==='failed')diag('Nie udało się zestawić WebRTC. Sprawdź wspólne Wi-Fi lub skonfiguruj działający TURN.');});
-    pc.addEventListener('connectionstatechange',()=>{if(valid())diag('WebRTC: '+pc.connectionState);});
-    pc.addEventListener('icecandidateerror',e=>{if(valid())diag('Błąd serwera ICE: '+(e.errorCode||'nieznany')+' '+String(e.url||'').split('?')[0]);});
-  }
-  function roomPeerId(){return 'eurogra3d-gh-room-'+roomCode;}
-  function clearAttempt(){clearTimeout(attemptTimer);attemptTimer=null;}
-  function current(g,p){return enabled&&generation===g&&peer===p;}
-
+  const endpoint='https://playfinity-rankings-production.up.railway.app/api/biznespoly';
+  let enabled=false,connected=false,role='host',roomCode='',myClientId='',onMessageCb=null,session=null;
+  const lobbyPeers=new Map(),seenMsgIds=new Set();
   function sanitizeCode(raw) {
-    return String(raw || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 10);
+    return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
   }
 
   function generateCode() {
     const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     let out = '';
-    for (let i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    for (let i = 0; i < 10; i++) out += chars[Math.floor(Math.random() * chars.length)];
     return out;
   }
 
@@ -9351,7 +9279,6 @@ const OnlineSync = (() => {
     const params = new URLSearchParams();
     params.set('room', cleanCode);
     params.set('role', 'guest');
-    params.set('relay', $('onlineRelayMode').value);
     if (playerCount) params.set('players', String(playerCount));
     const url = new URL(window.location.href);
     url.search = params.toString();
@@ -9364,7 +9291,7 @@ const OnlineSync = (() => {
     const txt = $('onlineStatusText');
     if (dot) dot.className = 'net-dot ' + state;
     if (txt) txt.textContent = msg;
-    diag(msg);
+
   }
 
   function getMyDisplayName() {
@@ -9393,53 +9320,6 @@ const OnlineSync = (() => {
     }
     listEl.innerHTML = items.join('');
     if (countEl) countEl.textContent = `${connectedEntries.length} / ${maxSeats} w pokoju`;
-  }
-
-  function emit(msg) {
-    if (!msg || typeof msg !== 'object' || !msg.type || msg.sender === myClientId) return;
-    if (msg.room && roomCode && msg.room !== roomCode) return;
-    if (role === 'guest') lastHostMessage = Date.now();
-    if (msg.msgId) {
-      if (seenMsgIds.has(msg.msgId)) return;
-      seenMsgIds.add(msg.msgId);
-      if (seenMsgIds.size > 800) {
-        const first = seenMsgIds.values().next().value;
-        seenMsgIds.delete(first);
-      }
-    }
-    // Host forwards each guest action once to the other guests.
-    if (role === 'host' && guestConns.size > 0 && msg.type.startsWith('remote_')) {
-      guestConns.forEach((conn, pid) => {
-        if (conn && conn.open && pid !== msg._fromPeerId) {
-          try { conn.send(msg); } catch (_) {}
-        }
-      });
-    }
-    if (onMessageCb) onMessageCb(msg);
-  }
-
-  function send(type, payload = {}) {
-    if (!enabled || !roomCode) return false;
-    const envelope = {
-      msgId: myClientId + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
-      sender: myClientId,
-      room: roomCode,
-      role,
-      type,
-      payload,
-      ts: Date.now(),
-      version: 2
-    };
-    if (role === 'host') {
-      guestConns.forEach(conn => {
-        if (conn && conn.open) {
-          try { conn.send(envelope); } catch (_) {}
-        }
-      });
-    } else if (hostConn && hostConn.open) {
-      try { hostConn.send(envelope); } catch (_) {}
-    }
-    return true;
   }
 
   function broadcastLobbyRoster() {
@@ -9494,99 +9374,74 @@ const OnlineSync = (() => {
     for(const entry of roster){if(entry&&typeof entry.clientId==='string'&&Number.isInteger(entry.slotIndex)&&entry.slotIndex>=0&&entry.slotIndex<4){lobbyPeers.set(entry.clientId,entry);if(draftPlayers[entry.slotIndex]){draftPlayers[entry.slotIndex].color=entry.color||draftPlayers[entry.slotIndex].color;draftPlayers[entry.slotIndex].pawn=normalizePawnType(entry.pawn);}}}
     renderLobbyRoster();
   }
-  function scheduleReconnect(reason){
-    if(!enabled||reconnectTimer)return;
-    connected=false;accepted=false;clearAttempt();
-    const old=hostConn;hostConn=null;if(old)try{old.close();}catch(e){}
-    const g=generation;const delay=Math.min(1000*Math.pow(1.7,reconnectAttempts++),MAX_RECONNECT_DELAY);
-    setStatus(`${reason} Ponowna próba za ${Math.ceil(delay/1000)} s.`, 'wait');
-    reconnectTimer=setTimeout(()=>{reconnectTimer=null;if(!enabled||g!==generation)return;
-      if(!peer||peer.destroyed){boot(g);return;}
-      if(peer.disconnected){try{peer.reconnect();watchAttempt(g,peer);}catch(e){boot(g);}return;}
-      if(!peer.open){boot(g);return;}
-      if(role==='guest')joinHost(g,peer);else{connected=true;setStatus(`Pokój ${roomCode} jest otwarty.`, 'ok');}
-    },delay);
-  }
-  function watchAttempt(g,p){clearAttempt();attemptTimer=setTimeout(()=>{if(!current(g,p))return;scheduleReconnect('Przekroczono czas połączenia.');},30000);}
-  function bindDataConn(conn,g,p){
-    const valid=()=>current(g,p)&&(role==='host'?guestConns.get(conn.peer)===conn:hostConn===conn);
-    diagnoseChannel(conn,valid);
-    conn.on('data',data=>{if(!valid()||!data||typeof data!=='object')return;
-      // Host only accepts gameplay from a registered guest; identity comes from the channel.
-      if(role==='host'&&data.type!=='hello'&&data.type!=='ping'&&!Array.from(lobbyPeers.values()).some(v=>v.peerId===conn.peer&&v.clientId===data.sender))return;
-      if(role==='guest'&&data.type==='seat_assigned'&&data.payload?.targetClientId===myClientId){accepted=true;connected=true;reconnectAttempts=0;clearAttempt();}
-      data._fromPeerId=conn.peer;emit(data);
-    });
-    const lost=()=>{if(!valid())return;if(role==='guest'){scheduleReconnect('Utracono połączenie z gospodarzem.');return;}
-      guestConns.delete(conn.peer);for(const [cid,info] of lobbyPeers.entries())if(info.peerId===conn.peer&&cid!==myClientId)lobbyPeers.delete(cid);
-      broadcastLobbyRoster();setStatus(`Gracz rozłączył się z pokoju ${roomCode}.`,'wait');};
-    conn.on('close',lost);conn.on('error',err=>{if(valid())diag('Błąd kanału: '+(err?.type||'WebRTC'));lost();});
-  }
-  function joinHost(g,p){
-    if(!current(g,p))return;
-    const old=hostConn;hostConn=null;if(old)try{old.close();}catch(e){}
-    accepted=false;connected=false;setStatus(`Łączenie z gospodarzem ${roomCode}…`,'wait');watchAttempt(g,p);
-    try{const c=p.connect(roomPeerId(),{reliable:true,serialization:'json'});if(!c)throw new Error('Brak kanału');hostConn=c;bindDataConn(c,g,p);
-      c.on('open',()=>{if(!current(g,p)||hostConn!==c)return;lastHostMessage=Date.now();setStatus('Kanał otwarty. Oczekiwanie na przydział miejsca…','wait');send('hello',{role:'guest',playerName:getMyDisplayName(),color:draftPlayers[Math.max(1,myOnlineSlot||1)]?.color||null,pawn:onlinePawnChoice});});
-    }catch(e){scheduleReconnect('Nie udało się otworzyć kanału WebRTC.');}
-  }
-  async function boot(g){
-    if(!enabled||generation!==g)return;
-    const previous=peer;peer=null;if(previous){
-      const oldGuests=[...guestConns.values()];guestConns.clear();for(const c of oldGuests)try{c.close();}catch(e){}
-      if(role==='host')for(const [id] of lobbyPeers)if(id!==myClientId)lobbyPeers.delete(id);
-      try{previous.destroy();}catch(e){}
-    }
-    try{
-      const options=await peerOptions();if(!enabled||generation!==g)return;diag('Sygnalizacja PeerJS Cloud; tryb '+$('onlineRelayMode').value+'; TURN: '+(options.config.iceServers.length>1?'skonfigurowany':'brak'));
-      const p=role==='host'?new window.Peer(roomPeerId(),options):new window.Peer(options);peer=p;watchAttempt(g,p);
-      p.on('open',id=>{if(!current(g,p))return;clearAttempt();clearTimeout(reconnectTimer);reconnectTimer=null;
-        if(role==='host'){connected=true;reconnectAttempts=0;const me=lobbyPeers.get(myClientId);if(me)me.peerId=id;setStatus(`Pokój ${roomCode} otwarty. Wyślij link znajomym.`, 'ok');broadcastLobbyRoster();}
-        else joinHost(g,p);
-      });
-      p.on('connection',conn=>{if(!current(g,p)||role!=='host'){try{conn.close();}catch(e){}return;}
-        const old=guestConns.get(conn.peer);guestConns.set(conn.peer,conn);if(old&&old!==conn)try{old.close();}catch(e){}bindDataConn(conn,g,p);
-        conn.on('open',()=>{if(current(g,p)&&guestConns.get(conn.peer)===conn)setStatus('Nowy kanał otwarty. Oczekiwanie na dane gracza…','wait');});
-      });
-      p.on('disconnected',()=>{if(!current(g,p))return;if(role==='guest'&&hostConn?.open&&accepted){try{p.reconnect();}catch(e){}return;}scheduleReconnect('Rozłączono z serwerem sygnalizacji.');});
-      p.on('error',err=>{if(!current(g,p))return;const type=err?.type||'P2P';
-        if(type==='unavailable-id'&&role==='host'){clearAttempt();clearTimeout(reconnectTimer);reconnectTimer=null;connected=false;setStatus(`Kod ${roomCode} jest zajęty. Utwórz nowy kod.`, 'err');return;}
-        if(role==='guest'&&type==='peer-unavailable')scheduleReconnect(`Nie znaleziono gospodarza pokoju ${roomCode}.`);
-        else if(role==='host'&&connected&&type==='peer-unavailable')return;
-        else scheduleReconnect(`Błąd połączenia (${type}).`);
-      });
-    }catch(e){scheduleReconnect('Nie można uruchomić PeerJS.');}
-  }
-  function connect(code,chosenRole,cb){
-    disconnect();diagLines=[];enabled=true;const g=generation;roomCode=sanitizeCode(code)||generateCode();role=chosenRole==='guest'?'guest':'host';onMessageCb=cb;reconnectAttempts=0;lastHostMessage=Date.now();seenMsgIds.clear();myOnlineSlot=role==='host'?0:1;
-    diag('BIZNESPOLY 3.9.50 | '+(role==='host'?'gospodarz':'gość')+' | pokój '+roomCode+' | HTTPS: '+(window.isSecureContext?'tak':'nie'));
-    if($('onlineRelayMode').value==='custom'&&(!$('onlineTurnUrl').value.trim()||!$('onlineTurnUser').value.trim()||!$('onlineTurnPass').value)){enabled=false;setStatus('Uzupełnij dane własnego TURN.','err');return roomCode;}
-    if(role==='host')registerLobbyPeer(myClientId,getMyDisplayName(),'host',null,0,null,onlinePawnChoice);
-    renderLobbyRoster();setStatus('Wczytywanie silnika połączeń…','wait');
-    if(!window.isSecureContext||typeof RTCPeerConnection!=='function'){enabled=false;setStatus('Otwórz grę przez HTTPS (GitHub Pages) w przeglądarce obsługującej WebRTC.','err');return roomCode;}
-    loadOnlineLibrary().then(()=>{if(enabled&&generation===g)boot(g);}).catch(()=>{if(enabled&&generation===g){enabled=false;setStatus('Nie można pobrać PeerJS. Sprawdź internet i kliknij Połącz ponownie.','err');}});
-    heartbeatTimer=setInterval(()=>{if(!enabled||generation!==g)return;if(role==='host'){if(connected)broadcastLobbyRoster();}else if(hostConn?.open&&accepted){send('ping',{ts:Date.now()});if(Date.now()-lastHostMessage>45000)scheduleReconnect('Brak odpowiedzi gospodarza.');}},5000);
-    return roomCode;
-  }
-  function disconnect(){
-    generation++;enabled=false;connected=false;accepted=false;onMessageCb=null;clearAttempt();clearInterval(heartbeatTimer);heartbeatTimer=null;clearTimeout(reconnectTimer);reconnectTimer=null;
-    const old=hostConn;hostConn=null;if(old)try{old.close();}catch(e){}const guests=[...guestConns.values()];guestConns.clear();for(const c of guests)try{c.close();}catch(e){}const p=peer;peer=null;if(p)try{p.destroy();}catch(e){}lobbyPeers.clear();
-  }
 
-  $('onlineRelayTest').addEventListener('click',testRelay);
-  return {
-    sanitizeCode, generateCode, getInviteUrl, setStatus, connect, disconnect, send,
-    registerLobbyPeer, renderLobbyRoster, replaceRoster,
-    getLobbyPeers: () => Array.from(lobbyPeers.values()),
-    isEnabled: () => enabled,
-    isConnected: () => connected,
-    getRole: () => role,
-    getRoomCode: () => roomCode,
-    getClientId: () => myClientId
-  };
+  function alive(x){return !!x&&enabled&&session===x;}
+  async function request(x,data){
+    const ctrl=new AbortController();x.controllers.add(ctrl);const timeout=setTimeout(()=>ctrl.abort(),6500);
+    try{const t=window.PFRanking?.invitationToken?.();if(!t)throw Error('Brak profilu rankingowego.');
+      const url=data?endpoint:endpoint+'?'+new URLSearchParams({room:x.room,epoch:x.epoch,after:String(x.cursor)});
+      const res=await fetch(url,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+t,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify({room:x.room,...data})}:{}),signal:ctrl.signal,cache:'no-store'});
+      const result=await res.json();if(!res.ok){const e=Error(result.error||'Błąd Railway');e.status=res.status;throw e;}return result;
+    }finally{clearTimeout(timeout);x.controllers.delete(ctrl);}
+  }
+  function syncControls(){if(activeMatchSession.euroActive&&gameMode==='online')syncControlButtonsForTurn();}
+  function health(x,ok){if(!alive(x))return;const was=connected;connected=ok&&(role==='host'||x.accepted);if(was!==connected)syncControls();}
+  function send(type,payload={}){
+    const x=session;if(!alive(x)||!x?.epoch)return false;
+    if(x.out.length>=150){health(x,false);setStatus('Kolejka sieci pełna. Połącz ponownie.','err');return false;}
+    // Coalesce periodic roster messages; preserve order of actual game actions.
+    if(type==='lobby_roster'&&x.out.some((m,i)=>m.type===type&&i>0))return true;
+    x.out.push({msgId:crypto.randomUUID(),type,payload});flush(x);return true;
+  }
+  async function flush(x){if(!alive(x)||x.sending||!x.epoch||!x.out.length)return;x.sending=true;
+    try{while(alive(x)&&x.out.length){const m=x.out[0];await request(x,{action:'send',epoch:x.epoch,message:m});if(!alive(x))return;x.out.shift();}}
+    catch(e){if(alive(x)){health(x,false);setStatus('Wysyłanie wstrzymane · ponawiam połączenie z Railway.','wait');if(e.status===400||e.status===403||e.status===404){x.fatal=true;setStatus(e.message+' · połącz ponownie.','err');}}}
+    finally{x.sending=false;}
+  }
+  function deliver(x,msg){
+    if(!msg||msg.room!==roomCode||msg.sender===myClientId||seenMsgIds.has(msg.msgId))return;
+    if(role==='host'&&msg.role==='guest'&&!['hello','ping'].includes(msg.type)&&!lobbyPeers.has(msg.sender))return;
+    if(role==='guest'&&msg.role==='guest'&&!msg.type.startsWith('remote_'))return;
+    if(msg.type.startsWith('remote_')&&(!activeMatchSession.euroActive||!players[turn]||players[turn].clientId!==msg.sender))return;
+    seenMsgIds.add(msg.msgId);if(seenMsgIds.size>1500)seenMsgIds.delete(seenMsgIds.values().next().value);
+    if(role==='guest'&&msg.type==='seat_assigned'&&msg.payload?.targetClientId===myClientId){x.accepted=true;health(x,true);}
+    onMessageCb?.(msg);
+  }
+  function drain(x){if(!alive(x))return;
+    while(x.in.length){const msg=x.in[0];if(activeMatchSession.euroActive&&(rolling||pawnMoving355)&&['remote_throw','remote_buy','remote_end_turn','remote_building','state_sync'].includes(msg.type))break;
+      x.in.shift();try{deliver(x,msg);}catch(e){console.error('BiznesPoly relay message',e);health(x,false);x.fatal=true;setStatus('Błąd synchronizacji gry. Połącz ponownie.','err');break;}}
+  }
+  function schedule(x,ms=850){if(!alive(x)||x.fatal)return;clearTimeout(x.timer);x.timer=setTimeout(()=>tick(x),ms);}
+  async function tick(x){if(!alive(x)||x.fatal)return;
+    try{
+      if(!x.epoch){
+        if(!window.PFRanking?.invitationRegister||!window.PlayfinityProfile?.id){schedule(x,750);return;}
+        if(!x.registered){await window.PFRanking.invitationRegister();if(!alive(x))return;x.registered=true;}
+        const d=await request(x,{action:role==='host'?'create':'join'});if(!alive(x))return;
+        if(typeof d.epoch!=='string'||typeof d.clientId!=='string'||!Number.isSafeInteger(d.cursor))throw Error('Niepoprawne dane Railway');
+        x.epoch=d.epoch;x.cursor=d.cursor;myClientId=d.clientId;
+        if(role==='host'){health(x,true);registerLobbyPeer(myClientId,getMyDisplayName(),'host',null,0,null,onlinePawnChoice);setStatus('Pokój '+roomCode+' otwarty · Railway.','ok');}
+        else{setStatus('Połączono z Railway · oczekiwanie na gospodarza.','wait');hello(x);}
+      }
+      if(x.out.length)flush(x);
+      const d=await request(x);if(!alive(x))return;
+      if(!Number.isSafeInteger(d.cursor)||d.cursor<x.cursor||!Array.isArray(d.messages))throw Error('Niepoprawna kolejka wiadomości');
+      x.cursor=d.cursor;x.in.push(...d.messages);drain(x);
+      if(!x.fatal){const was=connected;health(x,x.out.length===0||was);if(connected&&!was)setStatus('Połączono ponownie · Railway.','ok');}
+      if(role==='guest'&&!x.accepted&&Date.now()-x.lastHello>4000)hello(x);
+      if(role==='host'&&Date.now()-x.lastRoster>8000){x.lastRoster=Date.now();broadcastLobbyRoster();}
+      x.failures=0;schedule(x,document.hidden?2200:850);
+    }catch(e){if(!alive(x))return;health(x,false);x.failures++;
+      if(e.status===403||e.status===400||(x.epoch&&e.status===404)||(e.status===409&&!x.epoch)){x.fatal=true;setStatus(e.message+' · połącz ponownie.','err');return;}
+      setStatus((e.status===404?'Oczekiwanie na gospodarza.':'Brak połączenia z Railway.')+' Ponawiam…','wait');schedule(x,Math.min(6000,1000*x.failures));}
+  }
+  function hello(x){x.lastHello=Date.now();send('hello',{role:'guest',playerName:getMyDisplayName(),color:draftPlayers[Math.max(1,myOnlineSlot||1)]?.color||null,pawn:onlinePawnChoice});}
+  function connect(code,chosenRole,cb){disconnect();enabled=true;role=chosenRole==='guest'?'guest':'host';roomCode=sanitizeCode(code)||generateCode();onMessageCb=cb;myOnlineSlot=role==='host'?0:1;seenMsgIds.clear();myClientId='';
+    const x={room:roomCode,epoch:null,cursor:0,controllers:new Set(),out:[],in:[],accepted:false,sending:false,fatal:false,registered:false,failures:0,lastHello:0,lastRoster:0,timer:null};session=x;renderLobbyRoster();setStatus('Łączenie z Railway…','wait');schedule(x,0);return roomCode;}
+  function disconnect(){const x=session;session=null;enabled=false;connected=false;onMessageCb=null;if(x){clearTimeout(x.timer);for(const ctrl of x.controllers)ctrl.abort();}lobbyPeers.clear();seenMsgIds.clear();}
+  return {sanitizeCode,generateCode,getInviteUrl,setStatus,connect,disconnect,send,registerLobbyPeer,renderLobbyRoster,replaceRoster,getLobbyPeers:()=>Array.from(lobbyPeers.values()),isEnabled:()=>enabled,isConnected:()=>connected,getRole:()=>role,getRoomCode:()=>roomCode,getClientId:()=>myClientId};
 })();
 
-{const relayMode=new URLSearchParams(location.search).get('relay');if(['auto','relay','direct','custom'].includes(relayMode))$('onlineRelayMode').value=relayMode;}
 let gameMode = 'local'; // 'local' | 'online'
 let myOnlineSlot = 0;
 
@@ -9594,7 +9449,7 @@ function isLocalHumanTurn() {
   const p = players[turn];
   if (!p || p.isAI || p.bankrupt || (gameMode==='local'&&(financeDebt||financeWinner!==null))) return false;
   if (gameMode === 'online') {
-    return p.slotIndex === myOnlineSlot;
+    return OnlineSync.isConnected() && p.slotIndex === myOnlineSlot;
   }
   return true;
 }
@@ -11443,6 +11298,8 @@ function setGameModeUI(mode) {
   syncGodModeUI();
   $('modeLocalBtn').classList.toggle('active', gameMode === 'local');
   $('modeOnlineBtn').classList.toggle('active', gameMode === 'online');
+  $('pfSetupModeTitle339').textContent=gameMode==='online'?'Rozgrywka online':'Liczba graczy';
+  $('pfSetupModeDesc339').textContent=gameMode==='online'?'Skonfiguruj pokój i poczekaj na graczy.':'Ustaw uczestników rozgrywki lokalnej.';
   $('onlineBox').classList.toggle('hidden', gameMode !== 'online');
   // Konfiguracja lokalnych pionków (Gracz 1 / Komputer 1) nie jest używana w trybie ONLINE.
   $('playerConfigs').classList.toggle('hidden', gameMode === 'online');
@@ -11586,22 +11443,9 @@ async function copyInviteLinkFromCode() {
   showLinkCopyFallback(link);
 }
 
-$('copyInviteBtn').onclick = copyInviteLinkFromCode;
+$('copyInviteBtn').onclick = null;
 $('onlineDiagCopy').onclick=async()=>{const report=$('onlineDiagLog').textContent;if(await copyTextToClipboard(report)){$('onlineDiagCopy').textContent='Skopiowano raport';}else{prompt('Skopiuj raport połączenia:',report);}};
-if ($('copyRoomHudBtn')) {
-  $('copyRoomHudBtn').onclick = async () => {
-    const code = OnlineSync.getRoomCode() || OnlineSync.sanitizeCode($('roomCodeInput')?.value);
-    const countVal = +$('count')?.value || players.length || 2;
-    const link = OnlineSync.getInviteUrl(code, countVal);
-    const copied = await copyTextToClipboard(link);
-    if (copied) {
-      say('Skopiowano link do pokoju ' + code);
-    } else {
-      say('Link do pokoju ' + code + ': ' + link);
-      prompt('Skopiuj link do pokoju:', link);
-    }
-  };
-}
+$('copyRoomHudBtn').onclick=null;
 
 // Automatyczne wejście w tryb online jeśli otwarto link z parametrem ?room=
 function initFromQuery() {
@@ -11704,7 +11548,7 @@ function selectMenuGame(gameKey) {
 }
 
 document.querySelectorAll('#gameSelector .game-card-btn').forEach(btn => {
-  btn.onclick = () => { if(btn.dataset.game==='flappy'){window.FlappyWings.open();return;} if(btn.dataset.game==='platformer'){PixelPrzygoda.open();return;} if(btn.dataset.game==='chess')return; selectMenuGame(btn.dataset.game); MainMenu.show('play'); };
+  btn.onclick = () => { if(btn.dataset.game==='flappy'){window.FlappyWings.open();return;} if(btn.dataset.game==='platformer'){PixelPrzygoda.open();return;} if(btn.dataset.game==='chess')return; if(gameMode!=='local')setGameModeUI('local'); selectMenuGame(btn.dataset.game); MainMenu.show('play'); };
 });
 
 $('start').onclick = () => {
@@ -12158,6 +12002,7 @@ const CheckersEngine = (() => {
   ];
   let gameOver = false;
   let captureRound314='',captureSerial314=0;
+  let onlineRound340=null,onlineSeq340=-1;
   let aiTimer = null;
   const recoveryKey326='playfinity.checkers.recovery.v1';
   function readRaw326(){
@@ -12175,7 +12020,7 @@ const CheckersEngine = (() => {
   }
   function readRecovery(){const s=readRaw326();return s&&!s.finished?s:null;}
   function saveCheckpoint326(){
-    if(!activeMatchSession.ckActive||!captureRound314||!PlayfinityProfile.id)return false;
+    if(onlineRound340||!activeMatchSession.ckActive||!captureRound314||!PlayfinityProfile.id)return false;
     try{localStorage.setItem(recoveryKey326,JSON.stringify({version:1,profile:PlayfinityProfile.id,date:Date.now(),round:captureRound314,serial:captureSerial314,people:ckPlayers,board:boardState,side:sideTurn,chain:chainPiece,finished:gameOver}));return true;}catch(e){return false;}
   }
   function syncRound326(s){
@@ -12391,6 +12236,7 @@ const CheckersEngine = (() => {
   }
 
   function start(playerConfigs) {
+    if(onlineRound340){alert("Zakończ najpierw partię online.");return;}
     if(readRecovery()&&!confirm('Rozpocząć nowe Warcaby? Poprzednia zapisana partia zostanie zastąpiona.'))return;
     flushRecovery();
     captureRound314=window.crypto?.randomUUID?.()||Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)+"-"+Math.random().toString(36).slice(2);captureSerial314=0;
@@ -12506,7 +12352,7 @@ const CheckersEngine = (() => {
   }
 
   function handleCellClick(r, c) {
-    if (gameOver) return;
+    if (gameOver || (onlineRound340&&(sideTurn!==onlineRound340.you||!window.CKOnline340?.canMove()))) return;
     const activePlayer = getActivePlayer();
     if (activePlayer.isAI) return;
 
@@ -12516,7 +12362,7 @@ const CheckersEngine = (() => {
         m => m.fromR === selectedCell.r && m.fromC === selectedCell.c && m.toR === r && m.toC === c
       );
       if (chosenMove) {
-        executeMove(chosenMove);
+        if(onlineRound340)window.CKOnline340.move(chosenMove);else executeMove(chosenMove);
         return;
       }
     }
@@ -12615,7 +12461,7 @@ const CheckersEngine = (() => {
         const hintMove = targetMap.get(key);
 
         if (isSel) cell.classList.add('selected');
-        if (!activePlayer.isAI && movableOrigins.has(key)) {
+        if (!activePlayer.isAI && (!onlineRound340||sideTurn===onlineRound340.you) && movableOrigins.has(key)) {
           cell.classList.add('playable');
           if (isCaptureMandatory) cell.classList.add('must-capture');
         }
@@ -12659,6 +12505,7 @@ const CheckersEngine = (() => {
   }
 
   function suspendToMenu() {
+    if(onlineRound340){stop();$('setup').classList.remove('hidden');MainMenu.show('home');return;}
     clearTimer();
     saveCheckpoint326();
     $('checkersGame').classList.add('hidden');
@@ -12691,15 +12538,34 @@ const CheckersEngine = (() => {
 
   function stop() {
     clearTimer();
+    if(onlineRound340){onlineRound340=null;onlineSeq340=-1;window.CKOnline340?.leave();$('ckOnlineHud340').hidden=true;$('ckPlayAgainBtn').hidden=false;$('ckPauseRestart327').hidden=false;}
     activeMatchSession.ckActive = false;
     $('checkersGame').classList.add('hidden');
     updateResumeBanner();
   }
 
-  function openPause327(){if(!activeMatchSession.ckActive||gameOver||$('checkersGame').classList.contains('hidden')||$('ckPause327').open)return;clearTimer();saveCheckpoint326();CKSettings327.fill('ckPauseFields327',false,ckPlayers.some(p=>p.isAI)?'ai':'local');$('ckPauseInfo327').textContent='Ruch: '+getActivePlayer().name; $('ckPause327').showModal();}
+  function openPause327(){if(!activeMatchSession.ckActive||gameOver||$('checkersGame').classList.contains('hidden')||$('ckPause327').open)return;clearTimer();saveCheckpoint326();CKSettings327.fill('ckPauseFields327',false,ckPlayers.some(p=>p.isAI)?'ai':'local');$('ckPauseInfo327').textContent='Ruch: '+getActivePlayer().name;$('ckPauseNote340').textContent=onlineRound340?'Gra online trwa nadal. Możesz powrócić do pokoju za pomocą kodu lub zaproszenia.':'Rozgrywka jest wstrzymana.'; $('ckPause327').showModal();}
   $('ckPause327').addEventListener('close',()=>{if(activeMatchSession.ckActive&&!$('checkersGame').classList.contains('hidden')){render();scheduleAiIfNeeded();}});
   document.addEventListener('visibilitychange',()=>{if(!activeMatchSession.ckActive)return;if(document.hidden){clearTimer();saveCheckpoint326();}else scheduleAiIfNeeded();});
-  return { start, stop, suspendToMenu, resumeFromMenu, getStatusSummary, readRecovery,restoreRecovery,flushRecovery,openPause327,restartRound: () => start(ckPlayers) };
+  function applyOnline340(data){
+    const st=data.state;if(!data.black||!st)return;
+    if(onlineRound340&&onlineRound340.id!==data.id)return;
+    if(!onlineRound340){
+      if(activeMatchSession.ckActive||activeMatchSession.euroActive)throw Error('Zakończ aktywną partię.');
+      clearTimer();clearAiTimers();onlineRound340={id:data.id,you:data.you};onlineSeq340=-1;
+      ckPlayers=[{name:data.white,side:'white',isAI:false},{name:data.black,side:'black',isAI:false}];
+      activeMatchSession.ckActive=true;activeMatchSession.euroActive=false;
+      $('setup').classList.add('hidden');$('game').classList.add('hidden');$('checkersGame').classList.remove('hidden');$('resumeMatchBanner').classList.add('hidden');$('ckWinModal').classList.add('hidden');
+      $('ckPlayAgainBtn').hidden=true;$('ckPauseRestart327').hidden=true;$('ckOnlineHud340').hidden=false;
+    }
+    if(st.seq<=onlineSeq340)return;
+    onlineSeq340=st.seq;boardState=cloneBoard(st.board);sideTurn=st.side;chainPiece=st.chain;selectedCell=sideTurn===data.you?chainPiece:null;gameOver=st.finished;validMoves=gameOver?[]:computeAllLegalMoves(boardState,sideTurn,chainPiece).moves;
+    const opponent=data.you==='white'?'black':'white';const captures=12-countPieces(opponent).total;
+    window.PFRanking?.recoverCheckersRound(data.id,captures,gameOver?sideTurn!==data.you:null);
+    render();
+    if(gameOver){window.PFSocial342?.finished('checkers',data.room);const winner=ckPlayers.find(p=>p.side!==sideTurn);MainMenu.archiveCheckers(winner,ckPlayers,data.id);if($('ckPause327').open)$('ckPause327').close();$('ckWinTitle').textContent='Wygrywa '+winner.name+'!';$('ckWinDesc').textContent=winner.side===data.you?'Wygrałeś partię online.':'Przeciwnik wygrał partię online.';$('ckWinSub').textContent='Warcaby · rozgrywka online';$('ckWinModal').classList.remove('hidden');}
+  }
+  return { start, stop, suspendToMenu, resumeFromMenu, getStatusSummary, readRecovery,restoreRecovery,flushRecovery,openPause327,applyOnline340,isOnline340:()=>!!onlineRound340,restartRound: () => start(ckPlayers) };
 })();
 
 if ($('ckBackToMenuBtn')) {
@@ -12708,7 +12574,7 @@ if ($('ckBackToMenuBtn')) {
 $('ckContinue327').onclick=()=>{if(activeMatchSession.euroActive)return;if(activeMatchSession.ckActive)CheckersEngine.resumeFromMenu();else CheckersEngine.restoreRecovery();};
 $('ckRank327').onclick=()=>window.PFRanking.open('checkers');
 $('ckResume327').onclick=()=>$('ckPause327').close();
-$('ckPauseMenu327').onclick=()=>{CheckersEngine.suspendToMenu();$('ckPause327').close();};
+$('ckPauseMenu327').onclick=()=>{if(CheckersEngine.isOnline340()&&!confirm('Opuścić planszę? Do pokoju można wrócić za pomocą kodu lub zaproszenia.'))return;CheckersEngine.suspendToMenu();$('ckPause327').close();};
 $('ckPauseRestart327').onclick=()=>{$('ckPause327').close();CheckersEngine.restartRound();};
 $('ckPlayAgainBtn').onclick = () => CheckersEngine.restartRound();
 $('ckWinMenuBtn').onclick = () => {
@@ -13135,6 +13001,7 @@ function financeHumanLoss314(player,place){
 $('financeLoss314').addEventListener('cancel',e=>e.preventDefault());
 $('financeLoss314Menu').onclick=()=>{$('financeLoss314').close();clearAiTimers();$('game').classList.add('hidden');$('setup').classList.remove('hidden');MainMenu.show('home',false);};
 function financeVictory(seat){
+ if(gameMode==='online')window.PFSocial342?.finished('eurogra',OnlineSync.getRoomCode());
  financeWinner=seat;turn=seat;clearAiTimers();$('roll').disabled=true;$('buy').classList.add('hidden');$('end').classList.add('hidden');render();
  $('financeWinner').textContent=players[seat].name+' wygrywa EuroGrę!';
  const eliminatedOrder=euroStats.history.filter(e=>e.kind==='bankrupt').map(e=>e.entries?.[0]?.[0]);
@@ -14278,32 +14145,83 @@ if(hosted()){setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)sync
  function publicBadges(rows){const list=el('div','pf334-badges');for(const a of rows){if(a.value!==null){const item=badgeRows([a]);list.append(item.firstElementChild);continue;}const item=el('div','pf334-badge unknown'),body=el('div','pf334-badge-body');body.append(el('strong','',a.title),el('small','','Brak zsynchronizowanych danych'));item.append(el('div','pf334-medal','?'),body);list.append(item);}return list;}
  function renderPublic(p,selected){if(!p)throw Error('Brak danych');const m=publicModel(p);publicBody.replaceChildren();const hero=el('section','pf334-hero'),head=el('div','pf334-head'),pic=el('div','pf334-avatar',Number.isInteger(p.avatar)&&avatars[p.avatar]?avatars[p.avatar]:'👤'),name=el('div','pf334-name');name.append(el('small','','PROFIL PUBLICZNY'),el('strong','',String(p.name||'Gracz')),el('span','',p.complete?`Poziom ${m.level} · ${titleLevel(m.level)}`:`Poziom co najmniej ${m.level} · niepełne dane`));head.append(pic,name);hero.append(head);const totals=el('div','pf334-stats');totals.append(stat('Punkty rankingowe',m.points.global),stat(p.complete?'Zdobyte odznaki':'Potwierdzone odznaki',m.done.length),stat('Wszystkie odznaki',m.all.length));hero.append(totals);if(p.complete)hero.append(meter(m.done.length%5,5));else hero.append(el('p','pf-public-note','Gracz nie przesłał jeszcze pełnego profilu. Awatar i brakujące statystyki pojawią się po synchronizacji nowej wersji.'));publicBody.append(hero);
  for(const g of [...games,'global']){const section=el('details','pf-public-section'),summary=el('summary'),n=m.rows[g].filter(a=>a.value!==null&&a.value>=a.target).length;section.open=g===selected;summary.append(el('strong','',icons[g]+' '+(g==='global'?'Osiągnięcia ogólne':titles[g])+' ›'),el('small','',`${fmt(m.points[g])} pkt · ${n}/${m.rows[g].length} odznak`));section.append(summary);if(publicLabels[g]){const stats=el('div','pf334-stats');for(const [k,l] of Object.entries(publicLabels[g])){const v=m.values[g]?.[k];if(typeof v==='number')stats.append(stat(l,v));}if(stats.children.length)section.append(stats);}section.append(publicBadges(m.rows[g]));publicBody.append(section);}publicBody.append(el('p','pf-public-note','Podgląd statystyk gracza. Dane aktualizują się po synchronizacji; nie zawierają prywatnych zapisów partii ani klucza rankingu.'));}
- async function showPublic(row,game,loader,remote=false){const serial=++publicSerial;publicBody.replaceChildren(el('div','pf334-hero',String(row.name||'Gracz')),el('p','pf-public-note','Wczytywanie profilu…'));if(!publicDlg.open)publicDlg.showModal();try{const p=await loader();if(publicDlg.open&&serial===publicSerial){renderPublic(p,game);if(remote)window.PFInvites337?.attach(publicBody,row);}}catch(e){if(!publicDlg.open||serial!==publicSerial)return;publicBody.replaceChildren(el('div','pf334-hero',String(row.name||'Gracz')),el('p','pf-public-note','Nie udało się pobrać profilu. Spróbuj ponownie po połączeniu z serwerem.'));const retry=el('button','','Ponów próbę');retry.type='button';retry.onclick=()=>showPublic(row,game,loader,remote);publicBody.append(retry);}}
+ async function showPublic(row,game,loader,remote=false){const serial=++publicSerial;publicBody.replaceChildren(el('div','pf334-hero',String(row.name||'Gracz')),el('p','pf-public-note','Wczytywanie profilu…'));if(!publicDlg.open)publicDlg.showModal();try{const p=await loader();if(publicDlg.open&&serial===publicSerial){renderPublic(p,game);if(remote){window.PFInvites337?.attach(publicBody,row);window.PFSocial342?.attach(publicBody,row,p.presence);}}}catch(e){if(!publicDlg.open||serial!==publicSerial)return;publicBody.replaceChildren(el('div','pf334-hero',String(row.name||'Gracz')),el('p','pf-public-note','Nie udało się pobrać profilu. Spróbuj ponownie po połączeniu z serwerem.'));const retry=el('button','','Ponów próbę');retry.type='button';retry.onclick=()=>showPublic(row,game,loader,remote);publicBody.append(retry);}}
  window.PFPlayer334={overview,detail,changed,model,publicSnapshot,localPublic,showPublic};changed();
 })();
 </script>
-<style>#pfInvites337{width:min(620px,94vw);max-height:88dvh;overflow:auto;background:#132c23;color:#f8edda;border:1px solid #aa925b;border-radius:20px;padding:0}#pfInvites337::backdrop{background:#06140eb0}#pfInvites337 section{margin:8px 0}.pf-invite-actions{display:flex;flex-wrap:wrap;gap:8px}.pf-invite-actions button,.pf-invite-profile{min-height:44px}.pf-invite-new{outline:2px solid #e9c66b}#pfLobbyInvites337{white-space:normal}</style>
+<style>#ckLobby340{width:min(500px,92vw);max-height:88dvh;overflow:auto;background:#132c23;color:#f8edda;border:1px solid #aa925b;border-radius:20px;padding:18px}#ckLobby340::backdrop{background:#06140eb0}#ckLobby340 input{width:100%;padding:12px;text-transform:uppercase;background:#0a211a;color:white;border:1px solid #aa925b;border-radius:10px;user-select:text}#ckLobby340 .ck340-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#ckLobby340 button{min-height:44px}#ckPlayAgainBtn[hidden],#ckPauseRestart327[hidden],#ckOnlineHud340[hidden]{display:none!important}</style>
+<script>
+(()=>{'use strict';
+ const q=id=>document.getElementById(id),api='https://playfinity-rankings-production.up.railway.app/api/checkers';
+ const dlg=document.createElement('dialog');dlg.id='ckLobby340';dlg.innerHTML='<h2>⚫ Warcaby online</h2><p id="ckLobbyStatus340" role="status">Utwórz pokój lub dołącz za pomocą kodu.</p><label for="ckRoom340">Kod pokoju</label><input id="ckRoom340" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="ck340-actions"><button id="ckConnect340" type="button">Połącz</button><button id="ckLobbyBack340" type="button">Wróć</button></div><p>Gospodarz gra białymi. Przeciwnik gra czarnymi. Pokój jest aktywny przez 24 godziny od ostatniego ruchu.</p>';document.body.append(dlg);
+ let session=null,serial=0,busy=false,timer=null,ready=false,mode='join';
+ const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[x%32]).join('');
+ function valid(s){return /^[A-Z0-9]{10}$/.test(s);}
+ function canOpen(){return !!window.PlayfinityProfile?.id&&!document.hidden&&!q('setup').classList.contains('hidden')&&!activeMatchSession.euroActive&&!activeMatchSession.ckActive&&!OnlineSync.isEnabled()&&!document.querySelector('#pixelGameDialog[open],#flappyWingsDialog[open]');}
+ function status(text){q('ckLobbyStatus340').textContent=text;q('ckOnlineHud340').textContent=text;}
+ async function request(room,data){const token=window.PFRanking?.invitationToken?.();if(!token)throw Error('Brak profilu rankingowego.');const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),6500);try{const r=await fetch(api+(data?'':'?room='+encodeURIComponent(room)),{method:data?'POST':'GET',headers:{Authorization:'Bearer '+token,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify({...data,room})}:{}),signal:ctrl.signal,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Błąd serwera');return d;}finally{clearTimeout(timeout);}}
+ function leave(){serial++;session=null;ready=false;busy=false;clearInterval(timer);timer=null;if(dlg.open)dlg.close();}
+ function accept(data){if(!session||data.room!==session.room)return;if(session.data&&data.state.seq<session.data.state.seq)return;session.data=data;ready=!!data.black;if(ready){if(dlg.open)dlg.close();CheckersEngine.applyOnline340(data);status((data.state.finished?'Partia zakończona':data.state.side===data.you?'Twój ruch':'Ruch przeciwnika')+' · '+data.room);}else status('Oczekiwanie na przeciwnika · '+data.room);}
+ async function poll(){if(!session||busy||document.hidden)return;const generation=serial;busy=true;try{const d=await request(session.room);if(serial===generation)accept(d);}catch(e){if(serial===generation)status('Brak synchronizacji · ponawiam…');}finally{if(serial===generation)busy=false;}}
+ async function enter(room,role){if(!canOpen()||session)throw Error('Najpierw zakończ aktywną grę lub pokój.');if(!valid(room))throw Error('Wpisz poprawny kod pokoju (10 znaków).');for(const d of document.querySelectorAll('dialog[open]'))if(d!==dlg)d.close();q('ckRoom340').value=room;if(!dlg.open)dlg.showModal();q('ckConnect340').disabled=true;status('Łączenie…');const generation=++serial;session={room,data:null};busy=true;try{await window.PFRanking.invitationRegister();const d=await request(room,{action:role==='host'?'create':'join'});if(serial!==generation)return;accept(d);timer=setInterval(poll,1600);}catch(e){if(serial===generation){session=null;ready=false;status(e.message||'Nie udało się połączyć.');}}finally{if(serial===generation){busy=false;q('ckConnect340').disabled=!!session;}}}
+ function open(role){if(!canOpen()||session){alert('Najpierw zakończ aktywną grę lub pokój.');return;}mode=role==='host'?'host':'guest';for(const d of document.querySelectorAll('dialog[open]'))if(d!==dlg)d.close();q('ckRoom340').value=mode==='host'?code():'';q('ckConnect340').disabled=false;q('ckConnect340').textContent=mode==='host'?'Utwórz pokój':'Dołącz';status(mode==='host'?'Utwórz pokój i podaj kod drugiemu graczowi.':'Wpisz kod pokoju.');if(!dlg.open)dlg.showModal();}
+ q('ckConnect340').onclick=()=>enter(q('ckRoom340').value.trim().toUpperCase(),mode).catch(e=>status(e.message));q('ckLobbyBack340').onclick=()=>{leave();q('ckConnect340').disabled=false;};dlg.addEventListener('cancel',e=>{e.preventDefault();leave();q('ckConnect340').disabled=false;});
+ async function move(m){if(!session||busy||!ready||!session.data||session.data.state.finished||session.data.state.side!==session.data.you)return;const generation=serial;busy=true;const d=session.data;try{status('Wysyłanie ruchu…');const next=await request(session.room,{action:'move',seq:d.state.seq,move:{fromR:m.fromR,fromC:m.fromC,toR:m.toR,toC:m.toC}});if(serial===generation)accept(next);}catch(e){if(serial===generation)status('Ruch niepotwierdzony · synchronizacja…');}finally{if(serial===generation){busy=false;poll();}}}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});window.addEventListener('online',poll);
+ window.CKOnline340={open,enter,leave,move,canMove:()=>!!session&&ready&&!busy,active:()=>!!session,code};
+})();
+</script>
+<style>#pfInvites337{width:min(620px,94vw);max-height:88dvh;overflow:auto;background:#132c23;color:#f8edda;border:1px solid #aa925b;border-radius:20px;padding:0}#pfInvites337::backdrop{background:#06140eb0}#pfInvites337 section{margin:8px 0}.pf-invite-actions{display:flex;flex-wrap:wrap;gap:8px}.pf-invite-actions button,.pf-invite-profile{min-height:44px}.pf-invite-new{outline:2px solid #e9c66b}#pfLobbyInvites337{white-space:normal}.pf-invite-choose339{display:grid;gap:8px;margin:12px 0}.pf-invite-choose339 button{text-align:left;white-space:normal;min-height:44px}.pf-invite-choose339 button:disabled{opacity:.55}.pf-invite-choose339 small{display:block;font-weight:500;letter-spacing:0}</style>
 <script>
 (()=>{'use strict';
  const q=id=>document.getElementById(id), E=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e;};
  const endpoint='https://playfinity-rankings-production.up.railway.app/api/invitations';
- const dlg=E('dialog');dlg.id='pfInvites337';const wrap=E('div',null,'pfr-wrap'), head=E('header'), close=E('button','← Wróć'),body=E('div'),status=E('p',null,'pfr-note');head.append(E('h2','ZAPROSZENIA ONLINE'),close);wrap.append(head,status,body);dlg.append(wrap);document.body.append(dlg);close.onclick=()=>dlg.close();
+ const dlg=E('dialog');dlg.id='pfInvites337';const wrap=E('div',null,'pfr-wrap'), head=E('header'), close=E('button','← Wróć'),body=E('div'),status=E('p',null,'pfr-note');head.append(E('h2','ZAPROSZENIA ONLINE'),close);const lobbyActions=E('div',null,'pf-invite-actions');const pushPanel=E('section',null,'pf-public-section');pushPanel.id='pfPush43';pushPanel.innerHTML='<strong>🔔 Powiadomienia systemowe</strong><p id="pfPushStatus43" role="status" class="pfr-note"></p><div class="pf-invite-actions"><button type="button" id="pfPushEnable43" disabled>Włącz powiadomienia</button><button type="button" id="pfPushDisable43" disabled>Wyłącz</button><button type="button" id="pfPushRefresh43">Sprawdź status</button></div>';wrap.append(head,pushPanel,lobbyActions,status,body);dlg.append(wrap);document.body.append(dlg);close.onclick=()=>dlg.close();
  const menu=q('pfInviteMenu337'),counter=q('pfInviteCount337');let list=[],busy=false,mutating=false,notice='',lastError='',loaded=false;
  function canPlay(){return !!window.PlayfinityProfile?.id&&!document.hidden&&!q('setup').classList.contains('hidden')&&!activeMatchSession.euroActive&&!activeMatchSession.ckActive&&!Array.from(document.querySelectorAll('dialog[open]')).some(x=>['pixelGameDialog','flappyWingsDialog'].includes(x.id));}
- function canEnter(room,role){if(!canPlay())throw Error('Najpierw zakończ aktywną grę i wróć do menu.');if(OnlineSync.isEnabled()&&(OnlineSync.getRoomCode()!==room||OnlineSync.getRole()!==role))throw Error('Najpierw rozłącz obecny pokój online.');}
- function enter(room,role){canEnter(room,role);if(!/^[A-Z0-9]{10}$/.test(room))throw Error('Nieprawidłowy kod pokoju.');for(const d of document.querySelectorAll('dialog[open]'))d.close();selectMenuGame('eurogra');q('count').value='2';renderSetupPlayers();setGameModeUI('online');q('onlineRoleSelect').value=role;q('roomCodeInput').value=room;MainMenu.show('play');if(!OnlineSync.isEnabled())connectCurrentOnlineLobby();}
- async function request(data){const t=window.PFRanking?.invitationToken?.();if(!t)throw Error('Brak profilu rankingowego.');const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);try{const r=await fetch(endpoint,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+t,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{}),signal:ctrl.signal,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Błąd serwera');return d;}catch(e){if(e.name==='AbortError')throw Error('Serwer nie odpowiada. Spróbuj ponownie.');throw e;}finally{clearTimeout(timer);}}
+ function canEnter(room,role,game='eurogra'){if(window.CKOnline340.active())throw Error('Najpierw opuść pokój Warcabów.');if(!canPlay())throw Error('Najpierw zakończ aktywną grę i wróć do menu.');if(OnlineSync.isEnabled()&&(OnlineSync.getRoomCode()!==room||OnlineSync.getRole()!==role))throw Error('Najpierw rozłącz obecny pokój online.');}
+ async function enter(room,role,game='eurogra'){canEnter(room,role,game);if(game==='checkers')return window.CKOnline340.enter(room,role);if(!/^[A-Z0-9]{10}$/.test(room))throw Error('Nieprawidłowy kod pokoju.');for(const d of document.querySelectorAll('dialog[open]'))d.close();selectMenuGame('eurogra');q('count').value='2';renderSetupPlayers();setGameModeUI('online');q('onlineRoleSelect').value=role;q('roomCodeInput').value=room;MainMenu.show('play');if(!OnlineSync.isEnabled())connectCurrentOnlineLobby();}
+ async function request(data){const t=window.PFRanking?.invitationToken?.();if(!t)throw Error('Brak profilu rankingowego.');const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),6500);try{const r=await fetch(endpoint+(data?'':'?busy='+(canPlay()&&!OnlineSync.isEnabled()&&!window.CKOnline340?.active()?0:1)),{method:data?'POST':'GET',headers:{Authorization:'Bearer '+t,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{}),signal:ctrl.signal,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Błąd serwera');return d;}catch(e){if(e.name==='AbortError')throw Error('Serwer nie odpowiada. Spróbuj ponownie.');throw e;}finally{clearTimeout(timer);}}
  function button(label,fn){const b=E('button',label);b.type='button';b.onclick=fn;return b;}
- function draw(){const count=list.filter(x=>x.direction==='incoming'&&x.status==='pending').length;counter.textContent=count?` (${count})`:'';menu.classList.toggle('pf-invite-new',count>0);if(!dlg.open)return;status.textContent=notice||lastError||'Zaproszenia do BiznesPoly · ważne przez 10 minut. Obaj gracze muszą mieć otwartą aplikację, aby rozegrać partię.';body.replaceChildren();if(!list.length){body.append(E('p',loaded?'Brak zaproszeń. Otwórz profil innego gracza w rankingu i zaproś go.':'Wczytywanie…','pfr-note'));return;}for(const x of list){const card=E('section',null,'pf-public-section');const incoming=x.direction==='incoming';card.append(E('strong',(incoming?'Od: ':'Do: ')+x.name),E('p','BiznesPoly · '+({pending:'Oczekuje',accepted:'Zaakceptowane',declined:'Odrzucone',cancelled:'Anulowane'}[x.status]||'Zakończone')));const actions=E('div',null,'pf-invite-actions');if(incoming&&x.status==='pending'){actions.append(button('Akceptuj i dołącz',()=>act(x,'accept')),button('Odrzuć',()=>act(x,'decline')));}if(!incoming&&['pending','accepted'].includes(x.status)){actions.append(button('Otwórz swój pokój',()=>join(x,'host')),button('Anuluj',()=>act(x,'cancel')));}if(incoming&&x.status==='accepted')actions.append(button('Dołącz do pokoju',()=>join(x,'guest')));card.append(actions);body.append(card);}}
- function join(x,role){try{enter(x.room,role);}catch(e){notice=e.message;draw();}}
- async function poll(){if(busy||mutating||!window.PlayfinityProfile?.id||document.hidden||navigator.onLine===false||location.protocol!=='https:')return;busy=true;try{const d=await request();if(!mutating){list=Array.isArray(d.invitations)?d.invitations:[];loaded=true;lastError='';}}catch(e){lastError='Nie udało się odświeżyć zaproszeń.';}finally{busy=false;draw();}}
- async function act(x,action){if(mutating)return;mutating=true;notice='';try{if(action==='accept')canEnter(x.room,'guest');const d=await request({action,id:x.id});if(action==='accept')enter(d.room,'guest');else notice=action==='decline'?'Zaproszenie odrzucone.':'Zaproszenie anulowane.';}catch(e){notice=e.message;}finally{mutating=false;draw();poll();}}
- async function send(target,name,b){if(mutating)return;let room;try{if(!canPlay())throw Error('Najpierw zakończ aktywną grę.');if(OnlineSync.isEnabled())throw Error('Najpierw rozłącz obecny pokój online.');if(!navigator.onLine||location.protocol!=='https:')throw Error('Potrzebne jest połączenie z internetem.');const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';room=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>chars[x%chars.length]).join('');canEnter(room,'host');}catch(e){alert(e.message);return;}mutating=true;b.disabled=true;const original=b.textContent;b.textContent='Wysyłanie…';try{await window.PFRanking.invitationRegister();const d=await request({action:'create',target,room});enter(d.room,'host');notice='Zaproszenie wysłane do '+name+'. Poczekaj na gracza w pokoju.';OnlineSync.setStatus(notice,'wait');}catch(e){alert(e.message);}finally{mutating=false;b.disabled=false;b.textContent=original;poll();}}
- function attach(parent,row){if(!/^[a-f0-9]{64}$/.test(row.id))return;const b=button('🎮 Zaproś do BiznesPoly',()=>send(row.id,String(row.name||'Gracz'),b));b.className='pf-invite-profile';parent.insertBefore(b,parent.children[1]||null);try{const t=window.PFRanking.invitationToken();crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(buf=>{if(Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,'0')).join('')===row.id)b.remove();}).catch(()=>{});}catch(e){} }
+ function draw(){const count=list.filter(x=>x.direction==='incoming'&&x.status==='pending').length;counter.textContent=count?` (${count})`:'';menu.classList.toggle('pf-invite-new',count>0);if(!dlg.open)return;status.textContent=notice||lastError||'Zaproszenia do BiznesPoly i Warcabów · ważne przez 10 minut. Obaj gracze muszą mieć otwartą aplikację, aby rozegrać partię.';body.replaceChildren();if(!list.length){body.append(E('p',loaded?'Brak zaproszeń. Otwórz profil innego gracza w rankingu i zaproś go.':'Wczytywanie…','pfr-note'));return;}for(const x of list){const card=E('section',null,'pf-public-section');const incoming=x.direction==='incoming';card.append(E('strong',(incoming?'Od: ':'Do: ')+x.name),E('p',(x.game==='checkers'?'Warcaby':'BiznesPoly')+' · '+({pending:'Oczekuje',accepted:'Zaakceptowane',declined:'Odrzucone',cancelled:'Anulowane'}[x.status]||'Zakończone')));const actions=E('div',null,'pf-invite-actions');if(incoming&&x.status==='pending'){actions.append(button('Akceptuj i dołącz',()=>act(x,'accept')),button('Odrzuć',()=>act(x,'decline')));}if(!incoming&&['pending','accepted'].includes(x.status)){actions.append(button('Otwórz swój pokój',()=>join(x,'host')),button('Anuluj',()=>act(x,'cancel')));}if(incoming&&x.status==='accepted')actions.append(button('Dołącz do pokoju',()=>join(x,'guest')));card.append(actions);body.append(card);}}
+ async function join(x,role){try{await enter(x.room,role,x.game);}catch(e){notice=e.message;draw();}}
+ async function poll(){if(busy||mutating||!window.PlayfinityProfile?.id||document.hidden||navigator.onLine===false||location.protocol!=='https:')return;busy=true;try{const d=await request();if(!mutating){list=Array.isArray(d.invitations)?d.invitations:[];window.PFSocial342?.receive(list);loaded=true;lastError='';}}catch(e){lastError='Nie udało się odświeżyć zaproszeń.';}finally{busy=false;draw();}}
+ async function act(x,action){if(mutating)return;mutating=true;notice='';try{if(action==='accept')canEnter(x.room,'guest',x.game);const d=await request({action,id:x.id});if(action==='accept')await enter(d.room,'guest',d.game||x.game);else notice=action==='decline'?'Zaproszenie odrzucone.':'Zaproszenie anulowane.';}catch(e){notice=e.message;}finally{mutating=false;draw();poll();}}
+ async function send(target,name,b,game='eurogra'){if(mutating)return;let room;try{if(!canPlay())throw Error('Najpierw zakończ aktywną grę.');if(OnlineSync.isEnabled())throw Error('Najpierw rozłącz obecny pokój online.');if(!navigator.onLine||location.protocol!=='https:')throw Error('Potrzebne jest połączenie z internetem.');const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';room=Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>chars[x%chars.length]).join('');canEnter(room,'host',game);}catch(e){alert(e.message);return;}mutating=true;b.disabled=true;const original=b.textContent;b.textContent='Wysyłanie…';try{await window.PFRanking.invitationRegister();const d=await request({action:'create',target,room,game});await enter(d.room,'host',game);notice='Zaproszenie wysłane do '+name+'. Poczekaj na gracza w pokoju.';if(game==='eurogra')OnlineSync.setStatus(notice,'wait');}catch(e){alert(e.message);}finally{mutating=false;b.disabled=false;b.textContent=original;poll();}}
+ function openLobby(role){try{if(window.CKOnline340.active())throw Error('Najpierw opuść pokój Warcabów.');if(!canPlay())throw Error('Najpierw zakończ aktywną grę i wróć do menu.');if(OnlineSync.isEnabled()&&OnlineSync.getRole()!==role)throw Error('Najpierw rozłącz obecny pokój online.');for(const d of document.querySelectorAll('dialog[open]'))d.close();selectMenuGame('eurogra');if(gameMode!=='online')setGameModeUI('online');q('onlineRoleSelect').value=role;if(OnlineSync.isEnabled())q('roomCodeInput').value=OnlineSync.getRoomCode();else q('roomCodeInput').value=role==='host'?OnlineSync.generateCode():'';MainMenu.show('play');if(role==='guest'&&!OnlineSync.isEnabled())q('roomCodeInput').focus();}catch(e){notice=e.message;draw();}}
+ lobbyActions.append(button('🏛️ Utwórz pokój BiznesPoly',()=>openLobby('host')),button('🔑 Dołącz do BiznesPoly',()=>openLobby('guest')),button('⚫ Utwórz pokój Warcabów',()=>window.CKOnline340.open('host')),button('🔑 Dołącz do Warcabów',()=>window.CKOnline340.open('guest')));
+ function attach(parent,row){if(!/^[a-f0-9]{64}$/.test(row.id))return;const b=button('🎮 Zaproś do gry',()=>{chooser.hidden=!chooser.hidden;b.setAttribute('aria-expanded',String(!chooser.hidden));});b.className='pf-invite-profile';b.setAttribute('aria-expanded','false');const chooser=E('section',null,'pf-invite-choose339');chooser.hidden=true;chooser.style.setProperty('display','none');const toggle=b.onclick;b.onclick=()=>{toggle();chooser.style.display=chooser.hidden?'none':'';};chooser.append(E('strong','Wybierz grę'));for(const [title,ready] of [['🏛️ BiznesPoly',true],['⚫ Warcaby',true]]){const option=button(title,()=>send(row.id,String(row.name||'Gracz'),option,title.includes('Warcaby')?'checkers':'eurogra'));option.disabled=!ready;option.append(E('small',ready?'Dostępna online':'Tryb online niedostępny'));chooser.append(option);}const point=parent.children[1]||null;parent.insertBefore(b,point);parent.insertBefore(chooser,point);try{const t=window.PFRanking.invitationToken();crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)).then(buf=>{if(Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,'0')).join('')===row.id){b.remove();chooser.remove();}}).catch(()=>{});}catch(e){} }
  menu.onclick=()=>{notice='';if(!dlg.open)dlg.showModal();draw();poll();};q('pfLobbyInvites337').onclick=menu.onclick;
- window.PFInvites337={attach};setInterval(poll,12000);window.addEventListener('online',poll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});poll();
+ window.PFInvites337={attach,send,canPlay,open:()=>menu.click()};setInterval(poll,5000);window.addEventListener('online',poll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});poll();
 })();
 </script>
+<style>
+#pfFriendsDialog342{width:min(94vw,640px);max-height:88dvh;overflow:auto;background:#102620;color:#f6e8c8;border:1px solid #d5ad60;border-radius:20px;padding:16px;box-shadow:0 20px 70px #000b}#pfFriendsDialog342::backdrop{background:#0009}.pf342-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;padding:10px;border:1px solid #667c66;border-radius:12px}.pf342-row strong{flex:1;min-width:110px}.pf342-row button{font-size:12px;padding:8px 12px;min-height:40px}.pf342-status{font-size:12px;color:#c5d6c9}.pf342-toast{position:fixed;z-index:2147483640;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(92vw,420px);background:#102e24;color:#fff4d4;border:1px solid #e9c66b;border-radius:14px;box-shadow:0 8px 30px #000b;padding:12px;display:grid;gap:8px;pointer-events:auto;font:600 14px system-ui}.pf342-toast div{display:flex;gap:8px;flex-wrap:wrap}.pf342-toast button{min-height:40px;font-size:12px}.pf342-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+</style>
+<script>
+(()=>{'use strict';
+ const q=id=>document.getElementById(id), E=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt)e.textContent=txt;if(cls)e.className=cls;return e;};
+ const btn=(txt,fn)=>{const b=E('button',txt);b.type='button';b.onclick=fn;return b;};
+ const labels={online:'🟢 Online',busy:'🟡 W grze lub pokoju',offline:'⚪ Offline'}, gameName=g=>g==='checkers'?'Warcaby':'BiznesPoly';
+ const dlg=E('dialog');dlg.id='pfFriendsDialog342';const body=E('div'),note=E('p',null,'pf342-status'),head=E('div',null,'pf342-actions');head.append(E('h2','ZNAJOMI'),btn('← Wróć',()=>dlg.close()));dlg.append(head,note,body);document.body.append(dlg);
+ let friends=[],loading=false,working=false,invites=[],seen=new Set(),toast=null,toastTimer=0,registered=false,history=[];
+ const historyKey='playfinity.social.recent342';try{history=JSON.parse(localStorage.getItem(historyKey)||'[]');if(!Array.isArray(history))history=[];}catch(e){history=[];}
+ const store=()=>{try{localStorage.setItem(historyKey,JSON.stringify(history.slice(0,12)));}catch(e){}};
+ async function request(data){const t=window.PFRanking?.invitationToken?.();if(!t)throw Error('Brak profilu.');const c=new AbortController(),timer=setTimeout(()=>c.abort(),6500);try{const r=await fetch('https://playfinity-rankings-production.up.railway.app/api/friends',{method:data?'POST':'GET',headers:{Authorization:'Bearer '+t,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{}),signal:c.signal,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Błąd serwera');return d;}finally{clearTimeout(timer);}}
+ function notify(text,action){if(toast)toast.remove();clearTimeout(toastTimer);toast=E('aside',null,'pf342-toast');toast.setAttribute('role','status');toast.append(E('strong',text));const a=E('div');a.append(btn('Zobacz',()=>{toast?.remove();action();}),btn('Zamknij',()=>toast?.remove()));toast.append(a);(Array.from(document.querySelectorAll('dialog[open]')).pop()||document.body).append(toast);try{navigator.vibrate?.(80);}catch(e){}toastTimer=setTimeout(()=>toast?.remove(),12000);}
+ function canInvite(){return window.PFInvites337?.canPlay()&&!OnlineSync.isEnabled()&&!window.CKOnline340?.active();}
+ function choose(parent,row){const box=E('div',null,'pf342-actions');for(const g of ['eurogra','checkers']){const b=btn(gameName(g),()=>window.PFInvites337.send(row.id,row.name,b,g));box.append(b);}parent.append(box);}
+ function draw(){q('pfFriendsCount342').textContent=friends.filter(x=>x.status==='pending'&&x.direction==='incoming').length?' ('+friends.filter(x=>x.status==='pending'&&x.direction==='incoming').length+')':'';if(!dlg.open)return;body.replaceChildren();if(!friends.length)body.append(E('p','Dodaj znajomych z ich profili w rankingu.'));for(const f of friends){const row=E('div',null,'pf342-row');row.append(E('strong',f.name),E('span',f.status==='accepted'?(labels[f.presence]||labels.offline):f.direction==='incoming'?'Zaproszenie do znajomych':'Oczekuje na akceptację','pf342-status'));if(f.status==='accepted'){row.append(btn('Zaproś do gry',()=>choose(row,f)),btn('Usuń',()=>{if(confirm('Usunąć znajomego '+f.name+'?'))mutate('remove',f.id);}));}else{if(f.direction==='incoming')row.append(btn('Akceptuj',()=>mutate('accept',f.id)));row.append(btn(f.direction==='incoming'?'Odrzuć':'Anuluj',()=>mutate('remove',f.id)));}body.append(row);}const recent=history.filter(x=>x.finished);if(recent.length){body.append(E('h3','Rewanże'));for(const x of recent){const row=E('div',null,'pf342-row');row.append(E('strong',x.name+' · '+gameName(x.game)));const b=btn('Zaproś na rewanż',()=>window.PFInvites337.send(x.id,x.name,b,x.game));row.append(b);body.append(row);}}}
+ async function poll(){if(loading||working||document.hidden||navigator.onLine===false||!window.PlayfinityProfile?.id||location.protocol!=='https:')return;loading=true;try{const d=await request();if(!working){friends=Array.isArray(d.friends)?d.friends:[];note.textContent='Status odświeżany automatycznie.';for(const f of friends.filter(x=>x.status==='pending'&&x.direction==='incoming')){const key='f:'+f.id;if(!seen.has(key)){seen.add(key);notify(f.name+' chce dodać Cię do znajomych.',open);}}}}catch(e){note.textContent='Nie udało się odświeżyć znajomych.';}finally{loading=false;draw();}}
+ async function mutate(action,target){if(working)return;working=true;try{await window.PFRanking.invitationRegister();const d=await request({action,target});friends=d.friends||[];note.textContent=action==='request'?'Zaproszenie wysłane.':'Lista znajomych zaktualizowana.';return true;}catch(e){alert(e.message);return false;}finally{working=false;draw();}}
+ function open(){if(!dlg.open)dlg.showModal();draw();poll();}
+ function receive(list){invites=list;for(const x of list){if(x.status==='accepted'&&x.target&&x.room){const old=history.find(y=>y.room===x.room);if(!old){history.unshift({id:x.target,name:x.name,room:x.room,game:x.game||'eurogra',finished:false});history=history.slice(0,12);store();}}if(x.direction==='incoming'&&x.status==='pending'){const key='i:'+x.id;if(!seen.has(key)){seen.add(key);notify(x.name+' zaprasza Cię do gry: '+gameName(x.game),()=>window.PFInvites337.open());}}}}
+ function finished(game,room){const x=history.find(y=>y.room===room&&y.game===game);if(x){x.finished=true;store();draw();}}
+ function attach(parent,row,presence){if(!/^[a-f0-9]{64}$/.test(row.id))return;const section=E('div',null,'pf342-actions');section.append(E('span',labels[presence]||labels.offline,'pf342-status'));const b=btn('Dodaj do znajomych',async()=>{b.disabled=true;const ok=await mutate('request',row.id);b.textContent=ok?'Zaproszenie wysłane':'Dodaj do znajomych';b.disabled=!!ok;});const f=friends.find(x=>x.id===row.id);if(f){b.textContent=f.status==='accepted'?'✓ Znajomy':f.direction==='incoming'?'Akceptuj znajomego':'Oczekuje na akceptację';b.disabled=f.status==='accepted'||f.direction==='outgoing';if(f.direction==='incoming'&&f.status==='pending')b.onclick=async()=>{if(await mutate('accept',row.id)){b.textContent='✓ Znajomy';b.disabled=true;}};}section.append(b);parent.insertBefore(section,parent.children[1]||null);try{crypto.subtle.digest('SHA-256',new TextEncoder().encode(window.PFRanking.invitationToken())).then(buf=>{if(Array.from(new Uint8Array(buf),n=>n.toString(16).padStart(2,'0')).join('')===row.id)section.remove();}).catch(()=>{});}catch(e){}}
+ q('pfFriends342').onclick=open;window.PFSocial342={attach,receive,finished};setInterval(poll,12000);window.addEventListener('online',poll);document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll();});poll();
+})();
+</script>
+
 <dialog id="pfPwaDialog" aria-labelledby="pfPwaTitle"><h2 id="pfPwaTitle">Playfinity</h2><div id="pfPwaBody"></div><button type="button" class="pf-pwa-close" id="pfPwaClose">Zamknij</button></dialog>
 <script>
 (()=>{'use strict';
@@ -14321,7 +14239,7 @@ if(hosted()){setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)sync
  matchMedia('(display-mode: fullscreen)').addEventListener?.('change',render);
  install.addEventListener('click',async()=>{if(!hosted()){message('Instalacja Playfinity',['Otwórz internetową wersję Playfinity na HTTPS. Plik HTML otwierany lokalnie nie obsługuje instalacji PWA.']);return;}
  if(deferred){const p=deferred;deferred=null;try{await p.prompt();await p.userChoice;}catch(e){message('Instalacja Playfinity',['Skorzystaj z opcji instalacji w menu przeglądarki.']);}render();return;}
- if(ios)message('Zainstaluj na iPhone lub iPad',['1. Otwórz Playfinity w Safari.','2. Dotknij Udostępnij (lub Więcej → Udostępnij).','3. Wybierz Do ekranu początkowego i, jeśli jest dostępne, Otwórz jako aplikację www.','4. Dotknij Dodaj. Uruchom Playfinity z nowej ikony.','Jeśli po instalacji nie ma Twojego profilu, użyj Kopii profilu przed przejściem do aplikacji.']);
+ if(ios)message('Zainstaluj na iPhone lub iPad',['1. Otwórz Playfinity w Safari lub Chrome (iOS 16.4 lub nowszy).','2. Dotknij Udostępnij (lub Więcej → Udostępnij).','3. Wybierz Do ekranu początkowego i, jeśli jest dostępne, Otwórz jako aplikację www.','4. Dotknij Dodaj. Uruchom Playfinity z nowej ikony.','Jeśli po instalacji nie ma Twojego profilu, użyj Kopii profilu przed przejściem do aplikacji.']);
  else message('Zainstaluj Playfinity',['Otwórz menu przeglądarki i wybierz Zainstaluj aplikację lub Dodaj do ekranu głównego.','Jeżeli opcja jeszcze się nie pojawiła, zaczekaj na przygotowanie pamięci offline i odśwież stronę.']);});
  q('pfPwaClose').onclick=()=>dlg.close();
  // The backup stays on the device. It contains the private ranking credential.
@@ -14386,6 +14304,51 @@ if(hosted()){setInterval(()=>{if(!document.hidden&&navigator.onLine!==false)sync
  window.addEventListener('pageshow',sync);
  window.PFMemory325={status:()=>({count,workerStops,last,trimmed,pending:!!timer})};
  sync();
+})();
+</script>
+<script>
+(()=>{'use strict';
+ const api='https://playfinity-rankings-production.up.railway.app/api/push';
+ const q=id=>document.getElementById(id), E=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e;};
+ const panel=q('pfPush43'),status=q('pfPushStatus43'),enable=q('pfPushEnable43'),disable=q('pfPushDisable43');
+ let reg=null,key=null,sub=null,registered=false,working=false,prepared=false,pendingOpen=false,openTimer=0;
+ const marker='playfinity.webPush.enabled.v1';
+ const profile=()=>String(window.PlayfinityProfile?.id||'');
+ function marked(){try{return localStorage.getItem(marker)===profile()&&!!profile();}catch(e){return false;}}
+ function mark(on){try{if(on)localStorage.setItem(marker,profile());else localStorage.removeItem(marker);}catch(e){}}
+ function support(){if(!isSecureContext||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return 'Web Push wymaga zgodnej przeglądarki i HTTPS. Na iPhonie (iOS 16.4+) uruchom Playfinity z ikony na ekranie początkowym.';return '';}
+ function render(message){enable.disabled=working||!prepared||!profile()||NotificationSafe()==='denied'||registered;disable.disabled=working||!sub;enable.textContent=registered?'✓ Włączone':'Włącz powiadomienia';if(message!==undefined)status.textContent=message;}
+ function NotificationSafe(){return window.Notification?.permission||'default';}
+ async function request(data){const t=window.PFRanking?.invitationToken?.();if(!profile()||!t)throw Error('Najpierw utwórz profil.');const c=new AbortController(),timer=setTimeout(()=>c.abort(),8000);try{const r=await fetch(api,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+t,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{}),signal:c.signal,cache:'no-store'});const d=await r.json();if(!r.ok)throw Error(d.error||'Błąd serwera');return d;}finally{clearTimeout(timer);}}
+ function toBytes(s){const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-s.length%4)%4));return Uint8Array.from(b,c=>c.charCodeAt(0));}
+ function workerReady(worker){return new Promise(resolve=>{if(!worker){resolve(false);return;}const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();resolve(false);},1000);channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data?.type==='PF_PUSH_READY43');};try{worker.postMessage({type:'PF_PUSH_PING43'},[channel.port2]);}catch(e){clearTimeout(timer);channel.port1.close();resolve(false);}});}
+ async function publish(s){const json=s.toJSON();await window.PFRanking.invitationRegister();await request({action:'subscribe',endpoint:s.endpoint,keys:json.keys});registered=true;mark(true);}
+ async function prepare(){if(working)return;working=true;prepared=false;registered=false;render('Sprawdzanie powiadomień…');try{
+  const reason=support();if(reason)throw Error(reason);
+  if(!profile())throw Error('Najpierw utwórz profil.');
+  reg=await navigator.serviceWorker.getRegistration();if(!reg?.active||!await workerReady(reg.active)){reg?.update().catch(()=>{});throw Error('Zaktualizuj aplikację i uruchom ją ponownie, aby włączyć Web Push.');}
+  sub=await reg.pushManager.getSubscription();
+  if(NotificationSafe()==='denied')throw Error('Powiadomienia zablokowane. Zezwól na nie w ustawieniach telefonu lub przeglądarki.');
+  const d=await request();key=toBytes(d.publicKey);if(key.length!==65||key[0]!==4)throw Error('Nieprawidłowy klucz serwera.');prepared=true;
+  if(sub&&marked()&&NotificationSafe()==='granted'){await publish(sub);render('Włączone na tym urządzeniu. Zaproszenia mogą przychodzić także po zamknięciu aplikacji.');}
+  else render('Wyłączone. Włącz, aby otrzymywać zaproszenia także poza grą.');
+ }catch(e){render(e.message||'Nie można przygotować powiadomień.');}finally{working=false;render();}}
+ enable.onclick=async()=>{if(working||!prepared)return;working=true;render('Włączanie…');try{
+  // Subscribe directly from the click so the iOS permission request retains user activation.
+  const current=sub;const created=current||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});sub=created;
+  const actual=sub.options?.applicationServerKey;if(actual&&Array.from(new Uint8Array(actual)).join(',')!==Array.from(key).join(',')){await sub.unsubscribe();sub=null;throw Error('Klucz powiadomień zmienił się. Kliknij Włącz ponownie.');}
+  await publish(sub);render('Włączone. Zaproszenia mogą przychodzić także po zamknięciu aplikacji.');
+ }catch(e){registered=false;render(NotificationSafe()==='denied'?'Brak zgody. Zezwól na powiadomienia w ustawieniach urządzenia.':e.message||'Nie udało się włączyć powiadomień.');}finally{working=false;render();}};
+ disable.onclick=async()=>{if(working||!sub)return;working=true;render('Wyłączanie…');try{const endpoint=sub.endpoint;const ok=await sub.unsubscribe();if(!ok&&await reg.pushManager.getSubscription())throw Error('Nie udało się wyłączyć subskrypcji.');sub=null;registered=false;mark(false);try{await request({action:'unsubscribe',endpoint});}catch(e){}render('Wyłączone na tym urządzeniu.');}catch(e){render(e.message);}finally{working=false;render();}};
+ q('pfInviteMenu337').addEventListener('click',prepare);q('pfLobbyInvites337').addEventListener('click',prepare);q('pfPushRefresh43').onclick=prepare;
+ function openInvites(){pendingOpen=true;tryOpen();}
+ function tryOpen(){clearTimeout(openTimer);if(!pendingOpen)return;const intro=q('pf399Intro');if(!profile()||!window.PFInvites337||(intro&&!intro.hidden)||document.hidden){openTimer=setTimeout(tryOpen,1000);return;}pendingOpen=false;window.PFInvites337.open();}
+ if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='PF_OPEN_INVITES43')openInvites();});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(q('pfInvites337')?.open||marked())prepare();});}
+ const u=new URL(location.href);if(u.searchParams.get('pfPush')==='invites'){u.searchParams.delete('pfPush');try{history.replaceState(null,'',u.href);}catch(e){}openInvites();}
+ // Preserve the original welcome animation and defer the notification target until it ends.
+ const intro=q('pf399Intro');if(intro){new MutationObserver(tryOpen).observe(intro,{attributes:true,attributeFilter:['hidden','class','style']});}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){tryOpen();if(marked()&&NotificationSafe()!=='granted')prepare();}});
+ render('Włącz powiadomienia, aby otrzymywać zaproszenia również po zamknięciu Playfinity.');
 })();
 </script>
 </body>

@@ -62,3 +62,28 @@ self.addEventListener('fetch',event=>{
  }
  event.respondWith(lookup.then(async({c,hit})=>{if(hit)return hit;return fetchBounded(u.href,15000,async r=>{if(r.ok&&r.type!=='opaque')try{await c.put(u.href,r.clone());}catch(e){}return r;});}));
 });
+
+/* Playfinity 3.10.43 — Web Push. Keep the existing offline cache and startup. */
+self.addEventListener('message',event=>{
+ if(event.data?.type==='PF_PUSH_PING43')event.ports?.[0]?.postMessage({type:'PF_PUSH_READY43'});
+});
+self.addEventListener('push',event=>{
+ event.waitUntil((async()=>{
+  let p={};try{p=event.data?.json()||{};}catch(e){}
+  const invite=p.kind==='invite', id=typeof p.id==='string'&&/^[a-zA-Z0-9-]{1,80}$/.test(p.id)?p.id:'general';
+  const expired=invite&&Number.isFinite(p.expires)&&Date.now()>p.expires;
+  const title=invite?'Playfinity · zaproszenie do gry':'Playfinity';
+  const body=expired?'Zaproszenie mogło już wygasnąć. Sprawdź zaproszenia w aplikacji.':typeof p.body==='string'?p.body.slice(0,240):'Masz nowe powiadomienie.';
+  await self.registration.showNotification(title,{body,icon:new URL('icon-192.png',base).href,badge:new URL('icon-192.png',base).href,tag:'pf-'+id,data:{invite},renotify:false});
+ })());
+});
+self.addEventListener('notificationclick',event=>{
+ event.notification.close();
+ event.waitUntil((async()=>{
+  const invite=event.notification.data?.invite===true;
+  const windows=await self.clients.matchAll({type:'window',includeUncontrolled:true});
+  const existing=windows.find(c=>{try{const u=new URL(c.url);return u.origin===base.origin&&(u.pathname===base.pathname||u.pathname===new URL(home).pathname);}catch(e){return false;}});
+  if(existing){await existing.focus();if(invite)existing.postMessage({type:'PF_OPEN_INVITES43'});return;}
+  const target=new URL(base.href);if(invite)target.searchParams.set('pfPush','invites');await self.clients.openWindow(target.href);
+ })());
+});
