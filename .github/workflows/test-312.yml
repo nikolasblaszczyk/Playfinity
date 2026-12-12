@@ -1,0 +1,30 @@
+name: Playfinity 3.12 candidate
+on:
+  push:
+    branches: ['test/3.12.0']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build candidate without deploying
+        run: python tools/build_312.py index.html dist --split
+      - name: Run rule and asset integrity checks
+        run: python tests/smoke_312.py dist index.html
+      - name: Archive test build
+        uses: actions/upload-artifact@v4
+        with:
+          name: Playfinity_3.12.0_test
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
