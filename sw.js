@@ -1,4 +1,4 @@
-/* Playfinity — cache-first startup, background HTML updates (shell-v2). */
+/* Playfinity — shell-v2, automatic version handshake and safe cached updates. */
 'use strict';
 const base=new URL(self.registration.scope);
 const prefix='playfinity-pwa:'+base.pathname+':';
@@ -10,19 +10,34 @@ const allowed=new Set([...shell,...libs]);
 let refreshing=null,lastCheck=0;
 function validHTML(r){return r&&r.ok&&r.status===200&&/text\/html|application\/xhtml\+xml/i.test(r.headers.get('content-type')||'');}
 async function fetchBounded(url,ms,consume){const ctl=new AbortController();const timer=setTimeout(()=>ctl.abort(),ms);try{const r=await fetch(url,{cache:'no-cache',signal:ctl.signal});return await consume(r);}finally{clearTimeout(timer);}}
-async function announce(){for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:false}))c.postMessage({type:'PF_HTML_UPDATED'});}
+// Read only the document header; the full game can be more than 20 MB.
+async function buildOf(response){
+ if(!validHTML(response))return '';
+ const reader=response.body?.getReader();if(!reader)return '';
+ const decoder=new TextDecoder();let head='',size=0;
+ try{while(size<16384){const {value,done}=await reader.read();if(done)break;size+=value.byteLength;head+=decoder.decode(value,{stream:true});const match=head.match(/<meta\s+name=["']playfinity-build["']\s+content=["'](\d+\.\d+\.\d+)["']/i);if(match)return match[1];if(/<\/head>/i.test(head))break;}return '';}finally{reader.cancel().catch(()=>{});}
+}
+async function announce(build){for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:false}))c.postMessage({type:'PF_HTML_UPDATED',build});}
 function refresh(cache,prior){
  if(refreshing)return refreshing;
  if(Date.now()-lastCheck<15000)return Promise.resolve();
  lastCheck=Date.now();
- refreshing=fetchBounded(home,25000,async r=>{
-  if(!validHTML(r))return;
-  const oldTag=prior?.headers.get('etag'),newTag=r.headers.get('etag');
-  const oldTime=prior?.headers.get('last-modified'),newTime=r.headers.get('last-modified');
-  if(prior&&((oldTag&&newTag&&oldTag===newTag)||(!oldTag&&!newTag&&oldTime&&oldTime===newTime)))return;
-  await cache.put(home,r); // commit only after the complete body arrives
-  if(prior)await announce();
- }).catch(()=>{}).finally(()=>{refreshing=null;});
+ refreshing=(async()=>{
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),30000);
+  try{
+   const headers=new Headers(),tag=prior?.headers.get('etag'),modified=prior?.headers.get('last-modified');
+   if(tag)headers.set('If-None-Match',tag);else if(modified)headers.set('If-Modified-Since',modified);
+   const r=await fetch(home,{cache:'no-cache',headers,signal:ctl.signal});
+   if(r.status===304||!validHTML(r))return;
+   const newTag=r.headers.get('etag'),newTime=r.headers.get('last-modified');
+   if(prior&&((tag&&newTag&&tag===newTag)||(!tag&&!newTag&&modified&&modified===newTime)))return;
+   const build=await buildOf(r.clone());
+   // Require the version marker for upgrades; do not cache an error/maintenance page.
+   if(!build)return;
+   await cache.put(home,r); // only after the whole HTML arrives
+   if(prior)await announce(build);
+  }finally{clearTimeout(timer);}
+ })().catch(()=>{}).finally(()=>{refreshing=null;});
  return refreshing;
 }
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -44,6 +59,11 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('message',event=>{
  if(event.data?.type==='PF_ACTIVATE')event.waitUntil(self.skipWaiting());
  if(event.data?.type==='PF_REFRESH_HTML')event.waitUntil((async()=>{const c=await caches.open(cacheName);await refresh(c,await c.match(home));})());
+ // Reply with the version of the complete HTML actually present in the offline cache.
+ if(event.data?.type==='PF_CHECK_UPDATE102'){
+  const port=event.ports?.[0];
+  event.waitUntil((async()=>{let build='';try{const c=await caches.open(cacheName);await refresh(c,await c.match(home));build=await buildOf(await c.match(home));}catch(e){}finally{port?.postMessage({type:'PF_BUILD102',build});port?.close();}})());
+ }
 });
 self.addEventListener('fetch',event=>{
  const req=event.request;if(req.method!=='GET')return;
