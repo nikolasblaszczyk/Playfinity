@@ -8,8 +8,8 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.11.0">
-<title>Playfinity 3.11.0</title>
+<meta name="playfinity-build" content="3.11.1">
+<title>Playfinity 3.11.1</title>
 <script>
 window.PFAudio48=(()=>{const read=k=>{try{return localStorage.getItem(k)!=='0';}catch(e){return true;}};return {music:read('playfinity.menuMusic.v1'),fx:read('playfinity.animationSound.v1')};})();
 </script>
@@ -5092,7 +5092,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <button class="main-menu-card primary" type="button" data-menu-page="choose"><span class="main-menu-icon" aria-hidden="true">▶</span><span><strong>GRAJ</strong><small>Wybierz swoją grę</small><small id="mainActiveHint" class="hidden">Masz aktywną partię</small></span><i aria-hidden="true">›</i></button>
     <button class="main-menu-card" type="button" data-menu-page="settings"><span class="main-menu-icon" aria-hidden="true">⚙</span><span><strong>USTAWIENIA</strong><small>Nazwa użytkownika, powiadomienia i dźwięk</small></span><i aria-hidden="true">›</i></button>
     
-    <button class="main-menu-card" type="button" data-menu-page="profile"><span class="main-menu-icon" aria-hidden="true">🏆</span><span><strong>PROFIL I OSIĄGNIĘCIA</strong><small>Wspólny profil, odznaki i postęp gier</small></span><i aria-hidden="true">›</i></button><button class="main-menu-card" type="button" onclick="window.PFRanking.open('global')"><span class="main-menu-icon" aria-hidden="true">🏅</span><span><strong>RANKINGI</strong><small>Klasyfikacja ogólna i poszczególne gry</small></span><i aria-hidden="true">›</i></button><button id="pfInviteMenu337" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">🎮</span><span><strong class="pfOnlineTitle344">ZAPROSZENIA ONLINE<span id="pfInviteCount337"></span><span class="pfOnlineNew344">ONLINE JUŻ JEST!</span></strong><small>Zaproszenia od graczy i wspólna rozgrywka</small></span><i aria-hidden="true">›</i></button><button id="pfFriends342" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">👥</span><span><strong>ZNAJOMI<span id="pfFriendsCount342"></span></strong><small>Znajomi i dostępność online</small></span><i aria-hidden="true">›</i></button><div class="main-version">PLAYFINITY · 3.11.0 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfTransfer">Kopia profilu</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div>
+    <button class="main-menu-card" type="button" data-menu-page="profile"><span class="main-menu-icon" aria-hidden="true">🏆</span><span><strong>PROFIL I OSIĄGNIĘCIA</strong><small>Wspólny profil, odznaki i postęp gier</small></span><i aria-hidden="true">›</i></button><button class="main-menu-card" type="button" onclick="window.PFRanking.open('global')"><span class="main-menu-icon" aria-hidden="true">🏅</span><span><strong>RANKINGI</strong><small>Klasyfikacja ogólna i poszczególne gry</small></span><i aria-hidden="true">›</i></button><button id="pfInviteMenu337" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">🎮</span><span><strong class="pfOnlineTitle344">ZAPROSZENIA ONLINE<span id="pfInviteCount337"></span><span class="pfOnlineNew344">ONLINE JUŻ JEST!</span></strong><small>Zaproszenia od graczy i wspólna rozgrywka</small></span><i aria-hidden="true">›</i></button><button id="pfFriends342" class="main-menu-card" type="button"><span class="main-menu-icon" aria-hidden="true">👥</span><span><strong>ZNAJOMI<span id="pfFriendsCount342"></span></strong><small>Znajomi i dostępność online</small></span><i aria-hidden="true">›</i></button><div class="main-version">PLAYFINITY · 3.11.1 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfTransfer">Kopia profilu</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -11963,16 +11963,7 @@ function updateResumeBanner() {
   const btnEl = $('resumeMatchBtn');
   if (!banner || !titleEl || !metaEl || !btnEl) return;
   $('resumeOther326').hidden=true;
-
-  if (activeMatchSession.euroActive && players.length > 0) {
-    const cur = players[turn];
-    titleEl.textContent = '⏸️ Aktywna partia: BIZNESPOLY (w toku)';
-    metaEl.textContent = `Tura: ${cur ? cur.name : 'Gracz'} • Pula: ${freeParkingPool} € • Kliknij, aby wrócić`;
-    btnEl.textContent = '↩ WRÓĆ DO EUROGRY';
-    banner.classList.remove('hidden');
-    return;
-  }
-
+  // 3.11.1: BiznesPoly saves are available only in the game's own menu.
   if (activeMatchSession.ckActive) {
     const info = CheckersEngine.getStatusSummary();
     titleEl.textContent = '⏸️ Aktywna partia: Warcaby 3D (w toku)';
@@ -11981,15 +11972,11 @@ function updateResumeBanner() {
     banner.classList.remove('hidden');
     return;
   }
-
-  const euro=EuroSaves.read('auto'),ck=CheckersEngine.readRecovery();
-  if(euro||ck){
-    const useCk=!!ck&&(!euro||ck.date>=euro.date);
+  const ck=CheckersEngine.readRecovery();
+  if(ck){
     titleEl.textContent='↩ Odzyskaj zapisaną rozgrywkę';
-    metaEl.textContent=useCk?'Warcaby · '+new Date(ck.date).toLocaleString('pl-PL'):'BiznesPoly · tura '+euro.stats.turn+' · '+new Date(euro.date).toLocaleString('pl-PL');
-    btnEl.textContent=useCk?'WZNÓW WARCABY':'WZNÓW BIZNESPOLY';
-    const other=$('resumeOther326');other.hidden=!(euro&&ck);other.textContent=useCk?'WZNÓW BIZNESPOLY':'WZNÓW WARCABY';
-    other.onclick=()=>useCk?EuroSaves.load('auto'):CheckersEngine.restoreRecovery();
+    metaEl.textContent='Warcaby · '+new Date(ck.date).toLocaleString('pl-PL');
+    btnEl.textContent='WZNÓW WARCABY';
     banner.classList.remove('hidden');return;
   }
   banner.classList.add('hidden');
@@ -12044,13 +12031,10 @@ if ($('backToMenuBtn')) {
 
 if ($('resumeMatchBtn')) {
   $('resumeMatchBtn').onclick = () => {
-    if (activeMatchSession.euroActive && players.length > 0) {
-      resumeEuroFromMenu();
-    } else if (activeMatchSession.ckActive) {
+    if (activeMatchSession.ckActive) {
       CheckersEngine.resumeFromMenu();
-    } else {
-      const ck=CheckersEngine.readRecovery(),euro=EuroSaves.read('auto');
-      if(ck&&(!euro||ck.date>=euro.date))CheckersEngine.restoreRecovery();else if(euro)EuroSaves.load('auto');
+    } else if (CheckersEngine.readRecovery()) {
+      CheckersEngine.restoreRecovery();
     }
   };
 }
