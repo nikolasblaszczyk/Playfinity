@@ -53,8 +53,8 @@ window.PFDialogs350=(()=>{
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.13.64">
-<title>Playfinity 3.13.64</title>
+<meta name="playfinity-build" content="3.13.65">
+<title>Playfinity 3.13.65</title>
 <script>
 
 window.PFLastGame3122=(()=>{const games=new Set(['eurogra','checkers','platformer','flappy','tetris','block','ludo']);let last=null;const key=id=>'playfinity.lastGame.v1.'+id;function current(){return window.PlayfinityProfile?.id||null;}function record(game){if(!games.has(game))return;const id=current();if(!id)return;last={id,game,playedAt:Date.now()};try{localStorage.setItem(key(id),JSON.stringify(last));}catch(e){}}function query(){const id=current();if(!id)return '';let item=last?.id===id?last:null;if(!item){try{item=JSON.parse(localStorage.getItem(key(id))||'null');}catch(e){}}if(!item||item.id!==id||!games.has(item.game)||!Number.isSafeInteger(item.playedAt)||item.playedAt<1577836800000)return '';return '&lastGame='+encodeURIComponent(item.game)+'&playedAt='+item.playedAt;}function instrumentAchim(html){html=html.replace("</head>","<style id=\"pf330AchimMenu\">.pf330-adventure{display:block;width:min(100%,400px);height:auto;aspect-ratio:3.2;max-height:126px;margin:9px 0 10px;border:1px solid #e6d3a56b;border-radius:12px;box-shadow:0 6px 19px #071a285e;background:#76b9cf;pointer-events:none} @media(orientation:portrait){.pf330-adventure{margin:8px auto 10px}}@media(max-height:450px) and (orientation:landscape){.pf330-adventure{max-height:80px;margin:4px 0 6px;width:auto;max-width:100%}} </style>"+"</head>").replace('<div id="homeProgress">',"<canvas class=\"pf330-adventure\" id=\"pf330Adventure\" width=\"640\" height=\"200\" aria-hidden=\"true\"></canvas>"+'<div id="homeProgress">').replace("</body>","<script>(()=>{const el=document.getElementById('pf330Adventure');if(!el)return;const g=el.getContext('2d');if(!g)return;const bg=document.createElement('canvas');bg.width=640;bg.height=200;const b=bg.getContext('2d');let sky=b.createLinearGradient(0,0,0,200);sky.addColorStop(0,'#52a4d5');sky.addColorStop(.63,'#c7e9d7');sky.addColorStop(1,'#f9d99a');b.fillStyle=sky;b.fillRect(0,0,640,200);const sun=b.createRadialGradient(530,36,2,530,36,54);sun.addColorStop(0,'#fff6bd');sun.addColorStop(.4,'#ffeab1');sun.addColorStop(1,'#ffeab100');b.fillStyle=sun;b.fillRect(470,0,120,100);\nfunction ridge(col,y,amp,phase){b.fillStyle=col;b.beginPath();b.moveTo(0,200);for(let x=0;x<=640;x+=8)b.lineTo(x,y+Math.sin(x*.018+phase)*amp+Math.sin(x*.008+phase)*amp*.65);b.lineTo(640,200);b.closePath();b.fill()}ridge('#a4c9b8',115,24,1);ridge('#70a991',135,28,2.4);ridge('#40886e',155,20,3.8);\nfunction ground(x,w){const gr=b.createLinearGradient(0,150,0,200);gr.addColorStop(0,'#a07b50');gr.addColorStop(1,'#63442d');b.fillStyle=gr;b.fillRect(x,154,w,46);b.fillStyle='#426c39';b.fillRect(x,149,w,10);b.fillStyle='#a8d75f';b.fillRect(x,146,w,5);b.strokeStyle='#d5e988';b.lineWidth=2;b.beginPath();b.moveTo(x,147);b.lineTo(x+w,147);b.stroke();for(let j=x+11;j<x+w-5;j+=23){b.fillStyle='#be915d';b.beginPath();b.ellipse(j,169+((j*7)%21),4,2,0,0,Math.PI*2);b.fill();}for(let j=x+14;j<x+w-8;j+=55){b.strokeStyle='#375a39';b.beginPath();b.moveTo(j,146);b.lineTo(j-5,137);b.moveTo(j,146);b.lineTo(j+3,135);b.stroke();}}ground(0,226);ground(280,360);\nfunction block(x,y){b.fillStyle='#785032';b.fillRect(x,y,33,30);b.fillStyle='#dfb36a';b.fillRect(x+1,y+1,30,26);b.fillStyle='#f9d797';b.fillRect(x+2,y+2,28,3);b.strokeStyle='#9d713e';b.beginPath();b.moveTo(x+2,y+13);b.lineTo(x+30,y+13);b.moveTo(x+15,y+2);b.lineTo(x+15,y+13);b.moveTo(x+8,y+13);b.lineTo(x+8,y+27);b.stroke();}block(350,73);block(384,73);block(418,73);\nconst media=matchMedia('(prefers-reduced-motion: reduce)'),home=document.getElementById('pixelHome'),settings=document.getElementById('homeSettings'),overlay=document.getElementById('overlay');let raf=0,last=0,base=0;\nfunction visible(){return !document.hidden&&!home.hidden&&settings.hidden&&(!overlay||overlay.hidden);}\nfunction cloud(x,y,scale){g.save();g.translate(x,y);g.scale(scale,scale);g.fillStyle='#f7ffefdb';g.beginPath();g.ellipse(0,0,21,8,0,0,Math.PI*2);g.ellipse(-10,-6,12,10,0,0,Math.PI*2);g.ellipse(6,-8,15,12,0,0,Math.PI*2);g.ellipse(22,-2,13,7,0,0,Math.PI*2);g.fill();g.restore()}\nfunction spriteAt(f,x,y,h,bounds){if(!f||!f.a)return;const k=h/(bounds?bounds.height:f.h);g.drawImage(f.a,x-f.w*k*.5,y-(bounds?bounds.bottom:f.h)*k,f.w*k,f.h*k);}\nfunction coin(x,y,phase){const w=3+6*Math.abs(Math.cos(phase));g.fillStyle='#aa732d';g.beginPath();g.ellipse(x,y,w+1,12,0,0,Math.PI*2);g.fill();g.fillStyle='#ffdc67';g.beginPath();g.ellipse(x,y,w,11,0,0,Math.PI*2);g.fill();g.strokeStyle='#fff0b0';g.lineWidth=1.5;g.stroke();if(w>5){g.strokeStyle='#c38c29';g.beginPath();g.moveTo(x,y-5);g.lineTo(x,y+5);g.stroke();}}\nfunction draw(t){g.drawImage(bg,0,0);cloud((45+t*9)%720-40,34,1);cloud((280+t*5)%740-50,25,.75);cloud((495+t*8)%740-50,59,.6);const cycle=t%7.5,xx=-30+cycle/7.5*710;const jump=(x,a,z,h)=>x>a&&x<z?h*Math.sin(Math.PI*(x-a)/(z-a)):0;const j=jump(xx,182,302,61)+jump(xx,409,515,50);const heroY=146-j;const coins=[[210,82],[252,66],[290,82],[455,92],[485,78]];for(let i=0;i<coins.length;i++){const [x,y]=coins[i];if(xx<x+8)coin(x,y,t*6+i);else if(xx<x+30){g.strokeStyle='#fff1a4';g.lineWidth=2;const r=5+(xx-x)*.5;g.beginPath();g.moveTo(x-r,y);g.lineTo(x+r,y);g.moveTo(x,y-r);g.lineTo(x,y+r);g.stroke()}}const ex=473+Math.sin(t*1.6)*26;if(xx<440||xx>535){const f=enemyArt[Math.floor(t*9)%enemyArt.length];spriteAt(f,ex,146,34);}g.fillStyle='#173f3290';g.beginPath();g.ellipse(xx,150,Math.max(7,15-j*.13),3,0,0,Math.PI*2);g.fill();const art=j>0?(xx<242||xx>409&&xx<462?heroArt.rise:heroArt.fall):heroArt.run;const f=art[Math.floor(t*20)%art.length];spriteAt(f,xx,heroY,64,achimFrameBounds.get(f));}\nfunction tick(now){raf=0;if(!visible()||media.matches)return;if(!base)base=now;if(now-last>=33){draw((now-base)/1000);last=now;}raf=requestAnimationFrame(tick)}function sync(){if(visible()&&!media.matches){if(!raf){base=0;last=0;raf=requestAnimationFrame(tick)}}else{if(raf)cancelAnimationFrame(raf);raf=0;if(visible())draw(1.7);}}const obs=new MutationObserver(sync);for(const n of [home,settings,overlay])if(n)obs.observe(n,{attributes:true,attributeFilter:['hidden','class']});document.addEventListener('visibilitychange',sync);if(media.addEventListener)media.addEventListener('change',sync);window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0;});draw(1.7);sync();})();<\/script>"+"</body>");return html.replace("unlockAudio();mode='play';$('result').hidden=true;","unlockAudio();mode='play';try{parent.PFLastGame3122?.record('platformer');}catch(e){}$('result').hidden=true;");}return {record,query,instrumentAchim};})();
@@ -5165,7 +5165,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.13.64 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.13.65 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -15340,71 +15340,48 @@ const q=s=>d.querySelector(s),board=q('.bb-board'),ctx=board.getContext('2d'),ho
 let db={best:0,games:0,total:0,lines:0,combo:0,bonuses:0,top:[],session:null,sound:true,vibration:true};try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object')db={...db,...x};}catch(_){}if(!Array.isArray(db.top))db.top=[];const aNum=v=>Math.max(0,Math.floor(Number(v)||0));if(!db.ach108||typeof db.ach108!=='object'){db.ach108={lines:aNum(db.lines)+aNum(db.session?.lines),bonuses:aNum(db.bonuses)+aNum(db.session?.bonusCount),combo:Math.max(aNum(db.combo),aNum(db.session?.maxCombo)),placed:aNum(db.best)>0?1:0,multi:0};}const a108=db.ach108;const achievementStats=()=>({best:aNum(db.best),games:aNum(db.games),lines:aNum(a108.lines),bonuses:aNum(a108.bonuses),combo:aNum(a108.combo),placed:aNum(a108.placed),multi:aNum(a108.multi)});let grid,parts,score,combo,lines,maxCombo,mode='menu',sub='',selected=-1,drag=null,fx=[],raf=0,flashStart=0,historyOpen=false,audio=null,clearRows=[],clearCols=[],lastPlaced=[],placeTime=0,bonus=false,bonusCount=0,goldPuzzle=null,goldNext=0,goldEffect=null,goldFailed=false;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const empty=()=>Array.from({length:N},()=>Array(N).fill(null));const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db));}catch(_){window.PFStorage312.warn('Block Blast');}window.PFPlayer334?.changed();};const fmt=x=>Number(x||0).toLocaleString('pl-PL');const rnd=a=>a[Math.floor(Math.random()*a.length)];const piece=(s=rnd(shapes))=>({s:s.map(p=>p.slice()),c:rnd(colors)});const dims=p=>[1+Math.max(...p.s.map(a=>a[0])),1+Math.max(...p.s.map(a=>a[1]))];
-// Five-piece golden puzzle: distinct non-overlapping cavities with fixed matching positions.
+// BB31365: five-piece golden puzzle. Adjacent cavities conceal the tiling; every generated board has a solution.
 const GOLD_IDS=[3,4,5,6,7,10,11,12,13],GOLD_TOTAL=5;
 function makeGoldPuzzle(random=Math.random){
- // Five separated, easy-to-read cavities. Each has a dedicated figure.
+ const pick=a=>a[Math.min(a.length-1,Math.floor(random()*a.length))];
  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const slots=shuffle([[0,0],[4,0],[0,3],[4,3],[0,6],[4,6]]).slice(0,5),ids=shuffle([3,5,6,7,13]);
- const base=Array.from({length:N},()=>Array(N).fill(GOLD));
- const solution=ids.map((id,i)=>({id,x:slots[i][0],y:slots[i][1]}));
- for(const {id,x,y} of solution)for(const [a,b] of shapes[id])base[y+b][x+a]=null;
- return {base,ids:shuffle(ids),solution};
+ for(let attempt=0;attempt<24;attempt++){
+  const base=Array.from({length:N},()=>Array(N).fill(GOLD)),solution=[];
+  const ids=shuffle(GOLD_IDS).slice(0,GOLD_TOTAL);
+  for(const id of ids){const candidates=[],shape=shapes[id];
+   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    if(!shape.every(([a,b])=>x+a<N&&y+b<N&&base[y+b][x+a]===GOLD))continue;
+    if(solution.length&&!shape.some(([a,b])=>[[1,0],[-1,0],[0,1],[0,-1]].some(([u,v])=>base[y+b+v]?.[x+a+u]===null)))continue;
+    candidates.push({id,x,y});
+   }
+   if(!candidates.length)break;
+   const t=pick(candidates);solution.push(t);for(const [a,b] of shape)base[t.y+b][t.x+a]=null;
+  }
+  if(solution.length===GOLD_TOTAL)return {base,ids:shuffle(ids),solution};
+ }
+ // Guaranteed connected fallback, still a concealed tiling.
+ const ids=[5,5,5,5,5],solution=[[0,0],[2,0],[4,0],[2,2],[4,2]].map(([x,y])=>({id:5,x,y}));
+ const base=Array.from({length:N},()=>Array(N).fill(GOLD));for(const {id,x,y} of solution)for(const [a,b] of shapes[id])base[y+b][x+a]=null;
+ return {base,ids,solution};
 }
 function goldDeal(){parts=goldPuzzle.ids.slice(goldNext,goldNext+3).map(id=>({s:shapes[id].map(p=>p.slice()),c:GOLD}));goldNext+=parts.length;while(parts.length<3)parts.push(null);}
 function createGold(){const {base,ids,solution}=makeGoldPuzzle();goldPuzzle={base,ids,solution};grid=base.map(r=>r.slice());goldNext=0;goldDeal();selected=-1;lastPlaced=[];}
-function fits(p,x,y){return !!p&&(!bonus||(p.c===GOLD&&goldPuzzle?.solution?.some(t=>t.x===x&&t.y===y&&JSON.stringify(shapes[t.id])===JSON.stringify(p.s))))&&p.s.every(([i,j])=>x+i>=0&&y+j>=0&&x+i<N&&y+j<N&&!grid[y+j][x+i]);}function predicted(p,x,y){if(bonus||!fits(p,x,y))return {rows:[],cols:[]};const added=new Set(p.s.map(([a,b])=>(y+b)*N+x+a));const filled=(a,b)=>!!grid[b][a]||added.has(b*N+a);const rows=[],cols=[];for(let j=0;j<N;j++){if(Array.from({length:N},(_,i)=>filled(i,j)).every(Boolean))rows.push(j);if(Array.from({length:N},(_,i)=>filled(j,i)).every(Boolean))cols.push(j);}return {rows,cols};}
-function canFit(p){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(fits(p,x,y))return true;return false;}// BB31363: adaptive three-piece planner. Simulate the same simultaneous row/column clears as place().
-// Never modify the live board, the golden puzzle, or an already dealt tray.
+function fits(p,x,y){return !!p&&(!bonus||p.c===GOLD)&&p.s.every(([i,j])=>x+i>=0&&y+j>=0&&x+i<N&&y+j<N&&!grid[y+j][x+i]);}function predicted(p,x,y){if(bonus||!fits(p,x,y))return {rows:[],cols:[]};const added=new Set(p.s.map(([a,b])=>(y+b)*N+x+a));const filled=(a,b)=>!!grid[b][a]||added.has(b*N+a);const rows=[],cols=[];for(let j=0;j<N;j++){if(Array.from({length:N},(_,i)=>filled(i,j)).every(Boolean))rows.push(j);if(Array.from({length:N},(_,i)=>filled(j,i)).every(Boolean))cols.push(j);}return {rows,cols};}
+function canFit(p){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(fits(p,x,y))return true;return false;}// BB31365: random trays by default. Rare one-piece assist only for an immediate full clear.
 const bbHelp3121=(()=>{
- const full=(1<<N)-1,pc=Array.from({length:full+1},(_,v)=>{let n=0;while(v){v&=v-1;n++;}return n;});
- const layouts=shapes.map(s=>{const out=[],w=1+Math.max(...s.map(p=>p[0])),h=1+Math.max(...s.map(p=>p[1]));for(let y=0;y<=N-h;y++)for(let x=0;x<=N-w;x++){const masks=Array(h).fill(0);for(const [a,b] of s)masks[b]|=1<<(x+a);out.push({x,y,masks});}return out;});
- const occupancy=b=>b.reduce((n,r)=>n+pc[r],0);
- const key=b=>String.fromCharCode(...b);
- function move(b,p){for(let j=0;j<p.masks.length;j++)if(p.masks[j]&b[p.y+j])return null;
-  const a=b.slice();for(let j=0;j<p.masks.length;j++)a[p.y+j]|=p.masks[j];let cols=full,rows=0;
-  for(const m of a){cols&=m;if(m===full)rows++;}const count=rows+pc[cols];
-  if(count)for(let j=0;j<N;j++)a[j]=a[j]===full?0:a[j]&~cols;
-  return {board:a,count,left:occupancy(a)};
+ const full=(1<<N)-1;
+ const layouts=shapes.map(shape=>{const out=[],w=1+Math.max(...shape.map(p=>p[0])),h=1+Math.max(...shape.map(p=>p[1]));for(let y=0;y<=N-h;y++)for(let x=0;x<=N-w;x++){const masks=Array(h).fill(0);for(const [a,b] of shape)masks[b]|=1<<(x+a);out.push({y,masks});}return out;});
+ function clears(b,p){for(let j=0;j<p.masks.length;j++)if(p.masks[j]&b[p.y+j])return false;
+  const a=b.slice();for(let j=0;j<p.masks.length;j++)a[p.y+j]|=p.masks[j];let cols=full;for(const m of a)cols&=m;
+  return a.every(m=>m===full||(m&~cols)===0);
  }
- function quality(b){let near=0,isolated=0;const cols=Array(N).fill(0),v=[0,0,0,0,1,3,7,12,0];
-  for(let y=0;y<N;y++){near+=v[pc[b[y]]];for(let x=0;x<N;x++){const bit=1<<x;if(b[y]&bit){cols[x]++;continue;}if((x===0||(b[y]&(bit>>1)))&&(x===N-1||(b[y]&(bit<<1)))&&(y===0||(b[y-1]&bit))&&(y===N-1||(b[y+1]&bit)))isolated++;}}
-  for(const n of cols)near+=v[n];return near-5*isolated;
+ function choose(board,indices,random=Math.random){const out=indices.slice(),initial=board.reduce((n,r)=>n+r.filter(Boolean).length,0);
+  if(!initial||initial>18||random()>=.05)return out;
+  const b=board.map(r=>r.reduce((m,c,x)=>c?m|(1<<x):m,0));
+  if(indices.some(id=>layouts[id].some(p=>clears(b,p))))return out;
+  const legal=layouts.map((ps,i)=>ps.some(p=>clears(b,p))?i:-1).filter(i=>i>=0);
+  if(legal.length)out[Math.floor(random()*out.length)]=legal[Math.floor(random()*legal.length)];return out;
  }
- // Verify a random tray with a small deterministic search of all six orders.
- function playable(b,ids){let visits=0;const seen=new Set();function visit(a,remaining){if(!remaining.length||!occupancy(a))return true;if(++visits>4500)return false;const k=key(a)+':'+remaining.slice().sort((x,y)=>x-y).join(',');if(seen.has(k))return false;seen.add(k);
-   for(let j=0;j<remaining.length;j++){if(remaining.indexOf(remaining[j])!==j)continue;const id=remaining[j],next=remaining.filter((_,i)=>i!==j);for(const p of layouts[id]){const m=move(a,p);if(m&&visit(m.board,next))return true;}}return false;}
-  return visit(b,ids);
- }
- function choose(board,indices,random=Math.random){const b=board.map(r=>r.reduce((m,c,x)=>c?m|(1<<x):m,0));const initial=occupancy(b);
-  if(initial===0)return indices.slice();
-  // Moderate assistance: most trays are genuinely random, even if not all three can be placed.
-  const near=initial<=18;const any=indices.some(i=>layouts[i].some(p=>move(b,p)));
-  const assist=random()<(near?.30:initial>=42?.16:.08);
-  if(!assist){if(any||random()>=.30)return indices.slice();
-   const legal=layouts.map((ps,i)=>ps.some(p=>move(b,p))?i:-1).filter(i=>i>=0);
-   if(legal.length){const out=indices.slice();out[Math.floor(random()*3)]=legal[Math.floor(random()*legal.length)];return out;}return indices.slice();}
-  const width=near?24:12,preferClear=near?3.5:1.6;
-  let beam=[{board:b,ids:[],lines:0,combo:0,rank:0}],best=null;
-  for(let depth=0;depth<3;depth++){const next=new Map();let won=null;
-   for(const state of beam){for(let i=0;i<layouts.length;i++){for(const p of layouts[i]){const m=move(state.board,p);if(!m)continue;const ids=state.ids.concat(i),lines=state.lines+m.count,combo=state.combo+(m.count>0?1:0);
-     if(m.left===0){won=ids;break;}
-     const rank=lines*34+combo*9+(initial-m.left)*preferClear+quality(m.board)*.68+ids.reduce((n,j)=>n+shapes[j].length,0)*.35;
-     const k=key(m.board),old=next.get(k);if(!old||rank>old.rank)next.set(k,{board:m.board,ids,lines,combo,rank,left:m.left});
-    }if(won)break;}if(won)break;}
-   if(won){while(won.length<3)won.push(indices[won.length]);return shuffle(won,random);}
-   if(!next.size)break;
-   beam=Array.from(next.values()).sort((a,b)=>b.rank-a.rank).slice(0,width);
-   if(depth===2){const top=beam[0];const choices=beam.filter(s=>s.rank>=top.rank-(near?8:15));best=choices[Math.min(choices.length-1,Math.floor(random()*choices.length))];}
-  }
-  if(best)return shuffle(best.ids,random);
-  // In a difficult position the beam can run out. Single cells are a legal last-resort
-  // tray if at least three placements (or an earlier board clear) are possible.
-  if(any)return indices.slice();
-  const legal=layouts.map((ps,i)=>ps.some(p=>move(b,p))?i:-1).filter(i=>i>=0);
-  if(legal.length){const out=indices.slice();out[Math.floor(random()*3)]=legal[Math.floor(random()*legal.length)];return out;}return indices.slice();
- }
- function shuffle(ids,random){const a=ids.slice();for(let i=a.length-1;i>0;i--){const j=Math.min(i,Math.floor(random()*(i+1)));[a[i],a[j]]=[a[j],a[i]];}return a;}
  return {choose};
 })();
 function deal(){if(bonus){goldDeal();return;}const ids=Array.from({length:3},()=>Math.floor(Math.random()*shapes.length));parts=bbHelp3121.choose(grid,ids).map(i=>piece(shapes[i]));}
@@ -15427,7 +15404,6 @@ function draw(now=performance.now()){
  if(!grid)return;scale(board,ctx,400,400);const bg=ctx.createLinearGradient(0,0,400,400);bg.addColorStop(0,bonus?'#38291a':'#102a31');bg.addColorStop(1,bonus?'#1e180f':'#0e2429');ctx.fillStyle=bg;ctx.fillRect(0,0,400,400);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){ctx.fillStyle=bonus?((x+y)%2?'#45331d':'#513b20'):((x+y)%2?'#24454a':'#294e50');ctx.beginPath();ctx.roundRect(x*50+2,y*50+2,46,46,5);ctx.fill();if(grid[y][x]){const e=goldEffect;let k=1;if(!reduced&&e?.kind==='intro'&&bonus){const t=(now-e.at-16*(x+y))/420;k=Math.max(.08,Math.min(1,t));k=1-Math.pow(1-k,3);}if(k<1){const sz=50*(.7+.3*k);block(ctx,x*50+(50-sz)/2,y*50+(50-sz)/2,sz,grid[y][x],k);}else block(ctx,x*50,y*50,50,grid[y][x]);}}
 
- if(bonus&&goldPuzzle?.solution){ctx.save();ctx.strokeStyle='#ffe2a0';ctx.lineWidth=2;ctx.setLineDash([5,4]);for(const t of goldPuzzle.solution){for(const [a,b] of shapes[t.id]){const x=t.x+a,y=t.y+b;if(!grid[y][x])ctx.strokeRect(x*50+6,y*50+6,38,38);}}ctx.restore();}
  const elapsed=now-placeTime;if(!reduced&&elapsed<180){ctx.save();ctx.globalAlpha=(1-elapsed/180)*.65;ctx.strokeStyle='#e7fff5';ctx.lineWidth=2;for(const [x,y] of lastPlaced){if(!grid[y][x])continue;ctx.beginPath();ctx.roundRect(x*50+4,y*50+4,42,42,5);ctx.stroke();}ctx.restore();}
  if(drag?.target&&parts[drag.i]){const {x,y}=drag.target,p=parts[drag.i],ok=fits(p,x,y);const {rows,cols}=predicted(p,x,y);if(ok){ctx.save();ctx.fillStyle='#b8ffe72b';ctx.strokeStyle='#b8ffe7b0';ctx.lineWidth=1.5;for(const r of rows){ctx.fillRect(0,r*50,400,50);ctx.strokeRect(1,r*50+2,398,46);}for(const c of cols){ctx.fillRect(c*50,0,50,400);ctx.strokeRect(c*50+2,1,46,398);}ctx.restore();}for(const [i,j] of p.s)if(x+i>=0&&y+j>=0&&x+i<N&&y+j<N){block(ctx,(x+i)*50,(y+j)*50,50,ok?p.c:'#f05b6d',.62);ctx.strokeStyle=ok?'#d8ffef':'#ffc2c6';ctx.lineWidth=1.5;ctx.strokeRect((x+i)*50+5,(y+j)*50+5,40,40);}}
  const age=now-flashStart,animating=!reduced&&age<560&&fx.length>0;
@@ -16922,7 +16898,7 @@ html[data-pf354-theme=normal] #pf332UpdateCurtain .pf74-hat{display:none!importa
 @media (orientation:landscape) and (max-height:400px){#setup[data-main-page=home] #mainHome.pf352-home{gap:4px 8px;}}
 </style>
 <style id="pf362CompleteHubTheme">
-/* 3.13.64 — complete shared hub skin; gameplay and game-specific dialogs retain their own themes. */
+/* 3.13.65 — complete shared hub skin; gameplay and game-specific dialogs retain their own themes. */
 :root{--pf362-panel:linear-gradient(145deg,#203541,#152630);--pf362-hero:linear-gradient(145deg,#24484a,#142a36 65%,#14232d);--pf362-deep:#0d202b;--pf362-line:#52717c88;--pf362-gold:#f7d890;--pf362-muted:#b9d1cc;--pf362-text:#eff8f5;--pf362-button:#263f4c;--pf362-active:linear-gradient(120deg,#f5dea2,#d8ab59);}
 /* Achievement cabinet and profile, including the legacy BiznesPoly profile. */
 :is(#hub398profile,#mainProfile369) .pf108-cabinet{background:var(--pf362-panel)!important;border:1px solid var(--pf362-line)!important;border-radius:20px;padding:12px;gap:12px;color:var(--pf362-text);box-shadow:0 6px 20px #0002;}
