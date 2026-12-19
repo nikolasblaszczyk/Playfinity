@@ -1,5 +1,5 @@
 {
-  "build": "3.15.0",
+  "build": "3.15.3",
   "assets": {
     "games/achim-b1aa626d856c4a80.json": "b1aa626d856c4a8034f2eb839686c85a819c7cf07f24e4c44dea830b23361a2d",
     "assets/webp-9ded27e0d22d956a.webp": "9ded27e0d22d956a0dbbadaddb00ac250aff950aee853d9edec6821713bb1fe3",
@@ -61,7 +61,7 @@
     "pf-ludo-music-b1974c7f7e67.mp3": "b1974c7f7e67ea159b4dc83341f5cd0f5b2cd6c0207843824d6ee6e3b8ef850b"
   },
   "lazyAssets": {
-    "rally.html": "9870b37689a81b89a013e1d8f346ef1fb804489dab5cdd94e88258f4448ec81e",
+    "rally.html": "1a40451a2148df74f8e1f36c4bfa3d43137e3583c6c0c4fd9b8be187ae7231cf",
     "rally-textures.bin": "584f189d6df662702112cf499aeeeb7664e81abeba9dee5f57f09d09d646187e",
     "rally-models.bin": "c53a9b992d68ef95c6d97425a7d4081f10e8779e23b071edc498be9394e0dbf1",
     "rally-audio.bin": "2ef7589f712fc4e28398cdbf8373081766f67cf9d26c6938669de5c7d6f68550"
