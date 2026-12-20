@@ -1,5 +1,5 @@
 {
-  "build": "3.15.24",
+  "build": "3.15.25",
   "assets": {
     "games/achim-b1aa626d856c4a80.json": "b1aa626d856c4a8034f2eb839686c85a819c7cf07f24e4c44dea830b23361a2d",
     "assets/webp-9ded27e0d22d956a.webp": "9ded27e0d22d956a0dbbadaddb00ac250aff950aee853d9edec6821713bb1fe3",
@@ -62,7 +62,7 @@
   },
   "lazyAssets": {
     "rally-models.bin": "c53a9b992d68ef95c6d97425a7d4081f10e8779e23b071edc498be9394e0dbf1",
-    "rally.html": "bac167f0da8a4582e3fe97ed97309009b66be004e94f9475e3128c58a012e274",
+    "rally.html": "c7a973be9208dc8345fb7fe9345f0c1cbb8a9a6ba4bccdde37f7508184d85ba7",
     "rally-audio.bin": "2ef7589f712fc4e28398cdbf8373081766f67cf9d26c6938669de5c7d6f68550",
     "rally-textures.bin": "584f189d6df662702112cf499aeeeb7664e81abeba9dee5f57f09d09d646187e",
     "rally-cars.bin": "72940983b14d5ae29d4ae9628d742bc1d6c4a8f5d9b21b435f49698f7a1aeded",
