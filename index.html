@@ -82,11 +82,11 @@ window.PFDialogs350=(()=>{
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=3.15.40">
+<link rel="manifest" href="./manifest.json?v=3.15.41">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.15.40">
-<title>Playfinity 3.15.40</title>
+<meta name="playfinity-build" content="3.15.41">
+<title>Playfinity 3.15.41</title>
 <script id="pf3142ActiveTimers">
 /* Foreground-only maintenance timers. No game clocks, physics or room polling are changed. */
 window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
@@ -5121,7 +5121,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.15.40 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.15.41 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Cel płynności: '+g.target+' FPS (natywne odświeżanie ekranu)');}
   lines.push('','Warcaby: animacje przeglądarki zsynchronizowane z ekranem.','Tetris, Block Blast, Chińczyk: natywne odświeżanie podczas animacji; brak zbędnych klatek w bezruchu.');
@@ -5180,7 +5180,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.40 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.41 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -14185,7 +14185,7 @@ const PixelPrzygoda=(()=>{
 @media (orientation:landscape) and (max-height:420px){#flappyWingsDialog .fw-menu{padding:7px 18px}#flappyWingsDialog .fw-menu-inner{gap:20px}#flappyWingsDialog .fw-menu h1{font-size:49px;margin:6px 0}#flappyWingsDialog .fw-menu p{font-size:11px;margin:5px 0 8px}#flappyWingsDialog .fw-menu-record{padding:6px 10px}#flappyWingsDialog .fw-menu-record strong{font-size:25px}#flappyWingsDialog .fw-hangar-status{margin-top:7px}#flappyWingsDialog .fw-robot canvas{width:clamp(42px,21vh,86px)}#flappyWingsDialog .fw-robot strong{font-size:13px}#flappyWingsDialog .fw-robot small{font-size:9px}#flappyWingsDialog .fw-choice{padding-top:2px;margin-top:0}#flappyWingsDialog .fw-menu-controls{gap:5px}#flappyWingsDialog #fwPlay{min-height:35px;padding:5px 10px;margin-top:1px}#flappyWingsDialog .fw-equal{font-size:9px}}
 </style>
 <script>
-/* RoboFly 3.15.40: continuous industrial district with cached, spatially anchored scenery. */
+/* RoboFly 3.15.41: continuous industrial district with cached, spatially anchored scenery. */
 window.PFRoboScenery=(()=>{
  const T=1280,H=480,G=440,L=2560,cache=[],portals=[],themes=[
  {name:'Miasto',sky:['#42779c','#94c4d2','#ebd5a5'],far:'#557d97',near:'#24485e',edge:'#8dd3e0',floor:'#344a5c'},
@@ -17276,9 +17276,26 @@ if(selector){const b=document.createElement('button');b.type='button';b.classNam
 @media(max-width:360px){#game #bpSnakeBonus73{gap:7px;padding:10px}#bpSnakeBonus73 .bp73-amount{font-size:20px}#bpSnakeBonus73 .bp73-copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#game #bpSnakeBonus73{animation:none}}
 </style>
-<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.40'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
+<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.41'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
 #pfLocal40{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:#132d36;color:#ecf6f1;border:1px solid #769e91;border-radius:20px;padding:18px;font:14px/1.45 system-ui;text-align:left}
 #pfLocal40::backdrop{background:#071722d9}#pfLocal40 h2{color:#f5d992;font-size:23px;margin:0 0 8px}#pfLocal40 p{margin:8px 0}#pfLocal40 label{display:block;font-weight:700;margin:10px 0}#pfLocal40 select,#pfLocal40 textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #779b9c;border-radius:9px;background:#0b2028;color:#fff;font:inherit;user-select:text}#pfLocal40 button{padding:10px;background:#284e51;color:#fff;border:1px solid #81a99e;border-radius:10px;min-height:44px;font:700 13px system-ui}#pfLocal40 .pfl-actions{display:flex;gap:8px;margin:8px 0}#pfLocal40 .pfl-actions button{flex:1}#pfLocal40 canvas{display:block;width:min(100%,320px);height:auto;margin:8px auto;image-rendering:pixelated}#pfLocal40 video{width:100%;max-height:240px;object-fit:contain;background:#000}#pfLocal40 [hidden]{display:none!important}#pfLocal40 [data-status]{background:#203f46;padding:9px;border-radius:8px}#pfLocal40 small{color:#bdd2d2}body[data-pf-local-game=eurogra] #onlineBox :is(#genRoomBtn,#connectLobbyBtn,#pfLobbyInvites337){display:none!important}body[data-pf-local-game=eurogra] :is(#roomCodeInput,#onlineRoleSelect,#count,#modeOnlineBtn){pointer-events:none;opacity:.7}#pfLocalExit40{min-height:44px;width:100%;margin-bottom:8px}#pfLocalButton40{width:100%;min-height:44px;background:#264b47!important;color:#f8e6b5!important;border:1px solid #92b3a5!important;border-radius:12px!important;font-weight:800}
+</style>
+<style>
+#pfLocal40{width:min(94vw,420px);padding:22px;text-align:center;max-height:90dvh}
+#pfLocal40 h2{font-size:25px;line-height:1.15;margin:0 0 10px}
+#pfLocal40 [data-description]{min-height:0;margin:0 0 18px;font-size:15px;color:#c9e6df}
+#pfLocal40 button{width:100%;font-size:15px;min-height:48px;border-radius:12px;margin:6px 0}
+#pfLocal40 .pfl-stack{display:grid;gap:8px}#pfLocal40 .pfl-stack button{min-height:58px;margin:0}
+#pfLocal40 .pfl-primary{background:#e8c67b;color:#153333;border:1px solid #f3dfa5;font-weight:900}
+#pfLocal40 .pfl-back{background:transparent;color:#b5cbc7;border-color:transparent;font-size:13px;font-weight:600;min-height:38px;margin-top:8px}
+#pfLocal40 [data-status]:empty{display:none!important}
+#pfLocal40 [data-status]{background:none;color:#f5d992;font-size:13px;overflow-wrap:anywhere;margin:8px 0;padding:2px}
+#pfLocal40 canvas{width:min(100%,340px);margin:0 auto 12px;border-radius:8px}
+#pfLocal40 video{max-height:40dvh;border-radius:12px;object-fit:cover}
+#pfLocal40 details{color:#b4d2cb;text-align:left;font-size:12px;margin:10px 0}#pfLocal40 summary{cursor:pointer;padding:7px}
+#pfLocal40 small{display:block;font-size:12px;margin-top:16px}
+#pfLocal40 .pfl-wait{border:3px solid #406a69;border-top-color:#e8c67b;width:32px;height:32px;border-radius:50%;margin:22px auto;animation:pfl41spin .8s linear infinite}
+@keyframes pfl41spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){#pfLocal40 .pfl-wait{animation:none}}
 </style>
 <script>
 //---------------------------------------------------------------------
@@ -29889,7 +29906,7 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 /* PF Local v1 — direct two-device sessions, no STUN, TURN or signalling server. */
 window.PFLocal=(()=>{
 'use strict';
-let session=null,ruleState=null,dialog=null,camera=null,scanFrame=0,uiEpoch=0;
+let session=null,ruleState=null,dialog=null,camera=null,scanFrame=0,uiEpoch=0,step='home',operation=0,busy=false,handshakeTimer=0;
 const names={checkers:'Warcaby',eurogra:'Biznespoly',ludo:'Chińczyk'};
 const meName=()=>String(window.PlayfinityProfile?.name||'Gracz').trim().slice(0,24)||'Gracz';
 const copy=o=>JSON.parse(JSON.stringify(o));
@@ -30376,14 +30393,14 @@ function request(g,d){
  x.pending.set(id,{resolve,reject,timer});try{send(x,{t:'rpc',id,d});}catch(e){clearTimeout(timer);x.pending.delete(id);reject(e);}});
 }
 function stopCamera(){if(scanFrame)cancelAnimationFrame(scanFrame);scanFrame=0;if(camera){camera.getTracks().forEach(t=>t.stop());camera=null;}const v=dialog?.querySelector('video');if(v){v.srcObject=null;v.hidden=true;}}
-function closeSession(){const x=session;session=null;ruleState=null;delete document.body.dataset.pfLocalGame;document.getElementById('pfLocalExit40')?.remove();if(!x)return;x.pending.forEach(p=>{clearTimeout(p.timer);p.reject(Error('Połączenie zakończone.'));});x.pending.clear();try{x.dc?.close();x.pc.close();}catch{}}
+function closeSession(){clearTimeout(handshakeTimer);handshakeTimer=0;const x=session;session=null;ruleState=null;delete document.body.dataset.pfLocalGame;document.getElementById('pfLocalExit40')?.remove();if(!x)return;x.pending.forEach(p=>{clearTimeout(p.timer);p.reject(Error('Połączenie zakończone.'));});x.pending.clear();try{x.dc?.close();x.pc.close();}catch{}}
 function leave(g){if(active(g))closeSession();}
 function newSession(role,game,room,hostName){closeSession();if(!window.RTCPeerConnection)fail('Ta przeglądarka nie obsługuje połączeń lokalnych.');
  const x={role,game,room,pc:new RTCPeerConnection({iceServers:[],iceTransportPolicy:'all'}),dc:null,pending:new Map(),started:false,server:role==='host'?makeRoom(game,room,hostName):null,hostName};
  session=x;x.pc.onconnectionstatechange=()=>{if(session!==x)return;const st=x.pc.connectionState;if(['failed','closed','disconnected'].includes(st)&&!x.started)status('Nie udało się połączyć. Sprawdź wspólną sieć Wi-Fi i rozpocznij parowanie od nowa.');};return x;
 }
 function bind(x,dc){if(x.dc&&x.dc!==dc){dc.close();return;}x.dc=dc;
- let opened=false;dc.onopen=()=>{if(session!==x||opened)return;opened=true;if(x.role==='guest'){send(x,{t:'hello',room:x.room,name:meName()==='Gracz'?'Gracz 2':meName()==='Gracz'?'Gracz 2':meName()==='Gracz'?'Gracz 2':meName()});status('Połączono. Oczekiwanie na gospodarza…');}};
+ let opened=false;dc.onopen=()=>{if(session!==x||opened)return;opened=true;if(x.role==='guest'){send(x,{t:'hello',room:x.room,name:meName()==='Gracz'?'Gracz 2':meName()});status('Połączono. Oczekiwanie na gospodarza…');}};
  dc.onmessage=e=>{if(session!==x||typeof e.data!=='string'||e.data.length>60000)return;let m;try{m=JSON.parse(e.data);}catch{return;}
   try{
    if(x.role==='host'&&m.t==='hello'&&!x.started&&m.room===x.room&&typeof m.name==='string'){
@@ -30411,29 +30428,99 @@ async function unpack(code){const m=String(code).trim().match(/^PF1([ZT])\.([A-Z
  let raw=bytes;if(m[1]==='Z'){if(!window.DecompressionStream)fail('Nieobsługiwany format kodu.');const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();let parts=[],size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>20000){await reader.cancel();fail('Kod jest za duży.');}parts.push(value);}raw=new Uint8Array(size);let offset=0;for(const p of parts){raw.set(p,offset);offset+=p.length;}}
  let o;try{o=JSON.parse(dec.decode(raw));}catch{fail('Nieprawidłowy kod.');}if(!o||o.v!==1||!Object.hasOwn(names,o.game)||!/^([A-F0-9]{10})$/.test(o.room)||!['offer','answer'].includes(o.desc?.type)||typeof o.desc.sdp!=='string'||o.desc.sdp.length>14000||!o.desc.sdp.includes('typ host'))fail('Kod nie jest prawidłowym połączeniem lokalnym.');return o;
 }
-function status(s){const p=dialog?.querySelector('[data-status]');if(p)p.textContent=s;}
-function uiOutput(code){const pane=dialog.querySelector('[data-output]'),canvas=dialog.querySelector('canvas'),out=dialog.querySelector('[data-code]');pane.hidden=false;out.value=code;canvas.hidden=false;
- try{const qr=qrcode(0,'L');qr.addData(code);qr.make();const count=qr.getModuleCount(),scale=Math.max(2,Math.floor(440/(count+8)));canvas.width=canvas.height=(count+8)*scale;const g=canvas.getContext('2d');g.fillStyle='white';g.fillRect(0,0,canvas.width,canvas.height);g.fillStyle='black';for(let r=0;r<count;r++)for(let c=0;c<count;c++)if(qr.isDark(r,c))g.fillRect((c+4)*scale,(r+4)*scale,scale,scale);}
- catch(e){canvas.hidden=true;status('Kod jest za długi dla QR. Prześlij tekst kodu drugiemu telefonowi lokalnie.');}
+const q=selector=>dialog.querySelector(selector);
+function status(message){if(dialog)q('[data-status]').textContent=message;}
+function stage(next,title,description){
+ step=next;q('[data-title]').textContent=title;q('[data-description]').textContent=description||'';
+ for(const p of dialog.querySelectorAll('[data-stage]'))p.hidden=!p.dataset.stage.split(' ').includes(next);
+ q('[data-back]').textContent=next==='games'?'Wstecz':next==='home'?'Zamknij':'Anuluj';
+ q('[data-fallback]').open=false;q('[data-input]').value='';status('');
 }
-async function offer(){const game=dialog.querySelector('select').value;if(window.PFRemote111?.isDisabled(game))fail('Gra jest wyłączona.');const room=uuid().replace(/-/g,'').slice(0,10).toUpperCase(),x=newSession('host',game,room,meName());bind(x,x.pc.createDataChannel('pf-local-v1',{ordered:true}));status('Tworzę kod…');const desc=await gather(x,'offer');if(session!==x)return;uiOutput(await pack({v:1,game,room,desc}));status('Drugi telefon: wybierz Dołącz i zeskanuj ten kod. Następnie zeskanuj odpowiedź z jego ekranu.');}
-async function useCode(code){const o=await unpack(code);if(o.desc.type==='offer'){
- if(window.PFRemote111?.isDisabled(o.game))fail('Gra jest wyłączona.');const x=newSession('guest',o.game,o.room,'Gospodarz');x.pc.ondatachannel=e=>bind(x,e.channel);await x.pc.setRemoteDescription(o.desc);const desc=await gather(x,'answer');if(session!==x)return;uiOutput(await pack({v:1,game:o.game,room:o.room,desc}));status('Pokaż ten kod gospodarzowi. Po jego zeskanowaniu gra połączy się automatycznie.');
- }else{const x=session;if(!x||x.role!=='host'||x.room!==o.room||x.game!==o.game)fail('To nie jest odpowiedź do tego pokoju.');await x.pc.setRemoteDescription(o.desc);status('Łączenie przez Wi-Fi…');}}
-async function scan(){stopCamera();const epoch=++uiEpoch;if(!navigator.mediaDevices?.getUserMedia)fail('Aparat niedostępny. Wklej kod ręcznie.');
- const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});if(epoch!==uiEpoch||!dialog.open){stream.getTracks().forEach(t=>t.stop());return;}camera=stream;const v=dialog.querySelector('video');v.srcObject=stream;v.hidden=false;await v.play();const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});let last=0;
- const loop=t=>{if(!camera||epoch!==uiEpoch)return;scanFrame=requestAnimationFrame(loop);if(t-last<180||!v.videoWidth)return;last=t;const scale=Math.min(1,800/v.videoWidth);c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);g.drawImage(v,0,0,c.width,c.height);const data=g.getImageData(0,0,c.width,c.height);const result=jsQR(data.data,data.width,data.height,{inversionAttempts:'dontInvert'});if(result?.data?.startsWith('PF1')){stopCamera();run(()=>useCode(result.data));}};scanFrame=requestAnimationFrame(loop);
+function uiOutput(code){
+ const canvas=q('canvas'),out=q('[data-code]');out.value=code;canvas.hidden=false;
+ try{const qr=qrcode(0,'L');qr.addData(code);qr.make();const count=qr.getModuleCount(),scale=Math.max(2,Math.floor(640/(count+8)));canvas.width=canvas.height=(count+8)*scale;const g=canvas.getContext('2d');g.fillStyle='white';g.fillRect(0,0,canvas.width,canvas.height);g.fillStyle='black';for(let r=0;r<count;r++)for(let c=0;c<count;c++)if(qr.isDark(r,c))g.fillRect((c+4)*scale,(r+4)*scale,scale,scale);}
+ catch(e){canvas.hidden=true;q('[data-fallback]').open=true;status('Kod nie mieści się w QR. Użyj opcji ręcznej.');}
 }
-async function launch(x){if(session!==x||!x.started)return;document.body.dataset.pfLocalGame=x.game;stopCamera();dialog?.close();for(const d of document.querySelectorAll('dialog[open]'))d.close();if(x.game==='checkers'){await window.CKOnline340.enter(x.room,x.role);return;}if(x.game==='ludo'){await window.PFLudo313.enterInvite(x.room);return;}
+function waitForPeer(x){clearTimeout(handshakeTimer);handshakeTimer=setTimeout(()=>{if(session===x&&!x.started)status('Brak połączenia. Sprawdź, czy oba telefony są w tej samej sieci Wi-Fi. Możesz anulować i spróbować ponownie.');},30000);}
+async function offer(game){
+ if(!Object.hasOwn(names,game)||window.PFRemote111?.isDisabled(game))fail('Gra jest wyłączona.');
+ stage('preparing',names[game],'Przygotowuję kod połączenia…');
+ const room=uuid().replace(/-/g,'').slice(0,10).toUpperCase(),x=newSession('host',game,room,meName());bind(x,x.pc.createDataChannel('pf-local-v1',{ordered:true}));
+ const desc=await gather(x,'offer');if(session!==x||!dialog.open)return;const code=await pack({v:1,game,room,desc});if(session!==x||!dialog.open)return;
+ stage('host-show',names[game],'1 z 2 • Na drugim telefonie wybierz Dołącz i zeskanuj ten kod.');uiOutput(code);
+}
+async function useCode(code){
+ const before=step,token=operation;const o=await unpack(code);if(token!==operation||!dialog.open)return;
+ if(o.desc.type==='offer'){
+ if(before!=='guest-scan')fail('To kod rozpoczęcia gry. Potrzebujesz kodu odpowiedzi drugiego gracza.');
+ if(window.PFRemote111?.isDisabled(o.game))fail('Gra jest wyłączona.');
+ stopCamera();stage('preparing',names[o.game],'Przygotowuję odpowiedź…');
+ const x=newSession('guest',o.game,o.room,'Gospodarz');x.pc.ondatachannel=e=>bind(x,e.channel);await x.pc.setRemoteDescription(o.desc);const desc=await gather(x,'answer');if(session!==x||!dialog.open)return;
+ const reply=await pack({v:1,game:o.game,room:o.room,desc});if(session!==x||!dialog.open)return;
+ stage('guest-show',names[o.game],'2 z 2 • Pokaż ten kod gospodarzowi.');uiOutput(reply);if(!q('canvas').hidden)status('Gra rozpocznie się automatycznie po zeskanowaniu.');waitForPeer(x);
+ }else{
+ const x=session;if(before!=='host-scan'||!x||x.role!=='host'||x.room!==o.room||x.game!==o.game)fail('To nie jest odpowiedź do tej gry. Poproś drugiego gracza o właściwy kod.');
+ stopCamera();stage('connecting',names[x.game],'Łączenie…');await x.pc.setRemoteDescription(o.desc);if(session===x&&!x.started)waitForPeer(x);
+ }
+}
+async function scan(){
+ stopCamera();const epoch=++uiEpoch;
+ if(!navigator.mediaDevices?.getUserMedia)fail('Aparat niedostępny. Możesz użyć opcji ręcznej.');
+ const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+ if(epoch!==uiEpoch||!dialog.open||!['host-scan','guest-scan'].includes(step)){stream.getTracks().forEach(t=>t.stop());return;}
+ camera=stream;const v=q('video');v.srcObject=stream;v.hidden=false;
+ try{await v.play();}catch(e){stopCamera();throw e;}
+ const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});let last=0;
+ const loop=t=>{if(!camera||epoch!==uiEpoch)return;scanFrame=requestAnimationFrame(loop);if(t-last<180||!v.videoWidth||!v.videoHeight)return;last=t;const scale=Math.min(1,800/v.videoWidth);c.width=Math.round(v.videoWidth*scale);c.height=Math.round(v.videoHeight*scale);g.drawImage(v,0,0,c.width,c.height);const data=g.getImageData(0,0,c.width,c.height);const result=jsQR(data.data,data.width,data.height,{inversionAttempts:'dontInvert'});if(result?.data?.startsWith('PF1')&&!busy){stopCamera();run(()=>useCode(result.data));}};scanFrame=requestAnimationFrame(loop);
+}
+function startScan(role){
+ stage(role==='host'?'host-scan':'guest-scan',role==='host'?'Zeskanuj odpowiedź':'Dołącz do gry',role==='host'?'2 z 2 • Skieruj aparat na kod drugiego gracza.':'1 z 2 • Skieruj aparat na kod gospodarza.');
+ return scan();
+}
+async function launch(x){if(session!==x||!x.started)return;clearTimeout(handshakeTimer);handshakeTimer=0;document.body.dataset.pfLocalGame=x.game;stopCamera();dialog?.close();for(const d of document.querySelectorAll('dialog[open]'))d.close();if(x.game==='checkers'){await window.CKOnline340.enter(x.room,x.role);return;}if(x.game==='ludo'){await window.PFLudo313.enterInvite(x.room);return;}
  selectMenuGame('eurogra');$('count').value='2';renderSetupPlayers();setGameModeUI('online');$('onlineRoleSelect').value=x.role;$('roomCodeInput').value=x.room;MainMenu.show('play');document.querySelector('#pfMenu78 .pf78-euro [data-pf78=new]')?.click();if(!OnlineSync.isEnabled())connectCurrentOnlineLobby();const exit=document.createElement('button');exit.id='pfLocalExit40';exit.type='button';exit.textContent='Opuść pokój offline';exit.onclick=()=>{OnlineSync.disconnect();setGameModeUI('local');MainMenu.show('choose');};$('onlineBox').prepend(exit);
 }
-async function run(fn){try{await fn();}catch(e){status(e.message||'Nie udało się połączyć.');}}
-function open(){if(activeMatchSession.euroActive||activeMatchSession.ckActive||OnlineSync.isEnabled()||window.CKOnline340?.active()||window.PFLudo313?.isOpen())return PFDialogs350.notice('Najpierw zakończ aktywną grę i wróć do menu.');
- closeSession();if(!dialog){dialog=document.createElement('dialog');dialog.id='pfLocal40';dialog.innerHTML='<h2>Gra na dwóch urządzeniach</h2><p>Włącz Wi-Fi na obu telefonach. Połącz je z tą samą siecią lokalną lub hotspotem, jeśli jest dozwolony. Internet nie jest potrzebny.</p><label>Gra<select><option value="checkers">Warcaby</option><option value="eurogra">Biznespoly</option><option value="ludo">Chińczyk</option></select></label><div class="pfl-actions"><button data-host>Utwórz pokój</button><button data-join>Dołącz / zeskanuj kod</button></div><p data-status role="status">Gospodarz tworzy pokój, drugi telefon skanuje kod. Gospodarz skanuje odpowiedź.</p><div data-output hidden><canvas aria-label="Kod QR do parowania"></canvas><textarea data-code readonly rows="2" aria-label="Tekst kodu"></textarea><button data-copy>Kopiuj kod</button></div><video hidden playsinline muted></video><label>Lub wklej kod<textarea data-input rows="2" placeholder="PF1…"></textarea></label><div class="pfl-actions"><button data-use>Użyj kodu</button><button data-back>Wróć</button></div><small>Partie lokalne nie trafiają do rankingu. Jeśli sieć izoluje urządzenia, połączenie nie zadziała.</small>';document.body.append(dialog);
- const q=s=>dialog.querySelector(s);q('[data-host]').onclick=()=>run(offer);q('[data-join]').onclick=()=>run(scan);q('[data-use]').onclick=()=>run(()=>useCode(q('[data-input]').value));q('[data-copy]').onclick=()=>run(async()=>{await navigator.clipboard.writeText(q('[data-code]').value);status('Kod skopiowany.');});q('[data-back]').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{uiEpoch++;stopCamera();if(!session?.started)closeSession();});}
- dialog.querySelector('[data-output]').hidden=true;dialog.querySelector('[data-input]').value='';dialog.querySelector('[data-status]').textContent='Gospodarz tworzy pokój. Drugi telefon skanuje kod, a gospodarz skanuje odpowiedź.';dialog.showModal();
+async function run(fn){
+ if(busy)return;busy=true;const token=++operation;
+ try{await fn();}catch(e){if(token!==operation||!dialog.open)return;
+ if(step==='preparing'||step==='connecting'){closeSession();stage('error','Nie udało się połączyć','Spróbuj ponownie. Oba telefony muszą być w tej samej sieci Wi-Fi.');}
+ status(e.message||'Nie udało się połączyć.');
+ }finally{if(token===operation)busy=false;}
 }
-const btn=document.createElement('button');btn.id='pfLocalButton40';btn.type='button';btn.className='main-back';btn.textContent='✈ Gra na 2 urządzeniach offline';btn.onclick=open;document.querySelector('#mainChoose397 .hub397-header')?.after(btn);
+function resetWizard(){operation++;uiEpoch++;busy=false;stopCamera();closeSession();stage('home','Gra offline','Dwa telefony w tej samej sieci Wi-Fi. Internet nie jest potrzebny.');}
+function open(){
+ if(activeMatchSession.euroActive||activeMatchSession.ckActive||OnlineSync.isEnabled()||window.CKOnline340?.active()||window.PFLudo313?.isOpen())return PFDialogs350.notice('Najpierw zakończ aktywną grę i wróć do menu.');
+ if(dialog?.open)return;
+ if(!dialog){
+ dialog=document.createElement('dialog');dialog.id='pfLocal40';dialog.setAttribute('aria-labelledby','pfLocalTitle41');
+ dialog.innerHTML=`<h2 data-title id="pfLocalTitle41">Gra offline</h2><p data-description></p>
+ <div data-stage="home" class="pfl-stack"><button class="pfl-primary" data-host>Utwórz grę</button><button data-join>Dołącz do gry</button></div>
+ <div data-stage="games" class="pfl-stack" hidden><button data-game="checkers">Warcaby</button><button data-game="eurogra">Biznespoly</button><button data-game="ludo">Chińczyk</button></div>
+ <div data-stage="host-show guest-show" hidden><canvas aria-label="Kod QR do parowania"></canvas></div>
+ <div data-stage="host-show" hidden><button class="pfl-primary" data-answer>Drugi gracz zeskanował kod</button></div>
+ <div data-stage="host-scan guest-scan" hidden><video hidden playsinline muted></video><button data-retry>Włącz aparat ponownie</button></div>
+ <div class="pfl-wait" data-stage="preparing connecting" hidden aria-hidden="true"></div>
+ <p data-status role="status" aria-live="polite"></p>
+ <details data-stage="host-show guest-show host-scan guest-scan" data-fallback hidden><summary>Opcje ręczne</summary>
+ <div data-stage="host-show guest-show" hidden><textarea data-code readonly rows="2" aria-label="Tekst kodu"></textarea><button data-copy>Kopiuj kod</button></div>
+ <div data-stage="host-scan guest-scan" hidden><textarea data-input rows="2" placeholder="Wklej kod drugiego telefonu" aria-label="Kod drugiego telefonu"></textarea><button data-use>Użyj kodu</button></div></details>
+ <button data-stage="error" data-restart class="pfl-primary" hidden>Spróbuj ponownie</button>
+ <small data-stage="home">Partie offline nie są punktowane w rankingu.</small><button data-back class="pfl-back">Zamknij</button>`;
+ document.body.append(dialog);
+ q('[data-host]').onclick=()=>stage('games','Wybierz grę','Drugi gracz nie musi wybierać gry.');
+ q('[data-join]').onclick=()=>run(()=>startScan('guest'));
+ for(const b of dialog.querySelectorAll('[data-game]'))b.onclick=()=>run(()=>offer(b.dataset.game));
+ q('[data-answer]').onclick=()=>run(()=>startScan('host'));
+ q('[data-retry]').onclick=()=>run(scan);
+ q('[data-use]').onclick=()=>run(()=>useCode(q('[data-input]').value));
+ q('[data-copy]').onclick=()=>run(async()=>{try{await navigator.clipboard.writeText(q('[data-code]').value);status('Kod skopiowany.');}catch{q('[data-code]').focus();q('[data-code]').select();status('Zaznaczony kod możesz skopiować ręcznie.');}});
+ q('[data-restart]').onclick=resetWizard;
+ q('[data-back]').onclick=()=>{if(step==='games')resetWizard();else dialog.close();};
+ dialog.addEventListener('close',()=>{operation++;uiEpoch++;busy=false;stopCamera();if(!session?.started)closeSession();});
+ }
+ resetWizard();dialog.showModal();
+}
+const btn=document.createElement('button');btn.id='pfLocalButton40';btn.type='button';btn.className='main-back';btn.textContent='✈ Gra offline na 2 telefony';btn.onclick=open;document.querySelector('#mainChoose397 .hub397-header')?.after(btn);
 return {active,request,leave,connected,open};
 })();
 
