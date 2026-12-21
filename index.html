@@ -7,7 +7,7 @@
 <script>
 /* PF Remote Config v1 */
 window.PFRemoteConfig=(()=>{
-const RC_SCHEMA={"global":{"banner":{"label":"Tekst nad listą gier","type":"text","default":"","maxLength":90},"accent":{"label":"Kolor obramowania menu (puste = oryginalny)","type":"color","default":""},"menuMotion":{"label":"Animacje menu","type":"boolean","default":true}},"eurogra":{"cash":{"label":"Kapitał startowy","type":"integer","default":1500,"min":500,"max":5000},"richCash":{"label":"Kapitał bogatego startu","type":"integer","default":2000,"min":500,"max":8000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"checkers":{"easy":{"label":"Głębokość AI – łatwy","type":"integer","default":1,"min":1,"max":5},"normal":{"label":"Głębokość AI – normalny","type":"integer","default":2,"min":1,"max":5},"hard":{"label":"Głębokość AI – trudny","type":"integer","default":4,"min":1,"max":5},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"platformer":{"tempo":{"label":"Tempo symulacji (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"flappy":{"gap":{"label":"Odstęp rur (%)","type":"integer","default":100,"min":85,"max":115},"speed":{"label":"Prędkość rur (%)","type":"integer","default":100,"min":75,"max":125},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"tetris":{"speed":{"label":"Prędkość opadania (%)","type":"integer","default":100,"min":70,"max":130},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"block":{"goldEnabled":{"label":"Złoty bonus dostępny","type":"boolean","default":true},"goldPoints":{"label":"Wynik w grze za złoty bonus","type":"integer","default":250,"min":0,"max":1000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"ludo":{"turnSeconds":{"label":"Czas tury (sekundy)","type":"integer","default":15,"min":8,"max":60},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"bounce":{"lives":{"label":"Początkowe życia","type":"integer","default":3,"min":1,"max":9},"gravity":{"label":"Grawitacja (%)","type":"integer","default":100,"min":80,"max":120},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"rally":{"grip":{"label":"Przyczepność (%)","type":"integer","default":100,"min":90,"max":110},"power":{"label":"Siła napędowa (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}}};
+const RC_SCHEMA={"global":{"banner":{"label":"Tekst nad listą gier","type":"text","default":"","maxLength":90},"accent":{"label":"Kolor obramowania menu (puste = oryginalny)","type":"color","default":""},"menuMotion":{"label":"Animacje menu","type":"boolean","default":true}},"eurogra":{"cash":{"label":"Kapitał startowy","type":"integer","default":1500,"min":500,"max":5000},"richCash":{"label":"Kapitał bogatego startu","type":"integer","default":2000,"min":500,"max":8000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"checkers":{"easy":{"label":"Głębokość AI – łatwy","type":"integer","default":1,"min":1,"max":5},"normal":{"label":"Głębokość AI – normalny","type":"integer","default":2,"min":1,"max":5},"hard":{"label":"Głębokość AI – trudny","type":"integer","default":4,"min":1,"max":5},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80},"extraMoveAfterCapture":{"label":"Dodatkowy ruch po zbiciu pionka","type":"boolean","default":true}},"platformer":{"tempo":{"label":"Tempo symulacji (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"flappy":{"gap":{"label":"Odstęp rur (%)","type":"integer","default":100,"min":85,"max":115},"speed":{"label":"Prędkość rur (%)","type":"integer","default":100,"min":75,"max":125},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"tetris":{"speed":{"label":"Prędkość opadania (%)","type":"integer","default":100,"min":70,"max":130},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"block":{"goldEnabled":{"label":"Złoty bonus dostępny","type":"boolean","default":true},"goldPoints":{"label":"Wynik w grze za złoty bonus","type":"integer","default":250,"min":0,"max":1000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"ludo":{"turnSeconds":{"label":"Czas tury (sekundy)","type":"integer","default":15,"min":8,"max":60},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"bounce":{"lives":{"label":"Początkowe życia","type":"integer","default":3,"min":1,"max":9},"gravity":{"label":"Grawitacja (%)","type":"integer","default":100,"min":80,"max":120},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"rally":{"grip":{"label":"Przyczepność (%)","type":"integer","default":100,"min":90,"max":110},"power":{"label":"Siła napędowa (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}}};
 
 function rcValid(spec,v){
  if(spec.type==='integer')return Number.isSafeInteger(v)&&v>=spec.min&&v<=spec.max;
@@ -82,11 +82,11 @@ window.PFDialogs350=(()=>{
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=3.15.38">
+<link rel="manifest" href="./manifest.json?v=3.15.39">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.15.38">
-<title>Playfinity 3.15.38</title>
+<meta name="playfinity-build" content="3.15.39">
+<title>Playfinity 3.15.39</title>
 <script id="pf3142ActiveTimers">
 /* Foreground-only maintenance timers. No game clocks, physics or room polling are changed. */
 window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
@@ -5121,7 +5121,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.15.38 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.15.39 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Cel płynności: '+g.target+' FPS (natywne odświeżanie ekranu)');}
   lines.push('','Warcaby: animacje przeglądarki zsynchronizowane z ekranem.','Tetris, Block Blast, Chińczyk: natywne odświeżanie podczas animacji; brak zbędnych klatek w bezruchu.');
@@ -5180,7 +5180,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.38 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.39 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -12170,7 +12170,7 @@ const CheckersEngine = (() => {
     { name: 'Komputer 1', side: 'black', isAI: true }
   ];
   let gameOver = false;
-  let captureRound314='',captureSerial314=0;
+  let captureRound314='',captureSerial314=0,extraMoveAfterCapture=false,bonusTurn=false;
   let onlineRound340=null,onlineSeq340=-1;
   let aiTimer = null;
   const recoveryKey326='playfinity.checkers.recovery.v1';
@@ -12190,7 +12190,7 @@ const CheckersEngine = (() => {
   function readRecovery(){const s=readRaw326();return s&&!s.finished?s:null;}
   function saveCheckpoint326(){
     if(onlineRound340||!activeMatchSession.ckActive||!captureRound314||!PlayfinityProfile.id)return false;
-    try{localStorage.setItem(recoveryKey326,JSON.stringify({version:1,profile:PlayfinityProfile.id,date:Date.now(),round:captureRound314,serial:captureSerial314,people:ckPlayers,board:boardState,side:sideTurn,chain:chainPiece,finished:gameOver}));return true;}catch(e){return false;}
+    try{localStorage.setItem(recoveryKey326,JSON.stringify({version:1,profile:PlayfinityProfile.id,date:Date.now(),round:captureRound314,serial:captureSerial314,people:ckPlayers,board:boardState,side:sideTurn,chain:chainPiece,finished:gameOver,extraMoveAfterCapture,bonusTurn}));return true;}catch(e){return false;}
   }
   function winPoints342(people,online=false){const opponent=people?.find(p=>p.side==='black'&&p.isAI);return online?200:({easy:60,normal:200,hard:200}[opponent?.level]||200);}
   function syncRound326(s){
@@ -12208,7 +12208,7 @@ const CheckersEngine = (() => {
     if(window.PFRemote111&&!window.PFRemote111.guard('checkers'))return false;
     const s=readRecovery();if(!s)return false;
     if(activeMatchSession.euroActive||activeMatchSession.ckActive)return false;
-    ck333Previous=null;ck333Last=null;clearAiTimers();clearTimer();boardState=s.board;sideTurn=s.side;ckPlayers=s.people;chainPiece=s.chain;selectedCell=s.chain;gameOver=false;captureRound314=s.round;captureSerial314=s.serial;
+    ck333Previous=null;ck333Last=null;clearAiTimers();clearTimer();boardState=s.board;sideTurn=s.side;ckPlayers=s.people;chainPiece=s.chain;selectedCell=s.chain;gameOver=false;captureRound314=s.round;captureSerial314=s.serial;extraMoveAfterCapture=s.extraMoveAfterCapture===true;bonusTurn=s.bonusTurn===true;
     validMoves=computeAllLegalMoves(boardState,sideTurn,chainPiece).moves;
     activeMatchSession.ckActive=true;window.PFLastGame3122.record('checkers');activeMatchSession.euroActive=false;
     $('ckWinModal').classList.add('hidden');$('resumeMatchBanner')?.classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.add('hidden');$('checkersGame').classList.remove('hidden');
@@ -12438,6 +12438,7 @@ const CheckersEngine = (() => {
     $('game').classList.add('hidden');
     $('checkersGame').classList.remove('hidden');
 
+    extraMoveAfterCapture=window.PFRemoteConfig.value('checkers','extraMoveAfterCapture',true);bonusTurn=false;
     initBoard();
     saveCheckpoint326();
     render();
@@ -12474,6 +12475,7 @@ const CheckersEngine = (() => {
 
   function finishTurnOrChain(landR, landC, didCapture) {
     const piece = boardState[landR][landC];
+    bonusTurn=false;
     if (didCapture) {
       const nextCaps = computeAllLegalMoves(boardState, sideTurn, { r: landR, c: landC });
       if (nextCaps.mustCapture && nextCaps.moves.length > 0) {
@@ -12496,9 +12498,13 @@ const CheckersEngine = (() => {
 
     chainPiece = null;
     selectedCell = null;
-    sideTurn = sideTurn === 'white' ? 'black' : 'white';
-
-    const nextLegal = computeAllLegalMoves(boardState, sideTurn);
+    const opponent = sideTurn === 'white' ? 'black' : 'white';
+    const nextLegal = computeAllLegalMoves(boardState, opponent);
+    if(didCapture&&extraMoveAfterCapture&&nextLegal.moves.length){
+      const ownMoves=computeAllLegalMoves(boardState,sideTurn).moves;
+      if(ownMoves.length){bonusTurn=true;validMoves=ownMoves;commit326();render();scheduleAiIfNeeded();return;}
+    }
+    sideTurn = opponent;
     validMoves = nextLegal.moves;
 
     const counts = countPieces(sideTurn);
@@ -12586,7 +12592,8 @@ const CheckersEngine = (() => {
     function apply(b,m,s){const next=cloneBoard(b),p=next[m.fromR][m.fromC];next[m.fromR][m.fromC]=null;if(m.cap)next[m.cap.r][m.cap.c]=null;next[m.toR][m.toC]=p;
       if(m.cap){const chain=computeAllLegalMoves(next,s,{r:m.toR,c:m.toC});if(chain.moves.length)return {b:next,s,chain:chain.moves,same:true};}
       if(!p.king&&((s==='black'&&m.toR===7)||(s==='white'&&m.toR===0)))p.king=true;
-      return {b:next,s:other(s),chain:null,same:false};}
+      const opponent=other(s);if(m.cap&&extraMoveAfterCapture&&computeAllLegalMoves(next,opponent).moves.length&&computeAllLegalMoves(next,s).moves.length)return {b:next,s,chain:null,same:true};
+      return {b:next,s:opponent,chain:null,same:false};}
     function evaluate(b){let v=evaluateBoardForAI(b,side);for(let r=0;r<8;r++)for(let c=0;c<8;c++){const p=b[r][c];if(!p)continue;const sign=p.side===side?1:-1;const forward=p.side==='black'?1:-1;
       if(!p.king){if((p.side==='black'&&r===0)||(p.side==='white'&&r===7))v+=sign*.07;for(const dc of [-1,1])if(inBounds(r-forward,c+dc)&&b[r-forward][c+dc]?.side===p.side)v+=sign*.035;}
       if(p.king)v+=sign*.03*Math.min(r,7-r,c,7-c);}
@@ -12718,7 +12725,7 @@ const CheckersEngine = (() => {
         </div>
       `;
     }).join('');
-    $('ck333Turn').textContent=gameOver?'PARTIA ZAKOŃCZONA':'RUCH: '+getActivePlayer().name;
+    $('ck333Turn').textContent=gameOver?'PARTIA ZAKOŃCZONA':(bonusTurn?'DODATKOWY RUCH: ':'RUCH: ')+getActivePlayer().name;
     ck333Animate(boardEl,delta333);
 
 
@@ -12783,7 +12790,7 @@ const CheckersEngine = (() => {
       $('ckPlayAgainBtn').hidden=true;$('ckPauseRestart327').hidden=true;$('ckOnlineHud340').hidden=false;
     }
     if(st.seq<=onlineSeq340)return;
-    onlineSeq340=st.seq;boardState=cloneBoard(st.board);sideTurn=st.side;chainPiece=st.chain;selectedCell=sideTurn===data.you?chainPiece:null;gameOver=st.finished;validMoves=gameOver?[]:computeAllLegalMoves(boardState,sideTurn,chainPiece).moves;
+    onlineSeq340=st.seq;boardState=cloneBoard(st.board);sideTurn=st.side;chainPiece=st.chain;selectedCell=sideTurn===data.you?chainPiece:null;gameOver=st.finished;extraMoveAfterCapture=st.extraMoveAfterCapture===true;bonusTurn=st.bonusTurn===true;validMoves=gameOver?[]:computeAllLegalMoves(boardState,sideTurn,chainPiece).moves;
     const opponent=data.you==='white'?'black':'white';const captures=12-countPieces(opponent).total;
     const rankingSaved=window.PFRanking?.recoverCheckersRound(data.id,captures,gameOver?sideTurn!==data.you:null);
     render();
@@ -14177,7 +14184,7 @@ const PixelPrzygoda=(()=>{
 @media (orientation:landscape) and (max-height:420px){#flappyWingsDialog .fw-menu{padding:7px 18px}#flappyWingsDialog .fw-menu-inner{gap:20px}#flappyWingsDialog .fw-menu h1{font-size:49px;margin:6px 0}#flappyWingsDialog .fw-menu p{font-size:11px;margin:5px 0 8px}#flappyWingsDialog .fw-menu-record{padding:6px 10px}#flappyWingsDialog .fw-menu-record strong{font-size:25px}#flappyWingsDialog .fw-hangar-status{margin-top:7px}#flappyWingsDialog .fw-robot canvas{width:clamp(42px,21vh,86px)}#flappyWingsDialog .fw-robot strong{font-size:13px}#flappyWingsDialog .fw-robot small{font-size:9px}#flappyWingsDialog .fw-choice{padding-top:2px;margin-top:0}#flappyWingsDialog .fw-menu-controls{gap:5px}#flappyWingsDialog #fwPlay{min-height:35px;padding:5px 10px;margin-top:1px}#flappyWingsDialog .fw-equal{font-size:9px}}
 </style>
 <script>
-/* RoboFly 3.15.38: continuous industrial district with cached, spatially anchored scenery. */
+/* RoboFly 3.15.39: continuous industrial district with cached, spatially anchored scenery. */
 window.PFRoboScenery=(()=>{
  const T=1280,H=480,G=440,L=2560,cache=[],portals=[],themes=[
  {name:'Miasto',sky:['#42779c','#94c4d2','#ebd5a5'],far:'#557d97',near:'#24485e',edge:'#8dd3e0',floor:'#344a5c'},
@@ -17268,4 +17275,4 @@ if(selector){const b=document.createElement('button');b.type='button';b.classNam
 @media(max-width:360px){#game #bpSnakeBonus73{gap:7px;padding:10px}#bpSnakeBonus73 .bp73-amount{font-size:20px}#bpSnakeBonus73 .bp73-copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#game #bpSnakeBonus73{animation:none}}
 </style>
-<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.38'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script></body></html>
+<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.39'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script></body></html>
