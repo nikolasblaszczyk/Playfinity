@@ -82,11 +82,11 @@ window.PFDialogs350=(()=>{
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=3.15.41">
+<link rel="manifest" href="./manifest.json?v=3.15.42">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.15.41">
-<title>Playfinity 3.15.41</title>
+<meta name="playfinity-build" content="3.15.42">
+<title>Playfinity 3.15.42</title>
 <script id="pf3142ActiveTimers">
 /* Foreground-only maintenance timers. No game clocks, physics or room polling are changed. */
 window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
@@ -5121,7 +5121,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.15.41 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.15.42 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Cel płynności: '+g.target+' FPS (natywne odświeżanie ekranu)');}
   lines.push('','Warcaby: animacje przeglądarki zsynchronizowane z ekranem.','Tetris, Block Blast, Chińczyk: natywne odświeżanie podczas animacji; brak zbędnych klatek w bezruchu.');
@@ -5180,7 +5180,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.41 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.42 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -6073,7 +6073,7 @@ const CKSettings327=(()=>{
  function summary(){el('setup26Summary').textContent='WARCABY · '+(state.opponent==='ai'?'1 gracz + AI':'2 graczy');el('setup26Detail').textContent=state.opponent==='ai'?'Poziom: '+levels.find(x=>x[0]===state.level)[1]:'Gra lokalna na jednym ekranie';}
  function refresh(){el('ckHeroBoard328').innerHTML=boardPreview('emerald','flat',true);fill('ckOpponent327',true);fill('ckSetupFields327');summary();const active=activeMatchSession.ckActive, saved=CheckersEngine.readRecovery(), blocked=activeMatchSession.euroActive;el('ckContinue327').disabled=blocked||(!active&&!saved);el('ckContinue327').textContent=active||saved?'↩ Wznów partię':'Brak zapisanej partii';el('ckContinue327').title=blocked?'Najpierw zakończ aktywną partię BiznesPoly':'';}
  function players(){return [{name:window.PlayfinityProfile?.name||'Gracz 1',isAI:false},{name:state.opponent==='ai'?'Komputer':(state.name.trim()||'Gracz 2'),isAI:state.opponent==='ai',level:state.level}];}
- return {get:()=>({...state}),fill,apply,refresh,summary,players};
+ return {get:()=>({...state}),set,fill,apply,refresh,summary,players};
 })();
 
 function renderSetupPlayers() {
@@ -14185,7 +14185,7 @@ const PixelPrzygoda=(()=>{
 @media (orientation:landscape) and (max-height:420px){#flappyWingsDialog .fw-menu{padding:7px 18px}#flappyWingsDialog .fw-menu-inner{gap:20px}#flappyWingsDialog .fw-menu h1{font-size:49px;margin:6px 0}#flappyWingsDialog .fw-menu p{font-size:11px;margin:5px 0 8px}#flappyWingsDialog .fw-menu-record{padding:6px 10px}#flappyWingsDialog .fw-menu-record strong{font-size:25px}#flappyWingsDialog .fw-hangar-status{margin-top:7px}#flappyWingsDialog .fw-robot canvas{width:clamp(42px,21vh,86px)}#flappyWingsDialog .fw-robot strong{font-size:13px}#flappyWingsDialog .fw-robot small{font-size:9px}#flappyWingsDialog .fw-choice{padding-top:2px;margin-top:0}#flappyWingsDialog .fw-menu-controls{gap:5px}#flappyWingsDialog #fwPlay{min-height:35px;padding:5px 10px;margin-top:1px}#flappyWingsDialog .fw-equal{font-size:9px}}
 </style>
 <script>
-/* RoboFly 3.15.41: continuous industrial district with cached, spatially anchored scenery. */
+/* RoboFly 3.15.42: continuous industrial district with cached, spatially anchored scenery. */
 window.PFRoboScenery=(()=>{
  const T=1280,H=480,G=440,L=2560,cache=[],portals=[],themes=[
  {name:'Miasto',sky:['#42779c','#94c4d2','#ebd5a5'],far:'#557d97',near:'#24485e',edge:'#8dd3e0',floor:'#344a5c'},
@@ -16764,7 +16764,7 @@ function luLobbyDraw(){if(!luNetOpen||mode!=='home')return;luOnlineUI.hidden=fal
 function luPollPlan(){clearTimeout(luNetTimer);if(luNet&&d.open){luNetTimer=setTimeout(()=>luPoll(),document.hidden?2500:1000);}}
 async function luPoll(){if(!luNet||!d.open)return;if(luNetPending){luPollPlan();return;}await luCommand('poll');}
 function luDetach(remember=true){const offline=window.PFLocal?.active('ludo');luSocialRoom='';luSocialSeen.clear();luSocialPending=null;luInviteRoom='';home.classList.remove('lu-invited');clearTimeout(luNetTimer);luNetTimer=0;luNetEpoch++;luNetPending=false;luNetQueued=null;luNetAnimation++;if(!remember&&!offline)luRemember('');if(offline)window.PFLocal.leave('ludo');luNet=null;luNetOpen=false;luNetError='';luNetLastDraw='';luOnlineUI.hidden=true;luOnlineBadge.hidden=true;state=null;}
-function luSnapshot(view){if(!view.state)return null;const next=JSON.parse(JSON.stringify(view.state));next.players.forEach((p,i)=>{p.ai=i!==view.seat||!view.players[i]?.connected||view.players[i]?.left===true;});return assignSkins(next);}
+function luSnapshot(view){if(!view.state)return null;const next=JSON.parse(JSON.stringify(view.state));next.players.forEach((p,i)=>{p.ai=i!==view.seat||!view.players[i]?.connected||view.players[i]?.left===true;});return window.PFLocal?.active('ludo')?next:assignSkins(next);}
 function luApplyView(view){if(window.PFRemote111?.isDisabled('ludo'))return;const prev=luNet,first=!prev||prev.room!==view.room||mode!=='play',oldRev=prev?.rev,oldState=state;luNet={...view,received:performance.now()};luRemember(view.room);luNetError='';if(view.status==='lobby'){luNetOpen=true;home.classList.add('lu-invited');luLobbyDraw();return;}if(!view.state)return;
  const next=luSnapshot(view);if(first){state=next;paused=false;busy=false;overlay.hidden=true;setMode('play');resetScene();showDice(next.die||1);render();luReceiveSocial(view,true);window.PFLastGame3122?.record('ludo');if(next.winner!==null)win();return;}
  luReceiveSocial(view);
@@ -16785,7 +16785,7 @@ function luOnlinePause(){if(!luNet)return;luNetAnimation++;clearWork();state=luS
 
 d.addEventListener('click',e=>{const b=e.target.closest('[data-lu]');if(!b||b.disabled)return;if(b.dataset.lu.startsWith('net')){luOnlineAction(b.dataset.lu);return;}if(luNet&&mode==='home'&&['new','resume','confirmnew'].includes(b.dataset.lu)){luStatus('Najpierw opuść pokój online.');return;}switch(b.dataset.lu){case'back':if(mode==='play'){pause();}else close();break;case'new':if(load()){panelShow('Nowa gra?','<p>Rozpoczęcie nowej partii zastąpi zapis poprzedniej.</p>',[['Rozpocznij','confirmnew',true],['Anuluj','dismiss']]);break;}case'confirmnew':start(freshGame(Number(q('#luCount').value),Number(q('#luHumans').value),window.PlayfinityProfile?.name||'Gracz 1'));break;case'resume':{const s=load();if(s)start(s);break;}case'roll':if(!state.players[state.turn].ai)doRoll();break;case'sixbase':{if(!state||busy||paused||state.phase!=='move'||state.die!==6||state.players[state.turn].ai)break;const m=R.moves(state).find(m=>m.from<0);if(m)doMove(m.i);break;}case'sixmove':{if(!state||busy||paused||state.phase!=='move'||state.die!==6||state.players[state.turn].ai)break;const opts=R.moves(state).filter(m=>m.from>=0);if(opts.length===1)doMove(opts[0].i);else if(opts.length){choiceMode=choiceMode==='move'?'':'move';message='';render();}break;}case'camera':cameraIndex=0;q('.lu-camera').textContent='◈ Widok 2.5D';sceneKey='';syncScene(true);break;case'pause':pause();break;case'unpause':paused=false;overlay.hidden=true;message='';if(state.winner!==null)win();else{render();schedule();}break;case'home':showHome();break;case'quit':panelShow('Zakończyć partię?','<p>Zapis tej partii zostanie usunięty.</p>',[['Tak, zakończ','confirmquit'],['Wróć','unpause',true]]);break;case'confirmquit':state=null;save();showHome();break;case'restart':{const next=R.create(state.players.length,state.players.filter(p=>!p.ai).length,state.players[0].name);for(const p of next.players){const prev=state.players.find(a=>a.c===p.c);if(prev)p.diceSkin=skinFor(prev);}start(next);break;}case'rules':rules();break;case'dismiss':overlay.hidden=true;break;}});
 d.addEventListener('cancel',e=>{e.preventDefault();if(socialPick){socialClose(true);return;}if(luNet&&mode==='play'){if(paused){paused=false;overlay.hidden=true;render();luPoll();}else pause();return;}if(mode==='play'){if(!paused)pause();else if(state.winner!==null)showHome();else{paused=false;overlay.hidden=true;render();schedule();}}else if(!overlay.hidden)overlay.hidden=true;else close();});document.addEventListener('visibilitychange',()=>{if(!d.open)return;if(document.hidden){if(luNet){luNetAnimation++;if(luNet.state){clearWork();state=luSnapshot(luNet);showDice(state.die||1);}luAudio.close();return;}clearWork();luAudio.close();if(state)save();}else{luAudio.unlock();if(luNet){if(mode==='play'&&state)render();luPoll();return;}if(mode==='loading'){showHome();}else if(mode==='play'&&!paused){if(state.winner!==null)win();else{showDice(state.die||displayDie||1);render();schedule();}}}});
-window.PFLudo313={open,close,back,enterInvite:luEnterInvite,preferredSkin,rememberedRoom:luRemembered,isOpen:()=>d.open,diagnostics:()=>({mode,paused,state:state?JSON.parse(JSON.stringify(state)):null,audio:luAudio.diagnostics()})};const selector=document.getElementById('gameSelector');if(selector){const b=document.createElement('button');b.type='button';b.className='game-card-btn';b.dataset.game='ludo';b.innerHTML=`<span class="lib112-art lu-card-art">${art.replaceAll('luArtWood','luCardWood')}</span><span class="lib112-meta"><span class="game-card-title">Chińczyk</span><span class="game397-desc">2.5D · lekki kąt 3D</span><span class="lib112-arrow" aria-hidden="true">›</span></span><span class="game-card-tag">NOWOŚĆ</span>`;b.onclick=async()=>{if(window.PFRemote111&&!(await window.PFRemote111.permit('ludo')))return;open();};selector.append(b);}
+window.PFLudo313={open,close,back,enterInvite:luEnterInvite,preferredSkin,chooseOwnSkin,rememberedRoom:luRemembered,isOpen:()=>d.open,diagnostics:()=>({mode,paused,state:state?JSON.parse(JSON.stringify(state)):null,audio:luAudio.diagnostics()})};const selector=document.getElementById('gameSelector');if(selector){const b=document.createElement('button');b.type='button';b.className='game-card-btn';b.dataset.game='ludo';b.innerHTML=`<span class="lib112-art lu-card-art">${art.replaceAll('luArtWood','luCardWood')}</span><span class="lib112-meta"><span class="game-card-title">Chińczyk</span><span class="game397-desc">2.5D · lekki kąt 3D</span><span class="lib112-arrow" aria-hidden="true">›</span></span><span class="game-card-tag">NOWOŚĆ</span>`;b.onclick=async()=>{if(window.PFRemote111&&!(await window.PFRemote111.permit('ludo')))return;open();};selector.append(b);}
 })();
 </script>
 
@@ -17276,10 +17276,11 @@ if(selector){const b=document.createElement('button');b.type='button';b.classNam
 @media(max-width:360px){#game #bpSnakeBonus73{gap:7px;padding:10px}#bpSnakeBonus73 .bp73-amount{font-size:20px}#bpSnakeBonus73 .bp73-copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#game #bpSnakeBonus73{animation:none}}
 </style>
-<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.41'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
+<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.42'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
 #pfLocal40{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:#132d36;color:#ecf6f1;border:1px solid #769e91;border-radius:20px;padding:18px;font:14px/1.45 system-ui;text-align:left}
 #pfLocal40::backdrop{background:#071722d9}#pfLocal40 h2{color:#f5d992;font-size:23px;margin:0 0 8px}#pfLocal40 p{margin:8px 0}#pfLocal40 label{display:block;font-weight:700;margin:10px 0}#pfLocal40 select,#pfLocal40 textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #779b9c;border-radius:9px;background:#0b2028;color:#fff;font:inherit;user-select:text}#pfLocal40 button{padding:10px;background:#284e51;color:#fff;border:1px solid #81a99e;border-radius:10px;min-height:44px;font:700 13px system-ui}#pfLocal40 .pfl-actions{display:flex;gap:8px;margin:8px 0}#pfLocal40 .pfl-actions button{flex:1}#pfLocal40 canvas{display:block;width:min(100%,320px);height:auto;margin:8px auto;image-rendering:pixelated}#pfLocal40 video{width:100%;max-height:240px;object-fit:contain;background:#000}#pfLocal40 [hidden]{display:none!important}#pfLocal40 [data-status]{background:#203f46;padding:9px;border-radius:8px}#pfLocal40 small{color:#bdd2d2}body[data-pf-local-game=eurogra] #onlineBox :is(#genRoomBtn,#connectLobbyBtn,#pfLobbyInvites337){display:none!important}body[data-pf-local-game=eurogra] :is(#roomCodeInput,#onlineRoleSelect,#count,#modeOnlineBtn){pointer-events:none;opacity:.7}#pfLocalExit40{min-height:44px;width:100%;margin-bottom:8px}#pfLocalButton40{width:100%;min-height:44px;background:#264b47!important;color:#f8e6b5!important;border:1px solid #92b3a5!important;border-radius:12px!important;font-weight:800}
 </style>
+<style>#pfLocal40 .pfl-settings{display:grid;gap:12px;text-align:left}#pfLocal40 .pfl-settings label{margin:0 0 12px;display:grid;gap:5px;font-size:13px;color:#c9e6df}#pfLocal40 .pfl-settings select{min-height:44px;font-size:15px;margin:0}#pfLocal40 .pfl-settings small{margin:0 0 12px;text-align:center}#pfLocal40 .pfl-settings .pfl-primary{margin-bottom:0}</style>
 <style>
 #pfLocal40{width:min(94vw,420px);padding:22px;text-align:center;max-height:90dvh}
 #pfLocal40 h2{font-size:25px;line-height:1.15;margin:0 0 10px}
@@ -30178,7 +30179,7 @@ function luCreate(members) {
     ];
     return {
         players: members.map((m, i)=>({
-                c: cols[i],
+                c: Number.isInteger(m.color)&&m.color>=0&&m.color<4?m.color:cols[i],
                 ai: false,
                 name: m.name,
                 diceSkin: m.skin,
@@ -30336,13 +30337,13 @@ function route(x,actor,d){
  const now=Date.now(),isHost=actor==='host',name=isHost?x.hostName:x.guestName;
  if(!name)fail('Drugi telefon nie jest połączony.',409);
  if(x.game==='checkers'){
-  const st=x.ck,you=isHost?'white':'black';
+  const st=x.ck,hostSide=x.hostSide||'white',you=isHost?hostSide:ckOther(hostSide);
   if(d.action==='move'){
    if(!x.guestName||st.finished||st.side!==you||d.seq!==st.seq)fail('Stan gry zmienił się.',409);
    const m=ckLegal(st.board,st.side,st.chain).find(m=>['fromR','fromC','toR','toC'].every(k=>m[k]===d.move?.[k]));if(!m)fail('Niedozwolony ruch.');
    ckAdvance(st,m);
   }else if(!['create','join','poll'].includes(d.action))fail('Nieznana akcja.');
-  return {room:x.room,id:x.id,you,white:x.hostName,black:x.guestName,state:copy(st),local:true};
+  return {room:x.room,id:x.id,you,white:hostSide==='white'?x.hostName:x.guestName,black:hostSide==='black'?x.hostName:x.guestName,state:copy(st),local:true};
  }
  if(x.game==='eurogra'){
   if(['create','join'].includes(d.action))return {room:x.room,epoch:x.epoch,clientId:'p_local_'+actor,cursor:0};
@@ -30364,12 +30365,12 @@ function route(x,actor,d){
  const r=x.lu;
  let seat=r.members.findIndex(m=>m.id===actor);
  if(d.action==='ranking')return {rows:[]};
- if(d.action==='join'&&seat<0&&r.status==='lobby'&&actor==='guest'){r.members.push({id:actor,name,skin:luSkin(d.skin),seen:now,left:false,played:false});seat=1;r.rev++;}
+ if(d.action==='join'&&seat<0&&r.status==='lobby'&&actor==='guest'){r.members.push({id:actor,name,skin:luSkin(x.prefs?.guest?.dice||d.skin),color:x.prefs?.guest?.color,seen:now,left:false,played:false});seat=1;r.rev++;}
  if(seat<0)fail('Nie jesteś w pokoju.',403);
  if(r.status==='closed')fail('Pokój zakończony.',410);
  const member=r.members[seat];member.seen=now;
  if(d.action==='leave'){r.status='closed';return {ok:true};}
- if(d.action==='join'&&r.status==='lobby')member.skin=luSkin(d.skin);
+ if(d.action==='join'&&r.status==='lobby')member.skin=luSkin(x.prefs?.[actor]?.dice||d.skin);
  // Keep the original authoritative game engine and timer. Only the host advances it.
  for(let i=0;r.status==='play'&&r.deadline<=now&&i<8;i++){const old=r.state.turn;luAdvance(r.state);luEvent(r,'timeout',old,now);luNext(r,now);}
  if(r.status==='lobby'&&(d.action==='start'||d.action==='join'&&r.members.length===2)){
@@ -30399,13 +30400,75 @@ function newSession(role,game,room,hostName){closeSession();if(!window.RTCPeerCo
  const x={role,game,room,pc:new RTCPeerConnection({iceServers:[],iceTransportPolicy:'all'}),dc:null,pending:new Map(),started:false,server:role==='host'?makeRoom(game,room,hostName):null,hostName};
  session=x;x.pc.onconnectionstatechange=()=>{if(session!==x)return;const st=x.pc.connectionState;if(['failed','closed','disconnected'].includes(st)&&!x.started)status('Nie udało się połączyć. Sprawdź wspólną sieć Wi-Fi i rozpocznij parowanie od nowa.');};return x;
 }
+const ludoColors=['Czerwony','Zielony','Żółty','Niebieski'],ludoDice=[['ivory','Klasyczna'],['obsidian','Czarno-złota'],['ruby','Rubinowa'],['emerald','Szmaragdowa'],['sapphire','Szafirowa'],['rose','Perłowy róż']];
+function allowed(value,options,def){return options.includes(value)?value:def;}
+function sanitizePrefs(game,raw,role){
+ const p=raw&&typeof raw==='object'?raw:{};
+ if(game==='checkers')return {side:role==='host'?allowed(p.side,['white','black'],'white'):null,theme:allowed(p.theme,['emerald','wood','blue'],'emerald'),view:allowed(p.view,['3d','flat'],'3d'),hints:p.hints===true};
+ if(game==='ludo')return {color:allowed(p.color,[0,1,2,3],role==='host'?0:2),dice:allowed(p.dice,ludoDice.map(e=>e[0]),'ivory')};
+ return {color:allowed(p.color,PAWN_COLORS.map(c=>c.hex),role==='host'?PAWN_COLORS[0].hex:PAWN_COLORS[1].hex),pawn:allowed(p.pawn,PAWN_TYPES.map(c=>c.id),'classic'),dice:allowed(p.dice,Object.keys(DICE_THEMES),'classic')};
+}
+function resolvePrefs(game,host,guest){
+ host=sanitizePrefs(game,host,'host');guest=sanitizePrefs(game,guest,'guest');
+ if(game==='checkers')guest.side=ckOther(host.side);
+ if(game==='ludo'&&host.color===guest.color)guest.color=(host.color+2)%4;
+ if(game==='eurogra'&&host.color===guest.color)guest.color=PAWN_COLORS.find(c=>c.hex!==host.color).hex;
+ return {host,guest};
+}
+function localOptions(x){
+ const key='pf.offline.playerprefs.v1.'+x.game;let prev={};try{prev=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
+ if(x.game==='checkers')prev={...CKSettings327.get(),...prev};
+ if(x.game==='ludo')prev={dice:window.PFLudo313?.preferredSkin(),...prev};
+ if(x.game==='eurogra')prev={pawn:onlinePawnChoice,dice:ownDiceTheme75(),...prev};
+ const p=sanitizePrefs(x.game,prev,x.role);
+ if(x.game==='eurogra'){if(!EuroProfile369.unlocked(p.pawn))p.pawn='classic';if(!EuroProfile369.unlocked(p.dice))p.dice='classic';}
+ return p;
+}
+function setupPlayer(x){
+ if(x.setupShown||session!==x)return;x.setupShown=true;clearTimeout(handshakeTimer);handshakeTimer=0;stopCamera();
+ const p=localOptions(x),list=q('[data-options]');list.replaceChildren();
+ function field(k,label,choices,value){const wrap=document.createElement('label');wrap.textContent=label;const select=document.createElement('select');select.dataset.pref=k;for(const [v,t] of choices){const option=document.createElement('option');option.value=String(v);option.textContent=t;select.append(option);}select.value=String(value);wrap.append(select);list.append(wrap);}
+ if(x.game==='checkers'){
+  if(x.role==='host')field('side','Kolor pionków',[['white','Białe (pierwszy ruch)'],['black','Czarne']],p.side);
+  else {const info=document.createElement('small');info.textContent='Gospodarz wybiera stronę, Ty grasz drugą.';list.append(info);}
+  field('theme','Plansza',[['emerald','Szmaragdowa'],['wood','Drewniana'],['blue','Niebieska']],p.theme);field('view','Widok',[['3d','3D'],['flat','2D']],p.view);field('hints','Podpowiedzi',[['false','Wyłączone'],['true','Włączone']],p.hints);
+ }else if(x.game==='ludo'){
+  field('color','Kolor pionków',ludoColors.map((v,i)=>[i,v]),p.color);field('dice','Twoja kostka',ludoDice,p.dice);
+ }else{
+  field('pawn','Twój pionek',PAWN_TYPES.filter(v=>EuroProfile369.unlocked(v.id)).map(v=>[v.id,v.name]),p.pawn);
+  field('color','Kolor pionka',PAWN_COLORS.map(v=>[v.hex,v.name]),p.color);
+  field('dice','Twoje kostki',Object.values(DICE_THEMES).filter(v=>EuroProfile369.unlocked(v.id)).map(v=>[v.id,v.name]),p.dice);
+ }
+ stage('settings',names[x.game],'Ustaw swój wygląd i naciśnij Gotowy.');status(x.game==='checkers'?'':'Jeśli wybierzecie ten sam kolor, gospodarz zachowa swój.');
+}
+function readyPlayer(){
+ const x=session;if(!x||!x.setupShown||step!=='settings'||!connected())fail('Brak połączenia.');
+ const raw={};for(const input of q('[data-options]').querySelectorAll('[data-pref]'))raw[input.dataset.pref]=input.value;
+ if(x.game==='ludo')raw.color=Number(raw.color);if(x.game==='checkers')raw.hints=raw.hints==='true';
+ const p=sanitizePrefs(x.game,raw,x.role);
+ try{localStorage.setItem('pf.offline.playerprefs.v1.'+x.game,JSON.stringify(p));}catch{}
+ x.ownPrefs=p;stage('ready',names[x.game],'Gotowy! Czekam na drugiego gracza.');
+ if(x.role==='guest')send(x,{t:'ready',prefs:p,room:x.room});else maybeStart(x);
+}
+function startLocal(x){
+ launch(x).catch(e=>{PFDialogs350.notice(e.message||'Nie udało się rozpocząć gry.');closeSession();});
+}
+function maybeStart(x){
+ if(session!==x||x.started||!x.ownPrefs||!x.guestPrefs)return;
+ const prefs=resolvePrefs(x.game,x.ownPrefs,x.guestPrefs);x.prefs=prefs;x.server.prefs=prefs;
+ if(x.game==='checkers')x.server.hostSide=prefs.host.side;
+ if(x.game==='ludo'){x.server.lu.members[0].color=prefs.host.color;x.server.lu.members[0].skin=prefs.host.dice;}
+ send(x,{t:'start',game:x.game,room:x.room,prefs});x.started=true;startLocal(x);
+}
 function bind(x,dc){if(x.dc&&x.dc!==dc){dc.close();return;}x.dc=dc;
- let opened=false;dc.onopen=()=>{if(session!==x||opened)return;opened=true;if(x.role==='guest'){send(x,{t:'hello',room:x.room,name:meName()==='Gracz'?'Gracz 2':meName()});status('Połączono. Oczekiwanie na gospodarza…');}};
+ let opened=false;dc.onopen=()=>{if(session!==x||opened)return;opened=true;if(x.role==='guest'){send(x,{t:'hello',v:2,room:x.room,name:meName()==='Gracz'?'Gracz 2':meName()});status('Połączono. Oczekiwanie na gospodarza…');}};
  dc.onmessage=e=>{if(session!==x||typeof e.data!=='string'||e.data.length>60000)return;let m;try{m=JSON.parse(e.data);}catch{return;}
   try{
    if(x.role==='host'&&m.t==='hello'&&!x.started&&m.room===x.room&&typeof m.name==='string'){
-    x.server.guestName=m.name.trim().slice(0,24)||'Gracz 2';x.started=true;send(x,{t:'start',game:x.game,room:x.room});launch(x).catch(e=>{PFDialogs350.notice(e.message||'Nie udało się rozpocząć gry.');closeSession();});
-   }else if(x.role==='guest'&&m.t==='start'&&!x.started&&m.game===x.game&&m.room===x.room){x.started=true;launch(x).catch(e=>{PFDialogs350.notice(e.message||'Nie udało się rozpocząć gry.');closeSession();});}
+    if(m.v!==2){status('Zaktualizuj Playfinity na obu telefonach.');return;}x.server.guestName=m.name.trim().slice(0,24)||'Gracz 2';send(x,{t:'setup',game:x.game,room:x.room});setupPlayer(x);
+   }else if(x.role==='guest'&&m.t==='setup'&&!x.started&&m.game===x.game&&m.room===x.room){setupPlayer(x);}
+   else if(x.role==='host'&&m.t==='ready'&&!x.started&&x.setupShown&&m.room===x.room&&!x.guestPrefs){x.guestPrefs=sanitizePrefs(x.game,m.prefs,'guest');maybeStart(x);}
+   else if(x.role==='guest'&&m.t==='start'&&!x.started&&m.game===x.game&&m.room===x.room&&x.ownPrefs&&m.prefs){x.prefs=resolvePrefs(x.game,m.prefs.host,x.ownPrefs);x.started=true;startLocal(x);}
    else if(x.role==='host'&&x.started&&m.t==='rpc'&&typeof m.id==='string'&&m.id.length<80){
     try{send(x,{t:'reply',id:m.id,data:route(x.server,'guest',m.d)});}catch(e){send(x,{t:'reply',id:m.id,error:e.message,status:e.status||500});}
    }else if(x.role==='guest'&&m.t==='reply'){
@@ -30426,7 +30489,7 @@ function b64(a){let s='';for(let i=0;i<a.length;i+=4096)s+=String.fromCharCode(.
 async function pack(o){const bytes=enc.encode(JSON.stringify(o));if(window.CompressionStream){const z=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer());return 'PF1Z.'+b64(z);}return 'PF1T.'+b64(bytes);}
 async function unpack(code){const m=String(code).trim().match(/^PF1([ZT])\.([A-Za-z0-9_-]{1,16000})$/);if(!m)fail('Nieprawidłowy kod parowania.');const bytes=Uint8Array.from(atob(m[2].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
  let raw=bytes;if(m[1]==='Z'){if(!window.DecompressionStream)fail('Nieobsługiwany format kodu.');const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();let parts=[],size=0;while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>20000){await reader.cancel();fail('Kod jest za duży.');}parts.push(value);}raw=new Uint8Array(size);let offset=0;for(const p of parts){raw.set(p,offset);offset+=p.length;}}
- let o;try{o=JSON.parse(dec.decode(raw));}catch{fail('Nieprawidłowy kod.');}if(!o||o.v!==1||!Object.hasOwn(names,o.game)||!/^([A-F0-9]{10})$/.test(o.room)||!['offer','answer'].includes(o.desc?.type)||typeof o.desc.sdp!=='string'||o.desc.sdp.length>14000||!o.desc.sdp.includes('typ host'))fail('Kod nie jest prawidłowym połączeniem lokalnym.');return o;
+ let o;try{o=JSON.parse(dec.decode(raw));}catch{fail('Nieprawidłowy kod.');}if(!o||o.v!==2||!Object.hasOwn(names,o.game)||!/^([A-F0-9]{10})$/.test(o.room)||!['offer','answer'].includes(o.desc?.type)||typeof o.desc.sdp!=='string'||o.desc.sdp.length>14000||!o.desc.sdp.includes('typ host'))fail('Nieprawidłowy kod. Zaktualizuj Playfinity na obu telefonach.');return o;
 }
 const q=selector=>dialog.querySelector(selector);
 function status(message){if(dialog)q('[data-status]').textContent=message;}
@@ -30441,12 +30504,12 @@ function uiOutput(code){
  try{const qr=qrcode(0,'L');qr.addData(code);qr.make();const count=qr.getModuleCount(),scale=Math.max(2,Math.floor(640/(count+8)));canvas.width=canvas.height=(count+8)*scale;const g=canvas.getContext('2d');g.fillStyle='white';g.fillRect(0,0,canvas.width,canvas.height);g.fillStyle='black';for(let r=0;r<count;r++)for(let c=0;c<count;c++)if(qr.isDark(r,c))g.fillRect((c+4)*scale,(r+4)*scale,scale,scale);}
  catch(e){canvas.hidden=true;q('[data-fallback]').open=true;status('Kod nie mieści się w QR. Użyj opcji ręcznej.');}
 }
-function waitForPeer(x){clearTimeout(handshakeTimer);handshakeTimer=setTimeout(()=>{if(session===x&&!x.started)status('Brak połączenia. Sprawdź, czy oba telefony są w tej samej sieci Wi-Fi. Możesz anulować i spróbować ponownie.');},30000);}
+function waitForPeer(x){clearTimeout(handshakeTimer);handshakeTimer=setTimeout(()=>{if(session===x&&!x.started&&!x.setupShown)status('Brak połączenia. Sprawdź, czy oba telefony są w tej samej sieci Wi-Fi. Możesz anulować i spróbować ponownie.');},30000);}
 async function offer(game){
  if(!Object.hasOwn(names,game)||window.PFRemote111?.isDisabled(game))fail('Gra jest wyłączona.');
  stage('preparing',names[game],'Przygotowuję kod połączenia…');
  const room=uuid().replace(/-/g,'').slice(0,10).toUpperCase(),x=newSession('host',game,room,meName());bind(x,x.pc.createDataChannel('pf-local-v1',{ordered:true}));
- const desc=await gather(x,'offer');if(session!==x||!dialog.open)return;const code=await pack({v:1,game,room,desc});if(session!==x||!dialog.open)return;
+ const desc=await gather(x,'offer');if(session!==x||!dialog.open)return;const code=await pack({v:2,game,room,desc});if(session!==x||!dialog.open)return;
  stage('host-show',names[game],'1 z 2 • Na drugim telefonie wybierz Dołącz i zeskanuj ten kod.');uiOutput(code);
 }
 async function useCode(code){
@@ -30456,11 +30519,11 @@ async function useCode(code){
  if(window.PFRemote111?.isDisabled(o.game))fail('Gra jest wyłączona.');
  stopCamera();stage('preparing',names[o.game],'Przygotowuję odpowiedź…');
  const x=newSession('guest',o.game,o.room,'Gospodarz');x.pc.ondatachannel=e=>bind(x,e.channel);await x.pc.setRemoteDescription(o.desc);const desc=await gather(x,'answer');if(session!==x||!dialog.open)return;
- const reply=await pack({v:1,game:o.game,room:o.room,desc});if(session!==x||!dialog.open)return;
- stage('guest-show',names[o.game],'2 z 2 • Pokaż ten kod gospodarzowi.');uiOutput(reply);if(!q('canvas').hidden)status('Gra rozpocznie się automatycznie po zeskanowaniu.');waitForPeer(x);
+ const reply=await pack({v:2,game:o.game,room:o.room,desc});if(session!==x||!dialog.open)return;
+ stage('guest-show',names[o.game],'2 z 2 • Pokaż ten kod gospodarzowi.');uiOutput(reply);if(!q('canvas').hidden)status('Po zeskanowaniu wybierzecie swoje ustawienia.');waitForPeer(x);
  }else{
  const x=session;if(before!=='host-scan'||!x||x.role!=='host'||x.room!==o.room||x.game!==o.game)fail('To nie jest odpowiedź do tej gry. Poproś drugiego gracza o właściwy kod.');
- stopCamera();stage('connecting',names[x.game],'Łączenie…');await x.pc.setRemoteDescription(o.desc);if(session===x&&!x.started)waitForPeer(x);
+ stopCamera();stage('connecting',names[x.game],'Łączenie…');await x.pc.setRemoteDescription(o.desc);if(session===x&&!x.started&&!x.setupShown)waitForPeer(x);
  }
 }
 async function scan(){
@@ -30477,8 +30540,8 @@ function startScan(role){
  stage(role==='host'?'host-scan':'guest-scan',role==='host'?'Zeskanuj odpowiedź':'Dołącz do gry',role==='host'?'2 z 2 • Skieruj aparat na kod drugiego gracza.':'1 z 2 • Skieruj aparat na kod gospodarza.');
  return scan();
 }
-async function launch(x){if(session!==x||!x.started)return;clearTimeout(handshakeTimer);handshakeTimer=0;document.body.dataset.pfLocalGame=x.game;stopCamera();dialog?.close();for(const d of document.querySelectorAll('dialog[open]'))d.close();if(x.game==='checkers'){await window.CKOnline340.enter(x.room,x.role);return;}if(x.game==='ludo'){await window.PFLudo313.enterInvite(x.room);return;}
- selectMenuGame('eurogra');$('count').value='2';renderSetupPlayers();setGameModeUI('online');$('onlineRoleSelect').value=x.role;$('roomCodeInput').value=x.room;MainMenu.show('play');document.querySelector('#pfMenu78 .pf78-euro [data-pf78=new]')?.click();if(!OnlineSync.isEnabled())connectCurrentOnlineLobby();const exit=document.createElement('button');exit.id='pfLocalExit40';exit.type='button';exit.textContent='Opuść pokój offline';exit.onclick=()=>{OnlineSync.disconnect();setGameModeUI('local');MainMenu.show('choose');};$('onlineBox').prepend(exit);
+async function launch(x){if(session!==x||!x.started)return;clearTimeout(handshakeTimer);handshakeTimer=0;document.body.dataset.pfLocalGame=x.game;stopCamera();dialog?.close();for(const d of document.querySelectorAll('dialog[open]'))d.close();const own=x.prefs?.[x.role];if(x.game==='checkers'){if(own){for(const k of ['theme','view','hints'])CKSettings327.set(k,own[k]);}await window.CKOnline340.enter(x.room,x.role);return;}if(x.game==='ludo'){if(own)window.PFLudo313.chooseOwnSkin(own.dice);await window.PFLudo313.enterInvite(x.room);return;}
+ selectMenuGame('eurogra');$('count').value='2';renderSetupPlayers();if(own){for(const [i,role] of ['host','guest'].entries()){draftPlayers[i].color=x.prefs[role].color;draftPlayers[i].pawn=x.prefs[role].pawn;}onlinePawnChoice=own.pawn;applyDiceTheme(own.dice,true);}setGameModeUI('online');$('onlineRoleSelect').value=x.role;renderOnlineColorPicker();$('roomCodeInput').value=x.room;MainMenu.show('play');document.querySelector('#pfMenu78 .pf78-euro [data-pf78=new]')?.click();if(!OnlineSync.isEnabled())connectCurrentOnlineLobby();const exit=document.createElement('button');exit.id='pfLocalExit40';exit.type='button';exit.textContent='Opuść pokój offline';exit.onclick=()=>{OnlineSync.disconnect();setGameModeUI('local');MainMenu.show('choose');};$('onlineBox').prepend(exit);
 }
 async function run(fn){
  if(busy)return;busy=true;const token=++operation;
@@ -30499,7 +30562,8 @@ function open(){
  <div data-stage="host-show guest-show" hidden><canvas aria-label="Kod QR do parowania"></canvas></div>
  <div data-stage="host-show" hidden><button class="pfl-primary" data-answer>Drugi gracz zeskanował kod</button></div>
  <div data-stage="host-scan guest-scan" hidden><video hidden playsinline muted></video><button data-retry>Włącz aparat ponownie</button></div>
- <div class="pfl-wait" data-stage="preparing connecting" hidden aria-hidden="true"></div>
+ <div data-stage="settings" class="pfl-settings" hidden><div data-options></div><button class="pfl-primary" data-ready>Gotowy</button></div>
+ <div class="pfl-wait" data-stage="preparing connecting ready" hidden aria-hidden="true"></div>
  <p data-status role="status" aria-live="polite"></p>
  <details data-stage="host-show guest-show host-scan guest-scan" data-fallback hidden><summary>Opcje ręczne</summary>
  <div data-stage="host-show guest-show" hidden><textarea data-code readonly rows="2" aria-label="Tekst kodu"></textarea><button data-copy>Kopiuj kod</button></div>
@@ -30514,7 +30578,7 @@ function open(){
  q('[data-retry]').onclick=()=>run(scan);
  q('[data-use]').onclick=()=>run(()=>useCode(q('[data-input]').value));
  q('[data-copy]').onclick=()=>run(async()=>{try{await navigator.clipboard.writeText(q('[data-code]').value);status('Kod skopiowany.');}catch{q('[data-code]').focus();q('[data-code]').select();status('Zaznaczony kod możesz skopiować ręcznie.');}});
- q('[data-restart]').onclick=resetWizard;
+ q('[data-ready]').onclick=()=>run(readyPlayer);q('[data-restart]').onclick=resetWizard;
  q('[data-back]').onclick=()=>{if(step==='games')resetWizard();else dialog.close();};
  dialog.addEventListener('close',()=>{operation++;uiEpoch++;busy=false;stopCamera();if(!session?.started)closeSession();});
  }
