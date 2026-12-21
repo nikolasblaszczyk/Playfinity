@@ -82,11 +82,11 @@ window.PFDialogs350=(()=>{
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=3.15.42">
+<link rel="manifest" href="./manifest.json?v=3.15.43">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.15.42">
-<title>Playfinity 3.15.42</title>
+<meta name="playfinity-build" content="3.15.43">
+<title>Playfinity 3.15.43</title>
 <script id="pf3142ActiveTimers">
 /* Foreground-only maintenance timers. No game clocks, physics or room polling are changed. */
 window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
@@ -5121,7 +5121,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.15.42 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.15.43 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Cel płynności: '+g.target+' FPS (natywne odświeżanie ekranu)');}
   lines.push('','Warcaby: animacje przeglądarki zsynchronizowane z ekranem.','Tetris, Block Blast, Chińczyk: natywne odświeżanie podczas animacji; brak zbędnych klatek w bezruchu.');
@@ -5180,7 +5180,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.42 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.43 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><small id="pfOfflineStatus" role="status"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -12647,14 +12647,16 @@ const CheckersEngine = (() => {
     if(added.length!==1)return null;const to=added[0],origin=removed.filter(x=>x.p.side===to.p.side);
     if(origin.length!==1||removed.length>2)return null;const from=origin[0],cap=removed.find(x=>x.p.side!==to.p.side);ck333Last={from,to};return {from,to,cap,promotion:!from.p.king&&to.p.king};
   }
-  function ck333Animate(board,delta){
+  // Rotate only the presentation, never the canonical game coordinates.
+  const ck333DisplayCoord43=(n,reverse)=>reverse?7-n:n;
+  function ck333Animate(board,delta,reverse=false){
     if(!delta||document.hidden||$('ckPause327').open||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-    const {from,to,cap,promotion}=delta,cell=(p)=>board.children[p.r*8+p.c],dest=cell(to),piece=dest?.querySelector('.ck-piece');if(!piece||!piece.animate)return;
-    const flat=CKSettings327.get().view==='flat',z=flat?0:4,dx=(from.c-to.c)*dest.offsetWidth,dy=(from.r-to.r)*dest.offsetHeight,duration=CKSettings327.get().speed==='fast'?170:cap?290:230;
+    const {from,to,cap,promotion}=delta,cell=(p)=>board.children[ck333DisplayCoord43(p.r,reverse)*8+ck333DisplayCoord43(p.c,reverse)],dest=cell(to),piece=dest?.querySelector('.ck-piece');if(!piece||!piece.animate)return;
+    const flat=CKSettings327.get().view==='flat',z=flat?0:4,dx=(ck333DisplayCoord43(from.c,reverse)-ck333DisplayCoord43(to.c,reverse))*dest.offsetWidth,dy=(ck333DisplayCoord43(from.r,reverse)-ck333DisplayCoord43(to.r,reverse))*dest.offsetHeight,duration=CKSettings327.get().speed==='fast'?170:cap?290:230;
     dest.classList.add('ck333-motion');const end=`translate3d(0,0,${z}px)`;
     const a=piece.animate([{transform:`translate3d(${dx}px,${dy}px,${z}px)`},{offset:.45,transform:`translate3d(${dx*.48}px,${dy*.48}px,${flat?0:17}px) scale(1.07)`},{transform:end}],{duration,easing:'cubic-bezier(.2,.65,.25,1)'});
     a.onfinish=()=>{dest.classList.remove('ck333-motion');if(promotion&&piece.isConnected)piece.animate([{scale:1},{scale:1.15,filter:'brightness(1.25)'},{scale:1}],{duration:280});};a.oncancel=()=>dest.classList.remove('ck333-motion');
-    if(cap){const target=cell(cap),ghost=ck333Piece(cap.p);ghost.classList.add('ck333-captured');target.appendChild(ghost);target.classList.add('ck333-motion');const kick=cap.c>=4?1:-1;const g=ghost.animate([{transform:`translateZ(${z}px)`,opacity:1},{offset:.4,transform:`translate3d(${kick*9}px,-5px,${flat?0:13}px) rotate(${kick*14}deg)`,opacity:1},{transform:`translate3d(${kick*dest.offsetWidth*.85}px,${dest.offsetHeight*.26}px,${flat?0:9}px) rotate(${kick*52}deg) scale(.5)`,opacity:0}],{duration:Math.min(duration+60,350),delay:duration*.28,easing:'ease-out',fill:'forwards'});g.onfinish=()=>{ghost.remove();target.classList.remove('ck333-motion')};g.oncancel=g.onfinish;}
+    if(cap){const target=cell(cap),ghost=ck333Piece(cap.p);ghost.classList.add('ck333-captured');target.appendChild(ghost);target.classList.add('ck333-motion');const kick=ck333DisplayCoord43(cap.c,reverse)>=4?1:-1;const g=ghost.animate([{transform:`translateZ(${z}px)`,opacity:1},{offset:.4,transform:`translate3d(${kick*9}px,-5px,${flat?0:13}px) rotate(${kick*14}deg)`,opacity:1},{transform:`translate3d(${kick*dest.offsetWidth*.85}px,${dest.offsetHeight*.26}px,${flat?0:9}px) rotate(${kick*52}deg) scale(.5)`,opacity:0}],{duration:Math.min(duration+60,350),delay:duration*.28,easing:'ease-out',fill:'forwards'});g.onfinish=()=>{ghost.remove();target.classList.remove('ck333-motion')};g.oncancel=g.onfinish;}
     ck333Sound(promotion?'king':cap?'capture':'move');
   }
 
@@ -12663,6 +12665,8 @@ const CheckersEngine = (() => {
     const boardEl = $('ckBoard');
     if (!boardEl) return;
     const delta333=ck333Delta();
+    const reverse=onlineRound340?.you==='black';
+    boardEl.dataset.perspective=reverse?'black':'white';
     boardEl.innerHTML = '';
 
     const activePlayer = getActivePlayer();
@@ -12675,11 +12679,13 @@ const CheckersEngine = (() => {
         .forEach(m => targetMap.set(`${m.toR},${m.toC}`, m));
     }
 
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
+    for (let vr = 0; vr < 8; vr++) {
+      for (let vc = 0; vc < 8; vc++) {
+        const r=ck333DisplayCoord43(vr,reverse),c=ck333DisplayCoord43(vc,reverse);
         const isDark = (r + c) % 2 === 1;
         const cell = document.createElement('div');
         cell.className = 'ck-cell ' + (isDark ? 'dark' : 'light');
+        cell.dataset.row=String(r);cell.dataset.col=String(c);
 
         const key = `${r},${c}`;
         const piece = boardState[r][c];
@@ -12727,7 +12733,7 @@ const CheckersEngine = (() => {
       `;
     }).join('');
     $('ck333Turn').textContent=gameOver?'PARTIA ZAKOŃCZONA':(bonusTurn?'DODATKOWY RUCH: ':'RUCH: ')+getActivePlayer().name;
-    ck333Animate(boardEl,delta333);
+    ck333Animate(boardEl,delta333,reverse);
 
 
   }
@@ -14185,7 +14191,7 @@ const PixelPrzygoda=(()=>{
 @media (orientation:landscape) and (max-height:420px){#flappyWingsDialog .fw-menu{padding:7px 18px}#flappyWingsDialog .fw-menu-inner{gap:20px}#flappyWingsDialog .fw-menu h1{font-size:49px;margin:6px 0}#flappyWingsDialog .fw-menu p{font-size:11px;margin:5px 0 8px}#flappyWingsDialog .fw-menu-record{padding:6px 10px}#flappyWingsDialog .fw-menu-record strong{font-size:25px}#flappyWingsDialog .fw-hangar-status{margin-top:7px}#flappyWingsDialog .fw-robot canvas{width:clamp(42px,21vh,86px)}#flappyWingsDialog .fw-robot strong{font-size:13px}#flappyWingsDialog .fw-robot small{font-size:9px}#flappyWingsDialog .fw-choice{padding-top:2px;margin-top:0}#flappyWingsDialog .fw-menu-controls{gap:5px}#flappyWingsDialog #fwPlay{min-height:35px;padding:5px 10px;margin-top:1px}#flappyWingsDialog .fw-equal{font-size:9px}}
 </style>
 <script>
-/* RoboFly 3.15.42: continuous industrial district with cached, spatially anchored scenery. */
+/* RoboFly 3.15.43: continuous industrial district with cached, spatially anchored scenery. */
 window.PFRoboScenery=(()=>{
  const T=1280,H=480,G=440,L=2560,cache=[],portals=[],themes=[
  {name:'Miasto',sky:['#42779c','#94c4d2','#ebd5a5'],far:'#557d97',near:'#24485e',edge:'#8dd3e0',floor:'#344a5c'},
@@ -17276,7 +17282,7 @@ if(selector){const b=document.createElement('button');b.type='button';b.classNam
 @media(max-width:360px){#game #bpSnakeBonus73{gap:7px;padding:10px}#bpSnakeBonus73 .bp73-amount{font-size:20px}#bpSnakeBonus73 .bp73-copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#game #bpSnakeBonus73{animation:none}}
 </style>
-<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.42'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
+<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.43'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
 #pfLocal40{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:#132d36;color:#ecf6f1;border:1px solid #769e91;border-radius:20px;padding:18px;font:14px/1.45 system-ui;text-align:left}
 #pfLocal40::backdrop{background:#071722d9}#pfLocal40 h2{color:#f5d992;font-size:23px;margin:0 0 8px}#pfLocal40 p{margin:8px 0}#pfLocal40 label{display:block;font-weight:700;margin:10px 0}#pfLocal40 select,#pfLocal40 textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #779b9c;border-radius:9px;background:#0b2028;color:#fff;font:inherit;user-select:text}#pfLocal40 button{padding:10px;background:#284e51;color:#fff;border:1px solid #81a99e;border-radius:10px;min-height:44px;font:700 13px system-ui}#pfLocal40 .pfl-actions{display:flex;gap:8px;margin:8px 0}#pfLocal40 .pfl-actions button{flex:1}#pfLocal40 canvas{display:block;width:min(100%,320px);height:auto;margin:8px auto;image-rendering:pixelated}#pfLocal40 video{width:100%;max-height:240px;object-fit:contain;background:#000}#pfLocal40 [hidden]{display:none!important}#pfLocal40 [data-status]{background:#203f46;padding:9px;border-radius:8px}#pfLocal40 small{color:#bdd2d2}body[data-pf-local-game=eurogra] #onlineBox :is(#genRoomBtn,#connectLobbyBtn,#pfLobbyInvites337){display:none!important}body[data-pf-local-game=eurogra] :is(#roomCodeInput,#onlineRoleSelect,#count,#modeOnlineBtn){pointer-events:none;opacity:.7}#pfLocalExit40{min-height:44px;width:100%;margin-bottom:8px}#pfLocalButton40{width:100%;min-height:44px;background:#264b47!important;color:#f8e6b5!important;border:1px solid #92b3a5!important;border-radius:12px!important;font-weight:800}
 </style>
