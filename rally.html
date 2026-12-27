@@ -2345,16 +2345,16 @@ async function riRequest(query='',data=null){
  if(!res.ok)throw Error('HTTP '+res.status);return res.json();
 }
 async function riFlush(){
- if(riSending||!riToken())return;riSending=true;const key=riQueueKey();
- try{while(store.get(key,[]).length){const item=store.get(key,[])[0];const result=await riRequest('',item);store.set(key,store.get(key,[]).filter(x=>x.event!==item.event));if(item.event===riCurrentEvent){const b=result.breakdown;riFinishMessage('+'+result.points+' pkt · Ukończenie '+b.finish+' · Rekord '+b.record+' · Bez uszkodzeń '+b.clean+' · Gwiazdki '+b.stars+' · Wszystkie trasy '+b.allTracks);}}}catch(e){riFinishMessage('Wynik zapisany — oczekuje na synchronizację online.');}finally{riSending=false;try{const res=await fetch('https://playfinity-rankings-production.up.railway.app/api/rankings?v=7&game=rally',{cache:'no-store',headers:{Authorization:'Bearer '+riToken()}});if(res.ok){const d=await res.json();localStorage.setItem('ri.online.points.'+riToken(),String(d.me?.value||0));}}catch(e){}}
+ if(riSending||!riToken()||navigator.onLine===false||!store.get(riQueueKey(),[]).length)return;riSending=true;const key=riQueueKey(),token=riToken();
+ try{while(riToken()===token&&navigator.onLine!==false&&store.get(key,[]).length){const item=store.get(key,[])[0];const result=await riRequest('',item);if(result.ok!==true)throw Error("Brak potwierdzenia");localStorage.setItem(key,JSON.stringify(store.get(key,[]).filter(x=>x.event!==item.event)));if(item.event===riCurrentEvent){const b=result.breakdown;riFinishMessage('+'+result.points+' pkt · Ukończenie '+b.finish+' · Rekord '+b.record+' · Bez uszkodzeń '+b.clean+' · Gwiazdki '+b.stars+' · Wszystkie trasy '+b.allTracks);}}}catch(e){riFinishMessage('Wynik zapisany — oczekuje na synchronizację online.');}finally{riSending=false;try{if(riToken()===token&&navigator.onLine!==false){const res=await fetch('https://playfinity-rankings-production.up.railway.app/api/rankings?v=7&game=rally',{cache:'no-store',headers:{Authorization:'Bearer '+token},signal:AbortSignal.timeout(12000)});if(res.ok){const d=await res.json();localStorage.setItem('ri.online.points.'+token,String(d.me?.value||0));}}}catch(e){}}
 }
 function riSubmitFinish(total){
  if(!riToken()){riFinishMessage('Zaloguj profil Playfinity, aby zdobywać punkty online.');return;}
  const event=crypto.randomUUID();riCurrentEvent=event;
  const item={event,track:idx,ms:Math.round(total*1000),damage:Math.max(0,Math.min(100,damage)),car:cars[ci].name};
- const key=riQueueKey();store.set(key,[...store.get(key,[]),item]);riFinishMessage('Synchronizacja punktów…');riFlush();
+ const key=riQueueKey();try{localStorage.setItem(key,JSON.stringify([...store.get(key,[]),item]));}catch(e){riFinishMessage('Nie udało się zapisać punktów. Zwolnij miejsce w pamięci.');return;}riFinishMessage(navigator.onLine===false?'Wynik zapisany lokalnie · synchronizacja po odzyskaniu internetu.':'Synchronizacja punktów…');riFlush();
 }
-window.addEventListener('online',riFlush);setTimeout(riFlush,1500);
+window.addEventListener('online',riFlush);window.addEventListener('pageshow',riFlush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)riFlush();});setTimeout(riFlush,1500);setInterval(()=>{if(!document.hidden&&store.get(riQueueKey(),[]).length)riFlush();},30000);
 async function riOnlineRecords(track,box){
  box.textContent='Ładowanie rankingu online…';
  try{const data=await riRequest('?track='+track);box.replaceChildren();if(!data.rows.length)box.textContent='Brak wyników online.';
