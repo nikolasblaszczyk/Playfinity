@@ -5,9 +5,25 @@
 #pfDialog350[open]{display:block!important}@media(max-height:420px){#pfDialog350{max-height:85vh!important;max-height:85dvh!important}#pfDialog350 .pf350-inner{padding:12px 16px!important}}
 </style>
 <script>
+
+/* Admin dice commands: only the signed-in human's seat. Local play retains ordinary random fallback. */
+window.PFAdminDice=(()=>{
+ const face=()=>1+Math.floor(Math.random()*6),key='pf.admin.dice.ack.v1';
+ function read(){try{return JSON.parse(localStorage.getItem(key)||'[]')}catch{return []}}
+ function store(a){try{localStorage.setItem(key,JSON.stringify(a))}catch{}}
+ function token(){try{return localStorage.getItem('playfinity.rankToken.v1')||''}catch{return ''}}
+ async function call(body){const t=token();if(!t||navigator.onLine===false)return null;const r=await fetch('https://playfinity-rankings-production.up.railway.app/api/game-control',{method:'POST',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(2500),cache:'no-store'});return r.ok?await r.json():null;}
+ async function ack(){const t=token();if(!t)return;for(const x of read().filter(a=>a.token===t)){try{const r=await call({action:'ack',game:x.game,event:x.event,applied:x.applied});if(r?.ok)store(read().filter(i=>i.event!==x.event));}catch{}}}
+ window.addEventListener('online',ack);setInterval(ack,15000);
+ async function next(game,eligible){const random=game==='ludo'?face():[face(),face()];if(!eligible||!token()||navigator.onLine===false)return {value:random,finish:()=>{}};const event=crypto.randomUUID(),who=token();let data;try{data=await call({action:'claim',game,event})}catch{}
+ const v=data?.value,valid=game==='ludo'?Number.isInteger(v)&&v>=1&&v<=6:Array.isArray(v)&&v.length===2&&v.every(n=>Number.isInteger(n)&&n>=1&&n<=6);
+ const finish=applied=>{if(!valid&&!data)return;const list=read();list.push({token:who,event,game,applied:!!applied&&valid});store(list.slice(-200));ack();};return {value:valid?v:random,finish};}
+ return {next};
+})();
+
 /* PF Remote Config v1 */
 window.PFRemoteConfig=(()=>{
-const RC_SCHEMA={"global":{"banner":{"label":"Tekst nad listą gier","type":"text","default":"","maxLength":90},"accent":{"label":"Kolor obramowania menu (puste = oryginalny)","type":"color","default":""},"menuMotion":{"label":"Animacje menu","type":"boolean","default":true}},"eurogra":{"cash":{"label":"Kapitał startowy","type":"integer","default":1500,"min":500,"max":5000},"richCash":{"label":"Kapitał bogatego startu","type":"integer","default":2000,"min":500,"max":8000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"checkers":{"easy":{"label":"Głębokość AI – łatwy","type":"integer","default":1,"min":1,"max":5},"normal":{"label":"Głębokość AI – normalny","type":"integer","default":2,"min":1,"max":5},"hard":{"label":"Głębokość AI – trudny","type":"integer","default":4,"min":1,"max":5},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80},"extraMoveAfterCapture":{"label":"Dodatkowy ruch po zbiciu pionka","type":"boolean","default":true}},"platformer":{"tempo":{"label":"Tempo symulacji (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"flappy":{"gap":{"label":"Odstęp rur (%)","type":"integer","default":100,"min":85,"max":115},"speed":{"label":"Prędkość rur (%)","type":"integer","default":100,"min":75,"max":125},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"tetris":{"speed":{"label":"Prędkość opadania (%)","type":"integer","default":100,"min":70,"max":130},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"block":{"goldEnabled":{"label":"Złoty bonus dostępny","type":"boolean","default":true},"goldPoints":{"label":"Wynik w grze za złoty bonus","type":"integer","default":250,"min":0,"max":1000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"ludo":{"turnSeconds":{"label":"Czas tury (sekundy)","type":"integer","default":15,"min":8,"max":60},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"bounce":{"lives":{"label":"Początkowe życia","type":"integer","default":3,"min":1,"max":9},"gravity":{"label":"Grawitacja (%)","type":"integer","default":100,"min":80,"max":120},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"rally":{"grip":{"label":"Przyczepność (%)","type":"integer","default":100,"min":90,"max":110},"power":{"label":"Siła napędowa (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"chromix":{"handSize":{"label":"UNO – karty początkowe","type":"integer","default":6,"min":4,"max":8},"flipHandSize":{"label":"UNO FLIP – karty początkowe","type":"integer","default":7,"min":4,"max":8}}};
+const RC_SCHEMA={"global":{"banner":{"label":"Tekst nad listą gier","type":"text","default":"","maxLength":90},"accent":{"label":"Kolor obramowania menu (puste = oryginalny)","type":"color","default":""},"menuMotion":{"label":"Animacje menu","type":"boolean","default":true}},"eurogra":{"cash":{"label":"Kapitał startowy","type":"integer","default":1500,"min":500,"max":5000},"richCash":{"label":"Kapitał bogatego startu","type":"integer","default":2000,"min":500,"max":8000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80},"field1":{"label":"Cena: Saloniki","type":"integer","default":60,"min":1,"max":100000},"field3":{"label":"Cena: Ateny","type":"integer","default":60,"min":1,"max":100000},"field4":{"label":"Podatek / opłata: Parking strzeżony","type":"integer","default":200,"min":0,"max":100000},"field5":{"label":"Cena: Koleje Południowe","type":"integer","default":200,"min":1,"max":100000},"field6":{"label":"Cena: Neapol","type":"integer","default":100,"min":1,"max":100000},"field8":{"label":"Cena: Mediolan","type":"integer","default":100,"min":1,"max":100000},"field9":{"label":"Cena: Rzym","type":"integer","default":120,"min":1,"max":100000},"field11":{"label":"Cena: Barcelona","type":"integer","default":140,"min":1,"max":100000},"field12":{"label":"Cena: Klub nocny","type":"integer","default":150,"min":1,"max":100000},"field13":{"label":"Cena: Sewilla","type":"integer","default":140,"min":1,"max":100000},"field14":{"label":"Cena: Madryt","type":"integer","default":160,"min":1,"max":100000},"field15":{"label":"Cena: Koleje Zachodnie","type":"integer","default":200,"min":1,"max":100000},"field16":{"label":"Cena: Liverpool","type":"integer","default":180,"min":1,"max":100000},"field18":{"label":"Cena: Glasgow","type":"integer","default":180,"min":1,"max":100000},"field19":{"label":"Cena: Londyn","type":"integer","default":200,"min":1,"max":100000},"field21":{"label":"Cena: Rotterdam","type":"integer","default":220,"min":1,"max":100000},"field23":{"label":"Cena: Bruksela","type":"integer","default":220,"min":1,"max":100000},"field24":{"label":"Cena: Amsterdam","type":"integer","default":240,"min":1,"max":100000},"field25":{"label":"Cena: Koleje Północne","type":"integer","default":200,"min":1,"max":100000},"field26":{"label":"Cena: Malmö","type":"integer","default":260,"min":1,"max":100000},"field27":{"label":"Cena: Göteborg","type":"integer","default":260,"min":1,"max":100000},"field28":{"label":"Cena: Sieć wodociągowa","type":"integer","default":150,"min":1,"max":100000},"field29":{"label":"Cena: Sztokholm","type":"integer","default":280,"min":1,"max":100000},"field31":{"label":"Cena: Frankfurt","type":"integer","default":300,"min":1,"max":100000},"field32":{"label":"Cena: Kolonia","type":"integer","default":300,"min":1,"max":100000},"field34":{"label":"Cena: Bonn","type":"integer","default":320,"min":1,"max":100000},"field35":{"label":"Cena: Koleje Wschodnie","type":"integer","default":200,"min":1,"max":100000},"field37":{"label":"Cena: Innsbruck","type":"integer","default":350,"min":1,"max":100000},"field38":{"label":"Podatek / opłata: Podatek od wzbogacenia","type":"integer","default":100,"min":0,"max":100000},"field39":{"label":"Cena: Wiedeń","type":"integer","default":400,"min":1,"max":100000}},"checkers":{"easy":{"label":"Głębokość AI – łatwy","type":"integer","default":1,"min":1,"max":5},"normal":{"label":"Głębokość AI – normalny","type":"integer","default":2,"min":1,"max":5},"hard":{"label":"Głębokość AI – trudny","type":"integer","default":4,"min":1,"max":5},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80},"extraMoveAfterCapture":{"label":"Dodatkowy ruch po zbiciu pionka","type":"boolean","default":true}},"platformer":{"tempo":{"label":"Tempo symulacji (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"flappy":{"gap":{"label":"Odstęp rur (%)","type":"integer","default":100,"min":85,"max":115},"speed":{"label":"Prędkość rur (%)","type":"integer","default":100,"min":75,"max":125},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"tetris":{"speed":{"label":"Prędkość opadania (%)","type":"integer","default":100,"min":70,"max":130},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"block":{"goldEnabled":{"label":"Złoty bonus dostępny","type":"boolean","default":true},"goldPoints":{"label":"Wynik w grze za złoty bonus","type":"integer","default":250,"min":0,"max":1000},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"ludo":{"turnSeconds":{"label":"Czas tury (sekundy)","type":"integer","default":15,"min":8,"max":60},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"bounce":{"lives":{"label":"Początkowe życia","type":"integer","default":3,"min":1,"max":9},"gravity":{"label":"Grawitacja (%)","type":"integer","default":100,"min":80,"max":120},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"rally":{"grip":{"label":"Przyczepność (%)","type":"integer","default":100,"min":90,"max":110},"power":{"label":"Siła napędowa (%)","type":"integer","default":100,"min":90,"max":110},"cardAccent":{"label":"Kolor obramowania kafelka (puste = oryginalny)","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka (puste = oryginalny)","type":"text","default":"","maxLength":80}},"chromix":{"handSize":{"label":"UNO – karty początkowe","type":"integer","default":6,"min":4,"max":8},"flipHandSize":{"label":"UNO FLIP – karty początkowe","type":"integer","default":7,"min":4,"max":8},"cardAccent":{"label":"Kolor obramowania kafelka","type":"color","default":""},"cardCaption":{"label":"Własny opis kafelka","type":"text","default":"","maxLength":80}}};
 
 function rcValid(spec,v){
  if(spec.type==='integer')return Number.isSafeInteger(v)&&v>=spec.min&&v<=spec.max;
@@ -31,7 +47,7 @@ const KEY='pf.remote.mechanics.v1';let state={revision:0,values:rcNormalize(null
 try{const cached=JSON.parse(localStorage.getItem(KEY)||'null');if(cached&&Number.isSafeInteger(cached.revision)&&cached.revision>=0)state={revision:cached.revision,values:rcNormalize(cached.values)};}catch{}
 function value(g,k,fallback){return state.values[g]?.[k]??fallback;}
 function paint(){const menu=document.getElementById('mainChoose397');if(!menu)return;let banner=document.getElementById('pfRcBanner');if(!banner){banner=document.createElement('p');banner.id='pfRcBanner';banner.style.textAlign='center';menu.prepend(banner);}banner.textContent=value('global','banner','');banner.hidden=!banner.textContent;const c=value('global','accent','');menu.style.outline=c?'2px solid '+c:'';menu.classList.toggle('pf-rc-no-motion',!value('global','menuMotion',true));for(const card of menu.querySelectorAll('.game-card-btn[data-game]')){const g=card.dataset.game,accent=value(g,'cardAccent',''),desc=card.querySelector('.game397-desc');card.style.outline=accent?'2px solid '+accent:'';if(desc){if(!Object.hasOwn(desc.dataset,'rcOriginal'))desc.dataset.rcOriginal=desc.textContent;desc.textContent=value(g,'cardCaption','')||desc.dataset.rcOriginal;}}}
-function apply(d){if(!d||!Number.isSafeInteger(d.revision)||d.revision<0)return;let v;try{v=rcNormalize(d.values,true);}catch{return;}if(d.revision===state.revision&&JSON.stringify(v)===JSON.stringify(state.values))return;state={revision:d.revision,values:v};try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}paint();}
+function apply(d){if(!d||!Number.isSafeInteger(d.revision)||d.revision<0)return;let v;try{v=rcNormalize(d.values);}catch{return;}if(d.revision===state.revision&&JSON.stringify(v)===JSON.stringify(state.values))return;state={revision:d.revision,values:v};try{localStorage.setItem(KEY,JSON.stringify(state));}catch{}paint();}
 document.addEventListener('DOMContentLoaded',paint,{once:true});
 return {value,apply};
 })();
@@ -82,11 +98,11 @@ window.PFDialogs350=(()=>{
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=3.15.46">
+<link rel="manifest" href="./manifest.json?v=3.15.47">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<meta name="playfinity-build" content="3.15.46">
-<title>Playfinity 3.15.46</title>
+<meta name="playfinity-build" content="3.15.47">
+<title>Playfinity 3.15.47</title>
 <script id="pf3142ActiveTimers">
 /* Foreground-only maintenance timers. No game clocks, physics or room polling are changed. */
 window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
@@ -5121,7 +5137,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.15.46 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.15.47 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Cel płynności: '+g.target+' FPS (natywne odświeżanie ekranu)');}
   lines.push('','Warcaby: animacje przeglądarki zsynchronizowane z ekranem.','Tetris, Block Blast, Chińczyk: natywne odświeżanie podczas animacji; brak zbędnych klatek w bezruchu.');
@@ -5180,7 +5196,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.46 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><button type="button" id="pfOfflineDownload">Pobierz offline</button><small id="pfOfflineStatus" role="status" aria-live="polite"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.47 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><button type="button" id="pfOfflineDownload">Pobierz offline</button><small id="pfOfflineStatus" role="status" aria-live="polite"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -6243,6 +6259,12 @@ const props = [
   ["Podatek od wzbogacenia", "tax", 100],
   ["Wiedeń", "property", 400, "#25282c"]
 ];
+
+const bpBasePrices=props.map(p=>p[2]);
+const bpPriceSlots=props.flatMap((p,i)=>['property','station','utility','club','tax'].includes(p[1])?[i]:[]);
+function bpValidPrices(raw){return bpBasePrices.map((v,i)=>bpPriceSlots.includes(i)&&Number.isSafeInteger(raw?.[i])&&raw[i]>=(props[i][1]==='tax'?0:1)&&raw[i]<=100000?raw[i]:v);}
+function bpApplyPrices(raw){const values=bpValidPrices(raw);for(const i of bpPriceSlots)props[i][2]=values[i];return values;}
+function bpNewPrices(){return bpBasePrices.map((v,i)=>bpPriceSlots.includes(i)?window.PFRemoteConfig.value('eurogra','field'+i,v):v);}
 
 const coords = [];
 // Klasyczny kierunek planszy: START w prawym dolnym rogu.
@@ -8307,14 +8329,13 @@ function startChargingDice() {
   st.lastPowerUiTime = 0;
 }
 
-function releaseChargedDice() {
+async function releaseChargedDice() {
   if (!chargingDice) return;
   chargingDice = false;
   rolling = true;
   $('roll').disabled = true;
 
-  const a = 1 + Math.floor(Math.random() * 6);
-  const b = 1 + Math.floor(Math.random() * 6);
+  const pfSession=gameSessionId,pfTurn=turn;const adminDice=await window.PFAdminDice.next('eurogra',!players[turn]?.isAI&&(OnlineSync.isEnabled()?players[turn]?.slotIndex===myOnlineSlot:turn===0));if(pfSession!==gameSessionId||pfTurn!==turn||!rolling){adminDice.finish(false);return;}const [a,b]=adminDice.value;adminDice.finish(true);
 
   $('diceSum').textContent = '🎲 ...';
   say(players[turn].name + ' rzuca kostkami...');
@@ -8638,7 +8659,7 @@ function buildBoard() {
     n.className = 'nm';
     n.textContent = p[0];
     inner.append(n);
-    if (p[2]) {
+    if (p[2] || p[1]==='tax') {
       const pr = document.createElement('div');
       pr.className = 'pr';
       pr.textContent = p[2] + ' €';
@@ -8652,8 +8673,8 @@ function buildBoard() {
     print.className='tile-print-hd';print.alt='';print.draggable=false;print.decoding='async';
     print.setAttribute('aria-hidden','true');
     print.addEventListener('load',()=>d.classList.add('hd-print-ready'),{once:true});
-    print.src=BOARD_PRINT_HD[i];
-    d.setAttribute('aria-label',p[0]+(p[2]?' — '+p[2]+' €':''));
+    if(p[2]===bpBasePrices[i])print.src=BOARD_PRINT_HD[i];else{print.hidden=true;d.classList.add("pf-price-custom");}
+    d.setAttribute('aria-label',p[0]+((p[2]||p[1]==='tax')?' — '+p[2]+' €':''));
     d.append(print,inner);
     if(p[1]==='property') {const buildingsEl=document.createElement('div');buildingsEl.className='tile-buildings';buildingsEl.id='tileBuildings'+i;d.append(buildingsEl);}
 
@@ -9850,7 +9871,7 @@ function isLocalHumanTurn() {
 
 function serializeGameState() {
   return {
-    houseRules:bpCleanRules70(bpMatchRules70),
+    houseRules:bpCleanRules70(bpMatchRules70),prices:props.map(p=>p[2]),
     players: players.map(p => ({
       name: p.name,
       cash: p.cash,
@@ -9901,7 +9922,7 @@ function clearPawnStatuses() {
 
 function applyRemoteSnapshot(snap) {
   if (!snap || !Array.isArray(snap.players) || !snap.players.length) return;
-  bpMatchRules70=bpCleanRules70(snap.houseRules);
+  bpMatchRules70=bpCleanRules70(snap.houseRules);bpApplyPrices(snap.prices);
   resetFinance();
   const myId = OnlineSync.getClientId();
   players = snap.players.map((pl, idx) => {
@@ -10181,7 +10202,7 @@ async function start() {
 
   const count = +$('count').value;
   const isOnline = gameMode === 'online';
-  bpMatchRules70=bpReadRules70();
+  bpMatchRules70=bpReadRules70();bpApplyPrices(bpNewPrices());
   applyDiceTheme(selectedDiceTheme, true);
   
   
@@ -12937,7 +12958,7 @@ const EuroSaves=(()=>{
   const fields=['turns','rolls','doubles','rentIn','rentOut','purchases','builds','sales','taxes','received','spent','trades'];
   const str=(v,max=1000)=>typeof v==='string'?v.slice(0,max):'';
   const pose=Array.isArray(raw.dicePose)&&raw.dicePose.length===2&&raw.dicePose.every(p=>plain(p)&&['x','y','rx','ry','rz'].every(k=>finite(p[k])&&Math.abs(p[k])<1e7))?raw.dicePose.map(p=>({x:p.x,y:p.y,rx:p.rx,ry:p.ry,rz:p.rz,q:plain(p.q)&&['x','y','z','w'].every(k=>finite(p.q[k])&&Math.abs(p.q[k])<=1.001)&&Math.hypot(p.q.x,p.q.y,p.q.z,p.q.w)>.5?{x:p.q.x,y:p.q.y,z:p.q.z,w:p.q.w}:null})):null;
-  return {version:1,date:raw.date,houseRules:bpCleanRules70(raw.houseRules),players:raw.players.map((p,i)=>({name:p.name,cash:p.cash,pos:p.pos,color:p.color,pawn:p.pawn,isAI:!!p.isAI,aiLevel:normalizeAiLevel(str(p.aiLevel)),aiPersonality:normalizeAiPersonality(str(p.aiPersonality)),slotIndex:i,clientId:null,bankrupt:!!p.bankrupt,_pendingDouble:!!p._pendingDouble,jailTurns:p.jailTurns||0,_jailFailed:!!p._jailFailed,_aiInvested:!!p._aiInvested,...AiOfferMemory394.clean(p),...Object.fromEntries(['_lastHumanOfferTurn','_lastReceivedOfferTurn'].filter(k=>int(p[k],0,1e9)).map(k=>[k,p[k]]))})),owners:{...raw.owners},buildings:{...raw.buildings},mortgages:{...(raw.mortgages||{})},turn:raw.turn,rolled:raw.rolled,waiting:raw.waiting,doublesCount:raw.doublesCount,freeParkingPool:raw.freeParkingPool,matchId:str(raw.matchId,100)||('import-'+Date.now()),stats:{turn:raw.stats.turn,total:raw.stats.total,people:raw.stats.people.map(p=>Object.fromEntries(fields.map(k=>[k,p[k]]))),history:raw.stats.history.map(e=>({turn:e.turn,kind:str(e.kind,80),description:str(e.description,4000),entries:e.entries.map(a=>[a[0],a[1]]),noticeOnly:!!e.noticeOnly}))},god:false,marketReady:!!raw.marketReady,theme:getDiceTheme(str(raw.theme)).id,zoom:finite(raw.zoom)?raw.zoom:.89,dicePose:pose,diceText:str(raw.diceText,100),status:str(raw.status,4000),log:str(raw.log,4000)};
+  return {version:1,date:raw.date,prices:bpValidPrices(raw.prices),houseRules:bpCleanRules70(raw.houseRules),players:raw.players.map((p,i)=>({name:p.name,cash:p.cash,pos:p.pos,color:p.color,pawn:p.pawn,isAI:!!p.isAI,aiLevel:normalizeAiLevel(str(p.aiLevel)),aiPersonality:normalizeAiPersonality(str(p.aiPersonality)),slotIndex:i,clientId:null,bankrupt:!!p.bankrupt,_pendingDouble:!!p._pendingDouble,jailTurns:p.jailTurns||0,_jailFailed:!!p._jailFailed,_aiInvested:!!p._aiInvested,...AiOfferMemory394.clean(p),...Object.fromEntries(['_lastHumanOfferTurn','_lastReceivedOfferTurn'].filter(k=>int(p[k],0,1e9)).map(k=>[k,p[k]]))})),owners:{...raw.owners},buildings:{...raw.buildings},mortgages:{...(raw.mortgages||{})},turn:raw.turn,rolled:raw.rolled,waiting:raw.waiting,doublesCount:raw.doublesCount,freeParkingPool:raw.freeParkingPool,matchId:str(raw.matchId,100)||('import-'+Date.now()),stats:{turn:raw.stats.turn,total:raw.stats.total,people:raw.stats.people.map(p=>Object.fromEntries(fields.map(k=>[k,p[k]]))),history:raw.stats.history.map(e=>({turn:e.turn,kind:str(e.kind,80),description:str(e.description,4000),entries:e.entries.map(a=>[a[0],a[1]]),noticeOnly:!!e.noticeOnly}))},god:false,marketReady:!!raw.marketReady,theme:getDiceTheme(str(raw.theme)).id,zoom:finite(raw.zoom)?raw.zoom:.89,dicePose:pose,diceText:str(raw.diceText,100),status:str(raw.status,4000),log:str(raw.log,4000)};
  }
  function saveRecovery325(id){const old=read(id);if(!old)return true;try{localStorage.setItem(key+'recovery',JSON.stringify(old));return true;}catch(e){storageError='Nie udało się utworzyć kopii awaryjnej. Dotychczasowy zapis pozostał bez zmian.';return false;}}
  function export325(data,name,status){try{const blob=new Blob([JSON.stringify({format:'eurogra-save',formatVersion:1,gameVersion:'3.9.5',save:data},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BIZNESPOLY-'+name+'-'+new Date(data.date).toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Plik zapisu przygotowany do pobrania.';}catch(e){status.textContent='Nie udało się wyeksportować zapisu.';}}
@@ -12976,7 +12997,7 @@ const EuroSaves=(()=>{
    await euroNextPaint();if(euroLoadingState!==loadState||window.PFRemote111?.isDisabled('eurogra'))return;MainMenu.archiveEuro();TransactionFX.clean();clearTradeDecision();AIChat397.clean();gameSessionId++;cancelPawnMove();clearAiTimers();finishEuroIntro(false);
    setGameModeUI('local');selectMenuGame('eurogra');$('count').value=String(s.players.length);
    s.players.forEach((p,i)=>Object.assign(draftPlayers[i],{name:p.name,color:p.color,pawn:p.pawn,isAI:!!p.isAI,aiLevel:normalizeAiLevel(p.aiLevel),aiPersonality:normalizeAiPersonality(p.aiPersonality)}));renderSetupPlayers();
-   bpMatchRules70=bpCleanRules70(s.houseRules);
+   bpMatchRules70=bpCleanRules70(s.houseRules);bpApplyPrices(s.prices);
    players=s.players.map((p,i)=>({...p,...AiOfferMemory394.clean(p),name:p.name,slotIndex:i,clientId:null,isAI:!!p.isAI,aiLevel:normalizeAiLevel(p.aiLevel),aiPersonality:normalizeAiPersonality(p.aiPersonality),_pendingDouble:!!p._pendingDouble,jailTurns:jailTurns(p),_jailFailed:!!p._jailFailed}));
    resetFinance();Object.assign(mortgages,s.mortgages||{});
    for(const k of Object.keys(owners))delete owners[k];Object.assign(owners,s.owners);
@@ -14196,7 +14217,7 @@ const PixelPrzygoda=(()=>{
 @media (orientation:landscape) and (max-height:420px){#flappyWingsDialog .fw-menu{padding:7px 18px}#flappyWingsDialog .fw-menu-inner{gap:20px}#flappyWingsDialog .fw-menu h1{font-size:49px;margin:6px 0}#flappyWingsDialog .fw-menu p{font-size:11px;margin:5px 0 8px}#flappyWingsDialog .fw-menu-record{padding:6px 10px}#flappyWingsDialog .fw-menu-record strong{font-size:25px}#flappyWingsDialog .fw-hangar-status{margin-top:7px}#flappyWingsDialog .fw-robot canvas{width:clamp(42px,21vh,86px)}#flappyWingsDialog .fw-robot strong{font-size:13px}#flappyWingsDialog .fw-robot small{font-size:9px}#flappyWingsDialog .fw-choice{padding-top:2px;margin-top:0}#flappyWingsDialog .fw-menu-controls{gap:5px}#flappyWingsDialog #fwPlay{min-height:35px;padding:5px 10px;margin-top:1px}#flappyWingsDialog .fw-equal{font-size:9px}}
 </style>
 <script>
-/* RoboFly 3.15.46: continuous industrial district with cached, spatially anchored scenery. */
+/* RoboFly 3.15.47: continuous industrial district with cached, spatially anchored scenery. */
 window.PFRoboScenery=(()=>{
  const T=1280,H=480,G=440,L=2560,cache=[],portals=[],themes=[
  {name:'Miasto',sky:['#42779c','#94c4d2','#ebd5a5'],far:'#557d97',near:'#24485e',edge:'#8dd3e0',floor:'#344a5c'},
@@ -15763,7 +15784,7 @@ window.PFBlock103={open,close,back,achievementStats,isOpen:()=>d.open,prepare:()
 </style>
 <script>
 /* Playfinity 3.10.111 — remotely managed configuration; fails open for local play. */
-(()=>{'use strict';const endpoint='https://playfinity-rankings-production.up.railway.app/api/config',key='playfinity.remoteConfig111.v1';let cfg=null,personal=null,pending=null,last=0,signature='';const $=id=>document.getElementById(id),own=()=>String(window.PlayfinityProfile?.id||'');
+(()=>{'use strict';const endpoint='https://playfinity-rankings-production.up.railway.app/api/config?rc=2',key='playfinity.remoteConfig111.v1';let cfg=null,personal=null,pending=null,last=0,signature='';const $=id=>document.getElementById(id),own=()=>String(window.PlayfinityProfile?.id||'');
  const allowed=c=>c&&Number.isSafeInteger(c.revision)&&c.revision>=0&&typeof c.announcement==='string'&&c.announcement.length<=300&&typeof c.maintenance==='boolean'&&['auto','normal'].includes(c.theme)&&Array.isArray(c.leagues)&&c.leagues.length===6&&c.leagues.every((n,i)=>Number.isSafeInteger(n)&&n>0&&n<=1000000000&&(!i||n>c.leagues[i-1]))&&c.games&&typeof c.games==='object'&&!Array.isArray(c.games)&&Object.values(c.games).every(g=>g&&typeof g.enabled==='boolean'&&typeof g.name==='string');
  function disabled(g){return cfg?.games?.[g]?.enabled===false;}
  function adjustment(){return personal?.id===own()?personal.adjustment:0;}
@@ -16719,11 +16740,11 @@ for(const el of playersBox.querySelectorAll('.lu-player')){const seat=Number(el.
 const slot=socialCard(shown)?.querySelector('.lu-die-slot');if(slot&&miniDice.parentNode!==slot){if(changed&&!busy&&state.phase==='roll'){dice.classList.remove('is-six');showDice(1);}slot.append(miniDice);}miniDice.classList.toggle('is-rolling',dice.classList.contains('is-rolling'));miniDice.classList.toggle('is-six',dice.classList.contains('is-six'));rollBtn.style.setProperty('--pc',R.colors[state.players[shown].c]);
 choices.hidden=!split;const showCenterDice=!state.players[shown].ai&&!p.ai&&state.winner===null;rollRow.hidden=!showCenterDice;q('[data-lu="sixmove"]').setAttribute('aria-pressed',String(choiceMode==='move'));rollBtn.hidden=!showCenterDice;rollBtn.disabled=busy||paused||p.ai||state.phase!=='roll'||state.winner!==null;rollBtn.classList.toggle('is-ready',showCenterDice&&!rollBtn.disabled);rollBtn.setAttribute('aria-label',rollBtn.disabled?'Kostka: '+displayDie:'Rzuć kostką — '+p.name);rollBtn.title=showCenterDice&&!rollBtn.disabled?'Rzuć kostką':'';if(changed&&!busy&&!paused&&lastTurn!==null&&lastTurn!==undefined)luAudio.effect('turn');lastTurn=shown;msg.textContent='';clockSync();socialAfterRender();luAudio.sync();}
 function schedule(){clearTimeout(timer);if(luNet)return;if(!d.open||mode!=='play'||paused||busy||document.hidden||state?.winner!==null)return;const p=state.players[state.turn];if(!p.ai)return;const t=serial;timer=setTimeout(()=>{if(t!==serial||paused||busy||document.hidden)return;if(state.phase==='roll')doRoll();else if(state.phase==='move'){const m=R.choose(state);if(m)doMove(m.i);}},state.phase==='roll'?650:450);}
-function doRoll(){
+async function doRoll(){
  if(luNet){if(!busy&&!paused&&(!luNetPending||luNetPending==='poll')&&state.turn===luNet.seat&&state.phase==='roll'&&!clockExpired())luCommand('roll');return;}
  if(busy||paused||state.phase!=='roll'||state.winner!==null||clockExpired())return;
  clockStop();choiceMode='';motionSeat=state.turn;busy=true;message='';dice.classList.remove('is-six');dice.classList.add('is-rolling');dice.setAttribute('aria-label','Kostka w ruchu');render();
- const t=++serial,face=1+Math.floor(Math.random()*6),begin=performance.now(),duration=reduce.matches?0:1260;
+ const t=++serial,adminDice=await window.PFAdminDice.next('ludo',state.turn===0&&!state.players[state.turn]?.ai);if(t!==serial||!d.open||paused){adminDice.finish(false);busy=false;return;}const face=adminDice.value,begin=performance.now(),duration=reduce.matches?0:1260;adminDice.finish(true);
  const trajectory=makeDiceRoll(diceQuat(displayDie),diceQuat(face));let hitIndex=0;const hitTimes=diceImpactTimes,hitStrength=diceImpactStrength;luAudio.effect('throw');
  function tick(now){
   if(t!==serial||!d.open||paused)return;
@@ -17315,7 +17336,7 @@ if(selector){const b=document.createElement('button');b.type='button';b.classNam
 @media(max-width:360px){#game #bpSnakeBonus73{gap:7px;padding:10px}#bpSnakeBonus73 .bp73-amount{font-size:20px}#bpSnakeBonus73 .bp73-copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#game #bpSnakeBonus73{animation:none}}
 </style>
-<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.46'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
+<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.47'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
 #pfLocal40{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:#132d36;color:#ecf6f1;border:1px solid #769e91;border-radius:20px;padding:18px;font:14px/1.45 system-ui;text-align:left}
 #pfLocal40::backdrop{background:#071722d9}#pfLocal40 h2{color:#f5d992;font-size:23px;margin:0 0 8px}#pfLocal40 p{margin:8px 0}#pfLocal40 label{display:block;font-weight:700;margin:10px 0}#pfLocal40 select,#pfLocal40 textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #779b9c;border-radius:9px;background:#0b2028;color:#fff;font:inherit;user-select:text}#pfLocal40 button{padding:10px;background:#284e51;color:#fff;border:1px solid #81a99e;border-radius:10px;min-height:44px;font:700 13px system-ui}#pfLocal40 .pfl-actions{display:flex;gap:8px;margin:8px 0}#pfLocal40 .pfl-actions button{flex:1}#pfLocal40 canvas{display:block;width:min(100%,320px);height:auto;margin:8px auto;image-rendering:pixelated}#pfLocal40 video{width:100%;max-height:240px;object-fit:contain;background:#000}#pfLocal40 [hidden]{display:none!important}#pfLocal40 [data-status]{background:#203f46;padding:9px;border-radius:8px}#pfLocal40 small{color:#bdd2d2}body[data-pf-local-game=eurogra] #onlineBox :is(#genRoomBtn,#connectLobbyBtn,#pfLobbyInvites337){display:none!important}body[data-pf-local-game=eurogra] :is(#roomCodeInput,#onlineRoleSelect,#count,#modeOnlineBtn){pointer-events:none;opacity:.7}#pfLocalExit40{min-height:44px;width:100%;margin-bottom:8px}#pfLocalButton40{width:100%;min-height:44px;background:#264b47!important;color:#f8e6b5!important;border:1px solid #92b3a5!important;border-radius:12px!important;font-weight:800}
 </style>
