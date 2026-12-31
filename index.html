@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="pl">
 <head>
+<meta charset="utf-8">
+<meta name="playfinity-build" content="3.15.69">
 <style>#pfDialog350{position:fixed!important;inset:auto!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;margin:0!important;box-sizing:border-box!important;width:calc(100vw - 48px)!important;max-width:340px!important;min-width:0!important;max-height:70vh!important;max-height:70dvh!important;height:fit-content!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain!important;padding:0!important;border:1px solid #ad925e!important;border-radius:20px!important;background:#142b2b!important;color:#f6ead1!important;box-shadow:0 20px 70px #0009!important;transform:translate(-50%,-50%)!important;touch-action:pan-y!important;text-align:left!important;font:inherit!important;z-index:2147483647!important}#pfDialog350:not([open]){display:none!important}#pfDialog350::backdrop{background:rgba(3,12,16,.48)!important}#pfDialog350 .pf350-inner{display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;padding:18px!important}#pfDialog350 .pf350-brand{color:#d9bd7a;font-size:12px;letter-spacing:2px;font-weight:800}#pfDialog350 h2{margin:8px 0 12px!important;font-size:19px!important;color:#f6ead1!important;line-height:1.15!important}#pfDialog350 p{margin:0 0 15px!important;color:#e3e5dc!important;font-size:14px!important;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45!important}#pfDialog350 .pf350-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}#pfDialog350 button{flex:0 1 auto!important;width:auto!important;min-width:76px!important;min-height:44px!important;margin:0!important;padding:8px 13px!important;border-radius:10px!important;border:1px solid #657775!important;background:#213b3b!important;color:#f6ead1!important;font:700 14px system-ui!important;touch-action:manipulation!important}#pfDialog350 #pfDialog350Ok{background:#d7b977!important;border-color:#d7b977!important;color:#142422!important}#pfDialog350 button:focus-visible{outline:2px solid #fff4d6;outline-offset:3px}#pfDialog350 [hidden]{display:none!important}#pfDialog350 textarea{width:100%;height:90px;max-height:25dvh;margin-bottom:12px;box-sizing:border-box;color:#fff;background:#0d2021;border:1px solid #657775;border-radius:9px;padding:8px;user-select:text!important;touch-action:auto!important;font:12px monospace}
 #pfDialog350[open]{display:block!important}@media(max-height:420px){#pfDialog350{max-height:85vh!important;max-height:85dvh!important}#pfDialog350 .pf350-inner{padding:12px 16px!important}}
 </style>
@@ -95,15 +97,15 @@ window.PFDialogs350=(()=>{
 #city344Info{display:block;color:inherit;opacity:.76;font-size:12px;line-height:1.35;margin:0 0 8px;}
 
 </style>
-<meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0b1416">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="manifest" href="./manifest.json?v=3.15.68">
+<link rel="manifest" href="./manifest.json?v=3.15.69">
 <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=newyear-2027-1">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=newyear-2027-1">
-<meta name="playfinity-build" content="3.15.68">
-<title>Playfinity 3.15.68</title>
+
+<title>Playfinity 3.15.69</title>
 <script id="pf3142ActiveTimers">
 /* Foreground-only maintenance timers. No game clocks, physics or room polling are changed. */
 window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
@@ -124,7 +126,7 @@ window.PFActiveInterval3142=(callback,delay,enabled=()=>true)=>{
 <script>
 
 window.PFTelemetryCC=(()=>{
-const api='https://playfinity-rankings-production.up.railway.app/api/telemetry',version='3.15.68',token=()=>localStorage.getItem('playfinity.rankToken.v1')||'',uuid=()=>crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},key=t=>'playfinity.cc.events.v1.'+t;let busy=false;
+const api='https://playfinity-rankings-production.up.railway.app/api/telemetry',version='3.15.69',token=()=>localStorage.getItem('playfinity.rankToken.v1')||'',uuid=()=>crypto.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2),get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}},key=t=>'playfinity.cc.events.v1.'+t;let busy=false;
 let dev=get('playfinity.cc.device.v1',null);if(!dev){dev=uuid();put('playfinity.cc.device.v1',dev)}
 function event(kind,game,id=uuid(),seconds=null,playMode="unknown"){const t=token();if(!t)return;const k=key(t),q=get(k,[]);if(!q.some(e=>e.event===id))put(k,[...q,{event:id,game,kind,at:Date.now(),mode:navigator.onLine===false?'offline':'online',seconds,playMode}].slice(-300))}
 function badge(test){let el=document.getElementById('pfCCTestBadge');if(!test){el?.remove();return}if(!el){el=document.createElement('div');el.id='pfCCTestBadge';el.setAttribute('role','status');el.style.cssText='position:fixed;z-index:1000;pointer-events:none;left:50%;top:env(safe-area-inset-top,0px);transform:translateX(-50%);background:#243956;color:white;padding:4px 12px;border-radius:0 0 9px 9px;font:600 11px system-ui';el.textContent='PROFIL TESTOWY · bez rankingu';document.body.append(el)}}
@@ -5182,7 +5184,7 @@ function install(){
  const d=document.createElement('dialog');d.id='pfPerfDialog244';d.setAttribute('aria-label','Diagnostyka Playfinity');
  d.innerHTML='<header><strong>Diagnostyka Playfinity</strong><button type="button" data-close>✕</button></header><p>Pomiar klatek gry, nie częstotliwości ekranu. Wyniki pozostają dostępne po wyjściu z gry.</p><label><input type="checkbox" data-auto> Automatyczna optymalizacja</label><pre data-report></pre><div class="pf-perf-buttons"><button type="button" data-copy>Kopiuj raport</button><button type="button" data-reset>Reset pomiarów</button></div><small data-info></small>';
  document.body.append(d);const q=s=>d.querySelector(s),out=q('[data-report]'),info=q('[data-info]');let timer=0;
- function report(){const v=status(),lines=['Playfinity 3.15.68 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
+ function report(){const v=status(),lines=['Playfinity 3.15.69 · '+(ios?'iOS / iPadOS':'Pozostałe systemy'),'Auto: '+(v.enabled?'WŁ.':'WYŁ.')+' | WebGL utrata/odzyskanie: '+v.lost+'/'+v.restored];
   const fmt=n=>Number.isFinite(n)?n.toFixed(1):'—';
   for(const [k,g] of Object.entries(v.games)){const m=g.stats;lines.push('',names[k]+' · '+(g.level?'odciążanie':'standard')+' · zmiany: '+g.changes);if(m){lines.push(fmt(m.fps)+' FPS | '+fmt(m.ms)+' ms/klatkę','JS średnio '+fmt(m.cpu)+' ms | max odstęp '+fmt(m.max)+' ms','Klatki >50 ms: '+m.slow+'/'+m.frames+' | pomiar '+Math.max(0,Math.round((Date.now()-m.at)/1000))+' s temu');}else lines.push('Brak pomiaru aktywnej gry');if(g.target!==null)lines.push('Cel płynności: '+g.target+' FPS (natywne odświeżanie ekranu)');}
   lines.push('','Warcaby: animacje przeglądarki zsynchronizowane z ekranem.','Tetris, Block Blast, Chińczyk: natywne odświeżanie podczas animacji; brak zbędnych klatek w bezruchu.');
@@ -5242,7 +5244,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button id="pfInviteMenu337" class="main-menu-card pf352-tile" type="button"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10a4 4 0 0 1 4 4l1 5a2 2 0 0 1-3 2l-4-3H9l-4 3a2 2 0 0 1-3-2l1-5a4 4 0 0 1 4-4zM7 10v4m-2-2h4m7-1h.01m3 2h.01"/></svg></span><span><strong class="pfOnlineTitle344">Online<span id="pfInviteCount337"></span></strong><small>Zaproszenia do gry</small></span></button>
       <button class="main-menu-card pf352-tile" type="button" data-menu-page="settings"><span class="main-menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="#182a36"/><circle cx="16" cy="12" r="2" fill="#182a36"/><circle cx="10" cy="17" r="2" fill="#182a36"/></svg></span><span><strong>Ustawienia</strong><small>Dostosuj aplikację</small></span></button>
     </div>
-    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.68 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><button type="button" id="pfOfflineDownload">Pobierz offline</button><small id="pfOfflineStatus" role="status" aria-live="polite"></small></div></div>
+    <div class="pf352-footer"><div class="main-version">PLAYFINITY · 3.15.69 <button type="button" id="pfAppFullscreen" aria-pressed="false" style="font:inherit;color:inherit;background:transparent;box-shadow:none;padding:4px 8px;border:1px solid #d6bd7855;border-radius:6px;margin-left:6px">⛶ Pełny ekran</button> </div><div class="pf-pwa-tools"><button type="button" id="pfInstall">＋ Zainstaluj</button><button type="button" id="pfUpdate" hidden>Aktualizuj aplikację</button><button type="button" id="pfOfflineDownload">Pobierz offline</button><small id="pfOfflineStatus" role="status" aria-live="polite"></small></div></div>
   </div>
   <div id="mainChoose397" class="setupbox hidden main-subpage">
     <button class="main-back" type="button" data-menu-home>← MENU GŁÓWNE</button>
@@ -14285,7 +14287,7 @@ const PixelPrzygoda=(()=>{
 @media (orientation:landscape) and (max-height:420px){#flappyWingsDialog .fw-menu{padding:7px 18px}#flappyWingsDialog .fw-menu-inner{gap:20px}#flappyWingsDialog .fw-menu h1{font-size:49px;margin:6px 0}#flappyWingsDialog .fw-menu p{font-size:11px;margin:5px 0 8px}#flappyWingsDialog .fw-menu-record{padding:6px 10px}#flappyWingsDialog .fw-menu-record strong{font-size:25px}#flappyWingsDialog .fw-hangar-status{margin-top:7px}#flappyWingsDialog .fw-robot canvas{width:clamp(42px,21vh,86px)}#flappyWingsDialog .fw-robot strong{font-size:13px}#flappyWingsDialog .fw-robot small{font-size:9px}#flappyWingsDialog .fw-choice{padding-top:2px;margin-top:0}#flappyWingsDialog .fw-menu-controls{gap:5px}#flappyWingsDialog #fwPlay{min-height:35px;padding:5px 10px;margin-top:1px}#flappyWingsDialog .fw-equal{font-size:9px}}
 </style>
 <script>
-/* RoboFly 3.15.68: continuous industrial district with cached, spatially anchored scenery. */
+/* RoboFly 3.15.69: continuous industrial district with cached, spatially anchored scenery. */
 window.PFRoboScenery=(()=>{
  const T=1280,H=480,G=440,L=2560,cache=[],portals=[],themes=[
  {name:'Miasto',sky:['#42779c','#94c4d2','#ebd5a5'],far:'#557d97',near:'#24485e',edge:'#8dd3e0',floor:'#344a5c'},
@@ -14918,7 +14920,7 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
  download.onclick=async()=>{if(!hosted()||navigator.onLine===false)return;try{await navigator.storage?.persist?.();}catch(e){}offlineAuto=true;offlineRequest(true);};
 
  function message(title,content){q('pfPwaTitle').textContent=title;body.replaceChildren();for(const line of content){const p=document.createElement('p');p.textContent=line;body.append(p);}if(!dlg.open)dlg.showModal();}
- function render(){install.hidden=standalone();update.hidden=!reg?.waiting&&!htmlUpdated;download.hidden=!hosted();download.disabled=offlineBusy||navigator.onLine===false||!reg?.active;download.textContent=ready?'Sprawdź offline':'Pobierz offline';status.textContent=htmlUpdated?'Nowa wersja gotowa · aktualizacja w menu głównym':offlineLabel();}
+ function render(){install.hidden=standalone();update.hidden=!hosted();update.textContent=htmlUpdated||reg?.waiting?'Aktualizuj':'Sprawdź aktualizację';download.hidden=!hosted();download.disabled=offlineBusy||navigator.onLine===false||!reg?.active;download.textContent=ready?'Sprawdź offline':'Pobierz offline';status.textContent=htmlUpdated?'Nowa wersja gotowa · aktualizacja w menu głównym':offlineLabel();}
 
  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;render();});
  window.addEventListener('appinstalled',()=>{deferred=null;render();});
@@ -14953,18 +14955,18 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
  function safeUpdate(){try{
   const setup=q('setup'),home=q('mainHome');
   const visible=el=>!!el&&!el.hidden&&!el.inert&&!el.classList.contains('hidden')&&el.getClientRects().length>0&&getComputedStyle(el).visibility==='visible';
-  return !document.hidden&&document.readyState==='complete'&&visible(setup)&&visible(home)&&setup.dataset.mainPage==='home'&&!setup.dataset.entryGame76&&!setup.classList.contains('pf399-enter')&&!setup.classList.contains('pf115-navigating')&&!activeMatchSession.euroActive&&!activeMatchSession.ckActive&&!euroLoadingState&&!euroIntroState&&!document.querySelector('dialog[open],iframe:not([hidden])')&&['game','checkersGame'].every(id=>q(id)?.classList.contains('hidden'));
+  return !document.hidden&&document.readyState==='complete'&&visible(setup)&&visible(home)&&setup.dataset.mainPage==='home'&&!setup.dataset.entryGame76&&!setup.classList.contains('pf399-enter')&&!setup.classList.contains('pf115-navigating')&&!activeMatchSession.euroActive&&!activeMatchSession.ckActive&&!euroLoadingState&&!euroIntroState&&!document.querySelector('dialog[open]')&&!Array.from(document.querySelectorAll('iframe')).some(visible)&&['game','checkersGame'].every(id=>q(id)?.classList.contains('hidden'));
  }catch(_){return false;}}
  function cancelReload(){clearTimeout(reloadTimer);reloadTimer=0;autoReload=false;curtain.hidden=true;}
  function maybeReload(){if(!newer(pendingBuild,build))return;if(!safeUpdate()){if(autoReload)cancelReload();return;}if(autoReload)return;autoReload=true;notice.hidden=true;curtain.hidden=false;reloadTimer=setTimeout(()=>{if(!safeUpdate()){cancelReload();notice.hidden=false;return;}location.reload();},550);}
- function receiveBuild(value){if(newer(value,build)){if(!pendingBuild||newer(value,pendingBuild))pendingBuild=value;htmlUpdated=true;notice.hidden=false;render();syncReloadTimer();maybeReload();}}
+ function receiveBuild(value){if(newer(value,build)){if(!pendingBuild||newer(value,pendingBuild))pendingBuild=value;htmlUpdated=true;notice.textContent='Nowa wersja gotowa · po powrocie do menu głównego';notice.hidden=false;render();syncReloadTimer();maybeReload();}}
  async function probeRelease(){
   if(probeBusy||navigator.onLine===false||document.hidden)return;
   probeBusy=true;const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),8000);
   try{
    const res=await fetch('./assets-manifest.json?pfUpdate='+Date.now(),{cache:'no-store',signal:ctl.signal});
    if(!res.ok)return;const meta=await res.json();
-   if(newer(meta.build,build))liveBuild=meta.build;
+   if(newer(meta.build,build)){liveBuild=meta.build;if(!newer(pendingBuild,build)){notice.textContent='Pobieranie aktualizacji '+liveBuild+'…';notice.hidden=false;}}
    if(newer(liveBuild,build)&&!newer(pendingBuild,build))reg?.update().catch(()=>{});
   }catch(_){}finally{clearTimeout(timer);probeBusy=false;}
  }
@@ -14983,14 +14985,15 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
   timeout=setTimeout(close,5000);
   try{worker.postMessage({type:'PF_CHECK_UPDATE102'},[channel.port2]);}catch(_){close();}
  }
- update.onclick=()=>{if(!htmlUpdated&&!reg?.waiting)return;notice.hidden=false;notice.textContent='Aktualizacja zostanie uruchomiona w menu głównym';checkUpdate(true);maybeReload();};
+ update.onclick=()=>{if(!hosted()||navigator.onLine===false)return;notice.hidden=false;notice.textContent=htmlUpdated?'Aktualizacja zostanie uruchomiona w menu głównym':'Sprawdzanie dostępności aktualizacji…';if(reg?.waiting&&safeUpdate())try{reg.waiting.postMessage({type:'PF_ACTIVATE'});}catch(e){}checkUpdate(true);maybeReload();setTimeout(()=>{if(!htmlUpdated){notice.hidden=true;notice.textContent='Nowa wersja gotowa · po powrocie do menu głównego';}},5000);};
  if(hosted()){
- navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='PF_HTML_UPDATED'){checkUpdate(true);}});
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.type==='PF_HTML_UPDATED'){if(e.source===navigator.serviceWorker.controller)receiveBuild(e.data.build);checkUpdate(true);}});
  navigator.serviceWorker.addEventListener('controllerchange',()=>{workerEpoch++;offlineClose?.();offlineInfo=null;ready=false;offlineAuto=false;inspect();checkUpdate(true);});
- navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{reg=r;inspect();r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'&&!r.active){installFailed=true;render();}inspect();if(w.state==='activated'||w.state==='installed')checkUpdate(true);});});navigator.serviceWorker.ready.then(()=>{inspect();checkUpdate(true);});checkUpdate(true);}).catch(()=>{installFailed=true;render();});
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{reg=r;inspect();r.addEventListener('updatefound',()=>{const w=r.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='redundant'){if(!r.active){installFailed=true;render();}setTimeout(()=>checkUpdate(true),6000);}inspect();if(w.state==='activated'||w.state==='installed')checkUpdate(true);});});navigator.serviceWorker.ready.then(()=>{inspect();checkUpdate(true);});checkUpdate(true);}).catch(()=>{installFailed=true;render();});
  window.addEventListener('online',()=>{offlineAuto=false;inspect();checkUpdate(true);});window.addEventListener('offline',()=>{render();offlineRequest(false);});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(autoReload)cancelReload();}else{render();maybeReload();checkUpdate(true);}});
  window.addEventListener('pageshow',()=>{inspect();maybeReload();checkUpdate(true);});
+ window.addEventListener('focus',()=>{maybeReload();checkUpdate();});
  PFActiveInterval3142(()=>checkUpdate(),30000);
  document.addEventListener('resume',()=>{inspect();maybeReload();checkUpdate(true);});
  syncReloadTimer=PFActiveInterval3142(maybeReload,1500,()=>newer(pendingBuild,build));
@@ -17775,7 +17778,7 @@ if(selector){const b=document.createElement('button');b.type='button';b.classNam
 @media(max-width:360px){#game #bpSnakeBonus73{gap:7px;padding:10px}#bpSnakeBonus73 .bp73-amount{font-size:20px}#bpSnakeBonus73 .bp73-copy strong{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#game #bpSnakeBonus73{animation:none}}
 </style>
-<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.68'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
+<style>#pfRallyDialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#071525;overflow:hidden}#pfRallyDialog iframe{width:100%;height:100%;border:0;display:block}#pfRallyClose{position:absolute;top:calc(env(safe-area-inset-top) + 8px);right:8px;z-index:2;padding:8px 12px;font-size:12px;background:#142b40;color:white;box-shadow:none}#pfRallyDialog[data-ready="true"] #pfRallyClose{display:none}.riCar{animation:riDrive 1.8s ease-in-out infinite}.riDust{animation:riDust 1.8s ease-in-out infinite}@keyframes riDrive{50%{transform:translate(5px,-2px)}}@keyframes riDust{50%{opacity:.25;transform:translateX(-8px)}}@media(prefers-reduced-motion:reduce){.riCar,.riDust{animation:none}}</style><dialog id="pfRallyDialog" aria-label="Rally Infinity"><button id="pfRallyClose">Wróć do Playfinity</button></dialog><script>(()=>{const d=document.getElementById('pfRallyDialog'),b=document.getElementById('pfRallyCard'),setup=document.getElementById('setup');async function open(){if(!(await window.PFRemote111.permit("rally")))return;window.PFLastGame3122.record("rally");Promise.race([Promise.resolve().then(()=>window.PFRanking?.invitationRegister?.()).catch(()=>{}),new Promise(resolve=>setTimeout(resolve,1500))]).finally(()=>location.assign('./rally.html?pf=1&v=3.15.69'))}window.PFRally={isOpen:()=>false,open,close:()=>{}};b.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();if(b.getAttribute('aria-disabled')==='true')return;open()},true);})();</script><style>
 #pfLocal40{box-sizing:border-box;width:min(94vw,480px);max-height:90dvh;overflow:auto;background:#132d36;color:#ecf6f1;border:1px solid #769e91;border-radius:20px;padding:18px;font:14px/1.45 system-ui;text-align:left}
 #pfLocal40::backdrop{background:#071722d9}#pfLocal40 h2{color:#f5d992;font-size:23px;margin:0 0 8px}#pfLocal40 p{margin:8px 0}#pfLocal40 label{display:block;font-weight:700;margin:10px 0}#pfLocal40 select,#pfLocal40 textarea{display:block;width:100%;box-sizing:border-box;padding:9px;border:1px solid #779b9c;border-radius:9px;background:#0b2028;color:#fff;font:inherit;user-select:text}#pfLocal40 button{padding:10px;background:#284e51;color:#fff;border:1px solid #81a99e;border-radius:10px;min-height:44px;font:700 13px system-ui}#pfLocal40 .pfl-actions{display:flex;gap:8px;margin:8px 0}#pfLocal40 .pfl-actions button{flex:1}#pfLocal40 canvas{display:block;width:min(100%,320px);height:auto;margin:8px auto;image-rendering:pixelated}#pfLocal40 video{width:100%;max-height:240px;object-fit:contain;background:#000}#pfLocal40 [hidden]{display:none!important}#pfLocal40 [data-status]{background:#203f46;padding:9px;border-radius:8px}#pfLocal40 small{color:#bdd2d2}body[data-pf-local-game=eurogra] #onlineBox :is(#genRoomBtn,#connectLobbyBtn,#pfLobbyInvites337){display:none!important}body[data-pf-local-game=eurogra] :is(#roomCodeInput,#onlineRoleSelect,#count,#modeOnlineBtn){pointer-events:none;opacity:.7}#pfLocalExit40{min-height:44px;width:100%;margin-bottom:8px}#pfLocalButton40{width:100%;min-height:44px;background:#264b47!important;color:#f8e6b5!important;border:1px solid #92b3a5!important;border-radius:12px!important;font-weight:800}
 </style>
