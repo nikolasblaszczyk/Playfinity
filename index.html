@@ -14963,7 +14963,9 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
  // 3.15.74: readiness is confirmed by the *controlling* worker, not by the network manifest.
  const DOWNLOAD_LIMIT=45000,RETRY_DELAY=30000,RELOAD_GUARD=60000;
  let confirmedWorker=null,downloadUntil=0,retryAt=0,workerUpdateTask=null,lastWorkerUpdate=0,checkChannelClose=null,reloadWatchdog=0,registrationBusy=false,lastRegister=0;
- const watchedWorkers=new WeakSet();
+ const watchedWorkers=new WeakSet(),watchedRegistrations=new WeakSet();
+ const workerOptions={scope:'./',updateViaCache:'none'};
+ const workerURL=(v,retry=false)=>'./sw.js?pfBuild='+encodeURIComponent(v)+(retry?'&pfAttempt='+Date.now():'');
  const reloadKey='playfinity.pwa.reloadGuard.v2';
  const menuPages={home:'mainHome',choose:'mainChoose397',settings:'hub398settings',stats:'hub398stats',profile:'hub398profile'};
  function safeUpdate(){try{
@@ -15023,14 +15025,21 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
   });
  }
  function activateWaiting(){if(reg?.waiting)try{reg.waiting.postMessage({type:'PF_ACTIVATE'});}catch(_){}}
+ function adoptRegistration(r){
+  if(!r)return;reg=r;watchWorker(r.installing);activateWaiting();
+  if(!watchedRegistrations.has(r)){watchedRegistrations.add(r);r.addEventListener('updatefound',()=>{watchWorker(r.installing);if(newer(liveBuild,build))beginDownload(liveBuild);render();});}
+ }
  function requestWorkerUpdate(force=false){
-  if(!reg||document.hidden||navigator.onLine===false||htmlUpdated||workerUpdateTask||reg.installing)return;
+  if(!reg||document.hidden||navigator.onLine===false||htmlUpdated||workerUpdateTask||reg.installing||reg.waiting)return;
   if(!force&&Date.now()-lastWorkerUpdate<15000)return;
   lastWorkerUpdate=Date.now();
   // Never rely on update() resolving to signal that the new worker is ready.
-  try{const task=Promise.resolve(reg.update());workerUpdateTask=task;
+  const target=newer(liveBuild,build)?liveBuild:'';
+  // Pages/CDN may still serve the old stable sw.js URL even when the version probe is new.
+  // Register the exact release with a unique retry URL on the SAME scope; do not unregister.
+  try{const task=Promise.resolve(target?navigator.serviceWorker.register(workerURL(target,true),workerOptions):reg.update());workerUpdateTask=task;
    const deadline=setTimeout(()=>{if(workerUpdateTask===task)workerUpdateTask=null;},30000);
-   task.then(()=>{watchWorker(reg?.installing);activateWaiting();},()=>{if(downloadUntil&&!reg?.installing&&!reg?.waiting)endDownload('Aktualizacja chwilowo niedostępna. Ponowimy próbę automatycznie.');}).finally(()=>{clearTimeout(deadline);if(workerUpdateTask===task)workerUpdateTask=null;});
+   task.then(r=>{if(r)adoptRegistration(r);watchWorker(reg?.installing);activateWaiting();},()=>{if(downloadUntil&&!reg?.installing&&!reg?.waiting)endDownload('Aktualizacja chwilowo niedostępna. Ponowimy próbę automatycznie.');}).finally(()=>{clearTimeout(deadline);if(workerUpdateTask===task)workerUpdateTask=null;if(!target&&newer(liveBuild,build)&&!htmlUpdated)requestWorkerUpdate(true);});
   }catch(_){workerUpdateTask=null;if(downloadUntil)endDownload();}
  }
  async function probeRelease(force=false){
@@ -15071,9 +15080,8 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
  function registerWorker(){
   if(registrationBusy||reg||navigator.onLine===false||Date.now()-lastRegister<10000)return;
   registrationBusy=true;lastRegister=Date.now();
-  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(r=>{
-   reg=r;watchWorker(r.installing);activateWaiting();r.addEventListener('updatefound',()=>{watchWorker(r.installing);if(newer(liveBuild,build))beginDownload(liveBuild);render();});
-   inspect();checkUpdate(true);
+  navigator.serviceWorker.getRegistration('./').then(r=>r||navigator.serviceWorker.register(workerURL(build),workerOptions)).then(r=>{
+   adoptRegistration(r);inspect();checkUpdate(true);
   }).catch(()=>{installFailed=true;updateFeedback='Nie udało się rozpocząć aktualizacji. Ponowimy próbę automatycznie.';render();}).finally(()=>{registrationBusy=false;});
  }
  update.onclick=()=>{
@@ -15090,7 +15098,7 @@ if(hosted()){PFActiveInterval3142(()=>{if(navigator.onLine!==false)sync();},3000
    if(confirmedWorker!==navigator.serviceWorker.controller){cancelReload();confirmedWorker=null;pendingBuild='';htmlUpdated=false;}
    checkController();checkUpdate(true);inspect();
   });
-  registerWorker();navigator.serviceWorker.ready.then(r=>{if(!reg)reg=r;checkUpdate(true);inspect();}).catch(()=>{});
+  registerWorker();navigator.serviceWorker.ready.then(r=>{if(!reg)adoptRegistration(r);checkUpdate(true);inspect();}).catch(()=>{});
   window.addEventListener('online',()=>{offlineAuto=false;retryAt=0;checkUpdate(true);inspect();});
   window.addEventListener('offline',()=>{tickUpdate();checkUpdate(true);render();});
   document.addEventListener('visibilitychange',()=>{if(document.hidden){if(autoReload)cancelReload();}else{tickUpdate();checkUpdate(true);inspect();}});

@@ -4,7 +4,7 @@ const base=new URL(self.registration.scope);
 // Separate namespace: legacy workers may clean their own caches during a concurrent offline download.
 const legacyPrefix='playfinity-pwa:'+base.pathname+':';
 const prefix='playfinity-pwa-v2:'+base.pathname+':';
-const cacheName=prefix+'shell-'+ '3.15.74-newyear-2027-1-pwa-update-v2';
+const cacheName=prefix+'shell-'+ '3.15.74-newyear-2027-1-pwa-update-v3';
 const shell=['index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png','icon-maskable-512.png'].map(x=>new URL(x,base).href);
 const home=shell[0];
 // Refresh the PWA artwork independently of the HTML build number.
@@ -27,6 +27,7 @@ const knownPaths=new Set([...allowed].filter(x=>new URL(x).origin===base.origin)
 function olderCache(name){
  const p=name.startsWith(prefix)?prefix:name.startsWith(legacyPrefix)?legacyPrefix:'';
  if(!p||name===cacheName)return false;
+ if(name===prefix+'shell-3.15.74-newyear-2027-1-pwa-update-v2')return true;
  const m=/^shell-(\d+)\.(\d+)\.(\d+)(?:-|$)/.exec(name.slice(p.length));if(!m)return false;
  const a=m.slice(1).map(Number),b=targetBuild.split('.').map(Number);
  for(let i=0;i<3;i++){if(a[i]!==b[i])return a[i]<b[i];}return false;
